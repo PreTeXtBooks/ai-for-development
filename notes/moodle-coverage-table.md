@@ -23,7 +23,7 @@ Status key: **in** = covered in the chapter; **partly** = touched on; **out** = 
 |---|---|---|
 | Proxy variables, with a podcast; feedback loops, with podcast 172 | Merged into one chapter. GiveDirectly roof rule case, 172, Obermeyer (US health algorithm), "two kinds of loop", Try It "The Same Rule in Two Places" | Moodle text for both sections (never seen). Google Flu Trends (Topic 10 case 3, "correlations are unstable") was an idea for chapter 3 and is not used anywhere |
 
-### Chapter 3: Innovation, Hype, and Harm (Moodle 5989, title only) with podcasts 263 and 264
+### Chapter 3: Innovation, Hype, and Harm (Moodle 5989) with podcasts 263 and 264
 
 | What Lily suggested | What I put in | Not in the chapter |
 |---|---|---|
