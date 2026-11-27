@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 6: Better Data, Not More Data  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch6-research.md):
+  - Moodle course section: https://ecampus.idems.international/course/section.php?id=5990
+  - Podcast 269 (Why Better Data Matters): full transcript read through a
+    helper. Podcast 281 (Rethinking Digital Sovereignty for Communities):
+    BLURB ONLY, the page says "Transcript coming soon". So the 281 section is
+    short and says so. Speakers are David Stern and Kate Fleming.
+  - Case study: Worldcoin in Kenya (iris scans, KES 7,000 in crypto, the High
+    Court ruling of 5 May 2025). Read from THREE NEWS REPORTS (Techpoint,
+    Kenyans.co.ke, tech-ish). The judgment itself was not reached. Details
+    that differ between reports are handled in the text.
+  - RETITLED after the first draft. The Moodle title was "Ethics, Ownership,
+    and Licensing in Development Data and AI", but podcast 269 is about data
+    quality, extraction, context and sending models to the data. It does not
+    discuss licensing or copyright, so the licence section was cut and the
+    chapter now follows 269's argument. See notes/intent-vs-delivered.md.
+  - Try It is SIMULATED (three clinics, a model trained alone, pooled, or
+    by sending the model to the data).
+  - Practise (STACK) is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-better-data-not-more-data" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Better Data, Not More Data</title>
+
+    <introduction xml:id="intro-better-data-not-more-data">
+        <p>
+            Suppose someone offers you about KES 7,000 to have a picture taken
+            of your eye.
+            It takes a minute.
+            In a month when money is tight, that's a good offer.
+            Is it also a fair one?
+        </p>
+
+        <p>
+            That happened to a very large number of people in Kenya, and it
+            ended up in the High Court.
+            It's one way of getting data: lots of people, a quick scan, a
+            payment, and then the data leaves.
+            This chapter asks whether that's the best way.
+            The podcast for this chapter says it isn't, and that what we
+            usually need is better data, not more of it.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Explain the difference between more data and better
+                        data, using an example.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe what it means for a data system to be built
+                        on extraction, and what gets lost.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Say why data taken out of its context can be worse
+                        data.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe what it means to send a model to the data,
+                        instead of the data to a model.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Ask of any dataset: who collected it, who owns it, who
+                        gets anything back, and who decides what happens to it?
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-better-data-not-more-data-case-study">
+        <title>Case Study: Iris Scans for Seven Thousand Shillings</title>
+
+        <subsection xml:id="subsec-better-data-not-more-data-drive">
+            <title>The drive</title>
+
+            <p>
+                A project called Worldcoin set up in Kenya, and the reports
+                disagree on when: one legal analysis says data collection began
+                as early as May 2021, another says 2022, and the mass sign-ups
+                were in 2023.
+                It used a silver device called an Orb to scan people's irises,
+                and from the scan it created a digital identity.
+                People who signed up were promised cryptocurrency, reported as
+                worth about KES 7,000 (about US$50) in one report
+                (<xref ref="biblio-techpoint-2025" text="custom">Techpoint, 2025</xref>;
+                <xref ref="biblio-kenyans-2025" text="custom">Kirambia, 2025</xref>).
+                Large crowds queued, including at a venue in Nairobi.
+                The reports disagree on how many Kenyans were registered: over
+                300,000 in two of them, over 350,000 in another
+                (<xref ref="biblio-cipit-2025" text="custom">Makau, 2025</xref>).
+                None of them says where the figure comes from.
+            </p>
+
+            <p>
+                The government halted the exercise in 2023, citing security
+                and data concerns.
+                The reports give different details of the timeline, so we
+                won't give dates here beyond the year.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-better-data-not-more-data-ruling">
+            <title>The ruling</title>
+
+            <p>
+                On 5 May 2025, the High Court, in a judgment by Justice
+                Roselyne Aburili, ruled on a judicial review brought by the
+                Katiba Institute, a Kenyan civil society organisation
+                (<xref ref="biblio-kenyans-2025" text="custom">Kirambia, 2025</xref>;
+                <xref ref="biblio-techish-2025" text="custom">Otieno, 2025</xref>).
+                The case is Judicial Review Application E119 of 2023, reported as
+                [2025] KEHC 5629 (KLR)
+                (<xref ref="biblio-cipit-2025" text="custom">Makau, 2025</xref>;
+                <xref ref="biblio-michalsons-2025" text="custom">Michalsons, 2025</xref>).
+                According to the reports, the court found two main problems.
+            </p>
+
+            <p>
+                The first was that the data protection impact assessment, a
+                required step under section 31 of Kenya's Data Protection Act
+                of 2019, hadn't been done, or hadn't been done properly.
+                That's an assessment of the risks to people before you collect
+                their data.
+            </p>
+
+            <p>
+                The second is the one we'd like you to think about.
+                The order says the consent was obtained through the
+                inducement of cryptocurrency.
+                In other words, being paid was part of what made the
+                consent questionable.
+                Two legal commentaries add that biometric data like an iris scan
+                counts as sensitive personal data under the Act.
+            </p>
+
+            <p>
+                The court ordered the Worldcoin Foundation and its agents to
+                delete biometric data collected in Kenya, under the supervision
+                of the Data Protection Commissioner.
+                Most reports say within seven days, and one says immediately.
+                It also barred them from collecting or processing the data, and
+                one commentary says from transferring it outside Kenya.
+                The commentaries name several companies in the Tools for
+                Humanity group as respondents, not only the Foundation.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-better-data-not-more-data-unknown">
+            <title>What we don't know</title>
+
+            <p>
+                We've read news reports and two legal commentaries, not the
+                judgment itself, which we couldn't open.
+                We don't know whether it was appealed, how the company
+                responded, or whether the data has actually been deleted.
+                The reports disagree on small details.
+                So take this as a well-reported case, with open ends.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-better-data-not-more-data-lessons">
+            <title>Why it opens this chapter</title>
+
+            <p>
+                It's not a case about AI models.
+                But an iris scan is the kind of data a data-hungry system
+                wants: a lot of it, quickly, from a lot of people.
+                Look at what the arrangement left out.
+            </p>
+
+            <p>
+                The scan tells you who someone is and nothing about their
+                life, so there's no context in it.
+                The person gave it once, was paid once, and the data went
+                elsewhere.
+                Nothing in the arrangement let them see it, correct it, or
+                shape what it was used for.
+                The check came afterwards, through a court.
+            </p>
+
+            <p>
+                Those three things, bulk, no context and no way back, are what
+                David and Kate call extraction.
+                The rest of the chapter follows their argument about it, and
+                what to do instead.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 269                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-better-data-not-more-data-269">
+        <title>Why Better Data Matters</title>
+
+        <introduction>
+            <p>
+                David Stern and Kate Fleming take up data in episode 269
+                (<xref ref="biblio-podcast-269" text="custom">Fleming and Stern, episode 269, 2026</xref>).
+                It's about twenty-nine minutes.
+                It's also at
+                <url href="https://www.idems.international/podcast/269-why-better-data-matters/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-better-data-not-more-data-podcast-269">
+                <caption>The IDEMS Podcast, episode 269: Why Better Data Matters</caption>
+                <interactive xml:id="int-better-data-not-more-data-podcast-269"
+                             iframe="https://www.idems.international/podcast-player/12557/269-why-better-data-matters.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-better-data-not-more-data-one-internet">
+            <title>More Data, or Better Data?</title>
+
+            <p>
+                Kate starts with a remark she says comes from Ilya Sutskever,
+                an OpenAI co-founder who has since left, as quoted in Karen
+                Hao's book
+                (<xref ref="biblio-hao-2025-ch6" text="custom">Hao, 2025</xref>).
+                Computing power keeps growing, but data doesn't, because there
+                is only one internet.
+            </p>
+
+            <p>
+                David's response is that the internet isn't good data anyway.
+                His example is an AI that was asked about the height of a
+                climbing wall at a particular centre.
+                It gave a confident answer, which came from a joke post, which
+                the scraping couldn't tell from real information.
+                That's an anecdote, told in the episode, and we haven't
+                checked it.
+                The point is plain, though.
+                A system that takes in everything can't tell what's true.
+            </p>
+
+            <p>
+                He says that Wikipedia was a better foundation, because it has
+                ways of settling disagreements.
+                It isn't perfect, but it's more reliable than many sources.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-better-data-not-more-data-extraction">
+            <title>Built on extraction</title>
+
+            <p>
+                Kate says that current systems, including many company data
+                systems, pull data out of places, and don't give anything back.
+                David says AI is <q>sucking data out from anywhere it finds
+                it</q>, with no feedback loop to correct mistakes.
+            </p>
+
+            <p>
+                They talk about the human feedback used to improve these
+                models.
+                David's point is that the people who give the feedback are
+                separate from the people who own the data.
+                He calls that <q>a very deliberate choice</q>.
+                And he says high-quality data can't come from a process of
+                pure extraction, because taking data out of its setting loses
+                the context.
+                Kate adds that the value is in knowledge and understanding of
+                the context.
+            </p>
+
+            <p>
+                Think back to the Worldcoin case.
+                An iris scan has no context to lose, and that makes it a
+                simple example.
+                The data most useful in development, such as yield records,
+                clinic visits or school attendance, are full of context,
+                and are easy to misread without it.
+                Imagine rainfall figures for a district with no note of where
+                the gauge was, or clinic counts with no note that a nurse was
+                away for a month.
+                The numbers look the same, and they mean something different.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-better-data-not-more-data-contextual">
+            <title>Local and global at once</title>
+
+            <p>
+                David's alternative is systems that serve both local and global
+                communities, which he calls contextualisable.
+                They need a different logic from <q>more data, more
+                compute</q>, he says.
+                He brings up the idea of a <q>company brain</q>: a system that
+                holds what the people in an organisation know, and gives it
+                back to them.
+                Done right, he says, it's what he and Kate are proposing.
+                Kate's caution is that companies usually centralise, and may
+                not want their employees to have that kind of say.
+            </p>
+
+            <p>
+                They don't fully agree on how fast to go.
+                Kate suggests building many smaller, constrained systems first,
+                and worrying about how they talk to each other later.
+                David says the company-brain problem and the social-impact
+                problem are the same one, and should be tackled now.
+                Both agree that small language models and specialist agents
+                are part of the answer.
+            </p>
+
+            <p>
+                Kate adds that the impact sector has long valued local
+                context.
+                David says most people in international development and social
+                impact know that context matters, and a minority want
+                everything centralised.
+                That's their impression, and not a measurement.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-better-data-not-more-data-send-models">
+            <title>Send the model to the data</title>
+
+            <p>
+                Kate asks what to do when data can't be shared, for example in
+                medical research.
+                David's answer is a good one to remember: <q>Instead of
+                sharing the data, you can share the models.</q>
+                The holder of the data runs the learning locally, and sends
+                back only an improved model.
+                He says <q>AI is not magic, it's just mathematics</q>.
+            </p>
+
+            <p>
+                Kate pushes on how this works when a team finds that a variable
+                is missing.
+                David says changing the numbers in a model is easy to combine,
+                and changing its structure is harder, but possible.
+                He says there's no conceptual limit to doing the analysis
+                locally.
+                Kate asks if it's more a governance problem than a technical
+                one, and David says both.
+                He says that integrating this properly is technically hard.
+            </p>
+
+            <p>
+                They close on the idea that better data, with less computing,
+                can do certain specialist tasks, and that more effort should go
+                into a different kind of AI.
+                You'll test the main idea in the Try It.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Podcast 281                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-better-data-not-more-data-281">
+        <title>Sovereignty, for Communities</title>
+
+        <introduction>
+            <p>
+                Episode 281 is a later one, about
+                nineteen minutes
+                (<xref ref="biblio-podcast-281" text="custom">Fleming and Stern, episode 281, 2026</xref>).
+                It's at
+                <url href="https://www.idems.international/podcast/281-rethinking-digital-sovereignty-for-communities/">idems.international</url>.
+                We haven't been able to read a transcript, because it hadn't
+                been published when we wrote this.
+                What follows comes from the episode description only.
+                Listen to it before you rely on anything here.
+            </p>
+
+            <figure xml:id="fig-better-data-not-more-data-podcast-281">
+                <caption>The IDEMS Podcast, episode 281: Rethinking Digital Sovereignty for Communities</caption>
+                <interactive xml:id="int-better-data-not-more-data-podcast-281"
+                             iframe="https://www.idems.international/podcast-player/12925/281-rethinking-digital-sovereignty-for-communities.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-better-data-not-more-data-sovereignty">
+            <title>What the description says</title>
+
+            <p>
+                <term>Digital sovereignty</term> usually means a nation state
+                controlling its own data and digital systems.
+                The episode, according to its description, looks at it through
+                the lens of communities and not nation states.
+                It says that community ownership, local adaptation and
+                collaboration may be as important as national strategies in
+                shaping the future of technology.
+            </p>
+
+            <p>
+                Put that beside the Worldcoin case.
+                The High Court acted for the country.
+                But the people who queued were individuals, and often
+                neighbours, and a community can have interests that neither a
+                single person's consent nor a national law fully covers.
+                Exercise 8 asks you to think about that.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-better-data-not-more-data-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO (Lily): STACK question to go here.
+        </p>
+
+        <!--
+          Ideas:
+          1. Give three clinics' sample sizes and ask how the pooled estimate
+             weights them, to show why pooling beats averaging by clinic.
+          2. A matching question: a described data use (a consent form, a
+             data protection impact assessment, a data-sharing agreement) against what it is.
+
+        <exercise xml:id="ex-better-data-not-more-data-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-better-data-not-more-data-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-better-data-not-more-data-worked-example">
+        <title>Try It: Send the Model, Not the Data</title>
+
+        <introduction>
+            <p>
+                David says that when data can't be shared, you can share the
+                model instead.
+                Let's see whether that can really work.
+            </p>
+
+            <p>
+                We'll imagine three clinics, A, B and C.
+                Each has records of patients, with three measurements and
+                whether the patient turned out to need referral.
+                They have 40, 60 and 30 patients.
+                None of them is allowed to hand over its records.
+                We'll compare three ways to build a model:
+            </p>
+            <ol>
+                <li>
+                    <p>
+                        Each clinic builds its own, using only its own
+                        patients.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        An ideal case, where all the records are pooled in one
+                        place.
+                        We can't do this in real life, but it shows what's best
+                        possible.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        A <q>send the model to the data</q> approach.
+                        A central team starts with a model and sends it to each
+                        clinic.
+                        Each clinic works out, from its own records, which way
+                        the model should change, and sends back only that.
+                        The central team adds those up, improves the model, and
+                        sends it out again.
+                        This goes round and round.
+                    </p>
+                </li>
+            </ol>
+
+            <p>
+                The data are simulated, so we know the true answer.
+                We test every model on 20,000 new patients.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-better-data-not-more-data-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R.
+                Look at the two tables.
+                Compare the clinics' own models to the true values, and then
+                compare the last two columns to each other.
+            </p>
+
+            <program language="r">
+                <code>
+set.seed(2026)
+true_beta &lt;- c(-1, 1.2, -0.8, 0.5)
+
+make_clinic &lt;- function(n) {
+  x &lt;- cbind(rnorm(n), rnorm(n), rnorm(n))
+  colnames(x) &lt;- c("x1", "x2", "x3")
+  y &lt;- rbinom(n, 1, plogis(drop(cbind(1, x) %*% true_beta)))
+  data.frame(x, y)
+}
+
+clinics &lt;- list(A = make_clinic(40), B = make_clinic(60), C = make_clinic(30))
+test    &lt;- make_clinic(20000)
+
+fit_local &lt;- function(d) coef(suppressWarnings(glm(y ~ x1 + x2 + x3, data = d, family = binomial)))
+
+alone  &lt;- sapply(clinics, fit_local)
+pooled &lt;- fit_local(do.call(rbind, clinics))
+
+# Send the model to the data: each round, every clinic returns only a gradient.
+local_gradient &lt;- function(d, beta) {
+  X &lt;- cbind(1, as.matrix(d[, c("x1", "x2", "x3")]))
+  p &lt;- plogis(drop(X %*% beta))
+  colSums(X * (d$y - p))
+}
+beta    &lt;- rep(0, 4)
+n_total &lt;- sum(sapply(clinics, nrow))
+for (round in 1:3000) {
+  grads &lt;- lapply(clinics, local_gradient, beta = beta)
+  beta  &lt;- beta + 0.5 * Reduce(`+`, grads) / n_total
+}
+names(beta) &lt;- names(pooled)
+
+round(cbind(truth = true_beta, alone, pooled = pooled, federated = beta), 2)
+
+accuracy &lt;- function(b) {
+  X &lt;- cbind(1, as.matrix(test[, c("x1", "x2", "x3")]))
+  mean((plogis(drop(X %*% b)) &gt; 0.5) == test$y)
+}
+all_models &lt;- cbind(alone, pooled = pooled, federated = beta)
+round(100 * apply(all_models, 2, accuracy), 1)
+                </code>
+                <output>
+            truth     A     B     C pooled federated
+(Intercept)  -1.0 -1.61 -0.47 -1.70  -0.81     -0.81
+x1            1.2  1.58  1.76  1.17   1.55      1.55
+x2           -0.8 -1.67 -0.35 -1.84  -0.94     -0.94
+x3            0.5  0.29  0.73 -0.01   0.35      0.35
+        A         B         C    pooled federated
+     75.5      73.2      73.4      76.1      76.1
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-better-data-not-more-data-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                The clinics' own models are all over the place.
+                The true effect of the second measurement is -0.8.
+                Clinic A estimates -1.67, Clinic B -0.35 and Clinic C -1.84.
+                That's what happens when you learn from 30 or 60 patients.
+                A clinic acting on its own model would be acting on a lot of
+                luck.
+            </p>
+
+            <p>
+                The pooled model is much steadier, and the numbers in the last
+                two columns are the same, to two decimal places.
+                The <q>send the model</q> approach gave exactly the answer we'd
+                have got if the records had been put in one place, and
+                no clinic handed over a single patient's record.
+                That's the idea David describes.
+                It isn't magic, as he says.
+                It's arithmetic: the pooled answer is built from sums over
+                patients, and each clinic can calculate its own part of the
+                sum.
+            </p>
+
+            <p>
+                Now look at the accuracy.
+                Pooled and sent-model models are at 76.1%.
+                The clinics on their own are between 73.2% and 75.5%.
+                That's a small gain in accuracy.
+                The larger gain is in the numbers themselves.
+                If you're trying to understand what drives referral, and not
+                just predict it, the pooled estimates are far more trustworthy.
+            </p>
+
+            <p>
+                A few cautions, because this is the easiest version.
+            </p>
+            <ul>
+                <li>
+                    <p>
+                        The clinics' patients came from the same population.
+                        Real clinics differ, which is where the hard problems
+                        are, and what David means by the integration being
+                        technically hard.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        What each clinic sends back isn't automatically
+                        private.
+                        Summaries of the patients can, in some cases, reveal
+                        things about them.
+                        Keeping the records at home is a good start, and not a
+                        guarantee.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Someone still has to decide who runs the central
+                        model, who can see the result, and what it's used for.
+                        That's governance, and no code solves it.
+                    </p>
+                </li>
+            </ul>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-better-data-not-more-data">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-better-data-not-more-data-1">
+            <title>A real choice?</title>
+            <statement>
+                <p>
+                    The court said consent obtained through the inducement of
+                    cryptocurrency was a problem.
+                    Do you agree?
+                    How much would a person have to be paid before you thought
+                    it wasn't a free choice, and does that depend on how
+                    much money they have?
+                    What would a fair arrangement look like?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-2">
+            <title>An impact assessment</title>
+            <statement>
+                <p>
+                    A data protection impact assessment looks at the risks to
+                    people before data is collected.
+                    Imagine a project that collects phone numbers and farm
+                    locations from 5,000 farmers in your county.
+                    Write down five risks the assessment should ask about.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-3">
+            <title>Deleting data</title>
+            <statement>
+                <p>
+                    The court ordered the data deleted.
+                    Suppose the iris data had already been used to train a
+                    model.
+                    Does deleting the data delete what the model learned
+                    from it?
+                    How would anyone check?
+                    What would you want a law to say?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-4">
+            <title>What we only read in the news</title>
+            <statement>
+                <p>
+                    This case study rests on three news reports and not on the
+                    judgment.
+                    Find the judgment, or a legal summary of it, and write down
+                    two things the news reports got wrong or left out.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-5">
+            <title>Huduma Namba</title>
+            <statement>
+                <p>
+                    Kenya's courts have also ruled on the national digital
+                    identity system known as Huduma Namba.
+                    Find out what they decided and when.
+                    What do that case and the Worldcoin case have in common?
+                    What's different?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-6">
+            <title>Context lost</title>
+            <statement>
+                <p>
+                    David says high-quality data can't come from pure
+                    extraction, because the context is lost.
+                    Choose a dataset you know, such as rainfall records,
+                    clinic registers or exam results.
+                    List three things someone would need to know about how it
+                    was collected to use it properly.
+                    Who holds that knowledge?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-7">
+            <title>Small first, or big now?</title>
+            <statement>
+                <p>
+                    Kate would build many small, constrained systems first and
+                    connect them later.
+                    David would tackle the connected problem now.
+                    Take a Kenyan example, such as health records across
+                    counties.
+                    Which would you start with, and what would you lose by
+                    choosing the other?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-8">
+            <title>A community, not a nation</title>
+            <statement>
+                <p>
+                    The description of episode 281 talks about sovereignty at
+                    the level of a community.
+                    Think of a Kenyan community: a village, a pastoralist group,
+                    a cooperative or a school.
+                    What data does it produce, who now holds it, and what would
+                    it mean for the community to own it?
+                    What might go wrong?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-9">
+            <title>Change the clinics</title>
+            <statement>
+                <p>
+                    In the Try It, change the clinic sizes to 400, 600 and 300.
+                    What happens to the differences between the clinics' own
+                    models and the pooled one?
+                    Now make Clinic C's patients different, by changing the
+                    true coefficients in <c>make_clinic</c> for that clinic
+                    only.
+                    What happens to the pooled model?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-10">
+            <title>Who runs the centre?</title>
+            <statement>
+                <p>
+                    In the send-the-model approach, someone at the centre
+                    holds the model.
+                    Who should that be for three clinics in a county: a
+                    university, the Ministry of Health, a company, or the
+                    clinics together?
+                    What would each of them gain, and what would the clinics
+                    want in writing?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-better-data-not-more-data">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-techpoint-2025">
+            Techpoint Africa (2025). Kenya orders Worldcoin to delete biometric
+            data in landmark privacy ruling. 7 May 2025. A news report.
+            <url href="https://techpoint.africa/news/worldcoin-delete-biometric-data-kenya/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-kenyans-2025">
+            Kirambia, M. (2025). High Court declares Worldcoin's activities
+            illegal, orders biometric data deletion. Kenyans.co.ke, 5 May 2025.
+            A news report quoting the order.
+            <url href="https://www.kenyans.co.ke/news/111716-high-court-declares-worldcoins-activities-illegal-orders-biometric-data-deletion"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-techish-2025">
+            Otieno, D. (2025). Kenya High Court orders Worldcoin to delete
+            biometric data after illegality ruling. tech-ish, 5 May 2025. A
+            news report.
+            <url href="https://tech-ish.com/2025/05/05/worldcoin-high-court-ruling-kenya/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-cipit-2025">
+            Makau, I. (2025). Blog post on the High Court judgment on Worldcoin
+            (Tools for Humanity). CIPIT, Strathmore University, 11 September
+            2025. A legal commentary.
+            <url href="https://cipit.strathmore.edu/?p=4902"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-michalsons-2025">
+            Michalsons (2025). Katiba v Tools for Humanity and others:
+            biometric data. Blog post, 30 May 2025. A legal commentary.
+            <url href="https://www.michalsons.com/blog/katiba-v-tools-for-humanity-and-others-biometric-data/78291"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-hao-2025-ch6">
+            Hao, K. (2025). Empire of AI. Discussed in the podcast episode; not
+            read for this chapter.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-269">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 269:
+            Why Better Data Matters. 9 June 2026.
+            <url href="https://www.idems.international/podcast/269-why-better-data-matters/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-281">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 281:
+            Rethinking Digital Sovereignty for Communities. 21 July 2026. Only
+            the episode page and description were read; no transcript was
+            available.
+            <url href="https://www.idems.international/podcast/281-rethinking-digital-sovereignty-for-communities/"/>.
+        </biblio>
+    </references>
+</chapter>

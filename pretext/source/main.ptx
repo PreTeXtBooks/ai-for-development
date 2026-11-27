@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pretext xml:lang="en-US" xmlns:xi="http://www.w3.org/2001/XInclude">
+
+  <xi:include href="./meta_docinfo.ptx" />
+
+  <book xml:id="applications-of-data-and-ai-for-development">
+    <title>Applications of Data and AI for Development</title>
+
+    <xi:include href="./meta_frontmatter.ptx" />
+
+    <!-- Chapters follow the Moodle course (MMI809).                   -->
+    <!-- To add a chapter, copy ch_template.ptx, give it a unique      -->
+    <!-- chapter xml:id, and add an xi:include line here.              -->
+    <xi:include href="./ch1_how_does_ai_impact_development.ptx" />
+    <xi:include href="./ch2_proxy_variables_and_feedback_loops.ptx" />
+    <xi:include href="./ch3_innovation_hype_and_harm.ptx" />
+    <xi:include href="./ch4_two_ways_to_build_ai.ptx" />
+    <xi:include href="./ch5_the_forces_shaping_ai.ptx" />
+    <xi:include href="./ch6_better_data_not_more_data.ptx" />
+    <xi:include href="./ch7_the_people_behind_the_ai.ptx" />
+    <xi:include href="./ch8_community_centred_ai.ptx" />
+    <xi:include href="./ch9_stress_testing_an_idea.ptx" />
+    <xi:include href="./ch10_adaptation_and_realism.ptx" />
+
+    <xi:include href="./meta_backmatter.ptx" />
+  </book>
+</pretext>

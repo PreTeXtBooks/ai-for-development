@@ -1,0 +1,886 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 1: How Does AI Impact Development?  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch1-research.md):
+  - Moodle course section: https://ecampus.idems.international/course/section.php?id=5986
+  - Case study: PlantVillage Nuru, from Mrisho et al. (2020). All numbers in
+    the case study and the Try It come from that paper (read on Frontiers).
+    Check them against the paper's Table 2 before publishing.
+  - Podcasts: 137 and 138 (full transcripts read). Kenya is only discussed
+    in 138. Everything attributed to David is from the podcast and has not
+    been checked.
+  - Readings: ICTworks (Vota, 2024), MadCap blog (vendor post, short mention).
+  - The Responsible AI book Chapter 1 already has a potato-farmer chatbot
+    Try It and FarmerAI/FarmerChat. This chapter avoids repeating them.
+  - Practise (STACK) section is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-how-does-ai-impact-development" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>How Does AI Impact Development?</title>
+
+    <introduction xml:id="intro-how-does-ai-impact-development">
+        <p>
+            Picture a farmer in Busia County, in western Kenya.
+            She's looking at a cassava leaf with pale patches on it.
+            Is it a disease?
+            Which one?
+            And is it worth pulling the plant up?
+        </p>
+
+        <p>
+            An extension agent could tell her, if one were nearby.
+            Even the experts don't always get it right, though.
+            So it's not hard to see why people wanted to put the answer on a
+            phone.
+            Someone did, and tested it in Busia.
+            That's where we start.
+        </p>
+
+        <p>
+            This chapter is about what AI actually does for development work.
+            We look at one tool in detail, then at what David Stern and I say
+            about it in two episodes of the IDEMS Podcast, and then at what
+            else is out there.
+            The big question running through all of it is simple.
+            Who is this for, and who's paying for it to exist?
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Describe, with an example, how AI is being used on a
+                        development problem in Kenya.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Explain why AI tools often don't exist, or don't work,
+                        in the places where they're needed most.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Say who pays for an AI tool, and why that changes what
+                        gets built.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Explain the difference between AI that replaces a human
+                        job and AI that helps a person do it.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Read a table of accuracy figures, and say what it does
+                        and doesn't tell you.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-how-does-ai-impact-development-case-study">
+        <title>Case Study: A Phone for Cassava</title>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-problem">
+            <title>The problem</title>
+
+            <p>
+                Two viral diseases of cassava, cassava mosaic disease (CMD) and
+                cassava brown streak disease (CBSD), show up as marks on the
+                leaves.
+                So does damage from the cassava green mite.
+                Telling them apart by eye takes practice.
+                In the study we're about to look at, experts checked 75
+                plants for each disease, by eye and then against a laboratory
+                test.
+                They agreed with the lab 95% of the time for CMD, and 81% of
+                the time for CBSD
+                (<xref ref="biblio-mrisho-2020" text="custom">Mrisho et al., 2020</xref>).
+                So if the experts miss one in five, what chance does a farmer
+                have?
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-nuru">
+            <title>The app</title>
+
+            <p>
+                PlantVillage Nuru is a phone app that looks at a cassava leaf
+                through the camera and says what it sees.
+                The paper says it was developed as a public good by PlantVillage,
+                which is at Penn State University, with FAO, the International
+                Institute of Tropical Agriculture (IITA), CIMMYT and others.
+                The project's own page describes it as publicly supported and
+                publicly developed
+                (<xref ref="biblio-cgiar-nuru" text="custom">CGIAR, 2019</xref>).
+            </p>
+
+            <p>
+                The app was trained on 2,756 photos of cassava leaves, taken at
+                field sites on the coast of Tanzania, and labelled by IITA
+                experts.
+                It sorts a leaf into one of six groups: CMD, CBSD, brown leaf
+                spot, green mite damage, red mite damage, or healthy.
+                It works without an internet connection, both the diagnosis and
+                the advice that comes with it, and it speaks English and
+                Swahili
+                (<xref ref="biblio-mrisho-2020" text="custom">Mrisho et al., 2020</xref>).
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-accuracy">
+            <title>How well does it work?</title>
+
+            <p>
+                The team tested it on 50 plants in a field, picked by experts.
+                When the app looked at a single leaf, it got the diagnosis right
+                about half the time overall.
+                For CMD it was right 59% of the time, for green mite damage
+                56%, and for CBSD only 21%.
+                The authors call a single-leaf diagnosis unreliable.
+                So they tried six leaves per plant, three from the top and
+                three from the bottom.
+                With six leaves the figures rose to 93% for CMD, 93% for green
+                mite damage and 73% for CBSD.
+                Six leaves is what the app asks for now
+                (<xref ref="biblio-mrisho-2020" text="custom">Mrisho et al., 2020</xref>).
+            </p>
+
+            <p>
+                One caution about those numbers.
+                The paper isn't consistent about how many plants were tested.
+                Its methods say 50, while the results text mentions 90 leaves
+                from 15 plants and two figure captions say 90 plants.
+                Its discussion also gives 58% for CMD on a single leaf, where the
+                table and results say 59%.
+                We use the methods and the table.
+            </p>
+
+            <p>
+                They also tested the app on a set of 170 photos, and compared it
+                with people.
+                The 2020 version scored about 65% on average, up from about 40%
+                for the 2018 version.
+                Trained researchers scored 86%.
+                Trained extension officers scored 49%, and trained farmers 23%.
+                Untrained, the extension officers scored 32% and the farmers
+                12%
+                (<xref ref="biblio-mrisho-2020" text="custom">Mrisho et al., 2020</xref>).
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-busia">
+            <title>What happened in Busia</title>
+
+            <p>
+                Then came the test in Busia County.
+                The team worked with 30 extension agents and 50 farmers.
+                Half of each group got a phone with Nuru on it, and everyone
+                was asked to inspect 100 healthy and diseased plants over two
+                weeks.
+            </p>
+
+            <p>
+                The extension agents' scores went from about 35% to about 50%
+                after training.
+                Two weeks of using the app added very little on top, which came
+                out at 50.5%, and the difference wasn't statistically
+                significant.
+                The farmers' scores hardly moved at all, from about 30% to
+                about 31%
+                (<xref ref="biblio-mrisho-2020" text="custom">Mrisho et al., 2020</xref>).
+                The authors say that ongoing work in western Kenya suggests
+                Nuru is improving farmers' diagnosis skills.
+                The numbers in the paper don't show it yet.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-lessons">
+            <title>What to take from it</title>
+
+            <p>
+                Nuru is honest about its limits, which is a good sign.
+                The authors say single-leaf diagnosis is unreliable.
+                They say a plant can be infected without showing symptoms, so a
+                clean leaf doesn't always mean a clean plant.
+                They also say the app could get worse if you add more
+                conditions that look alike.
+            </p>
+
+            <p>
+                It was designed for where it's used.
+                It works offline, and it speaks Swahili.
+                But it was trained on photos from coastal Tanzania, and tested
+                in Tanzania and in Busia.
+                The paper doesn't report that anyone retrained it for Kenya.
+                That doesn't mean it fails there.
+                It means that nobody has shown us whether it does.
+            </p>
+
+            <p>
+                And it still took a team of researchers, experts to label
+                thousands of photos, and a long run of testing, to get a tool
+                that's right most of the time on three conditions.
+                Hold on to that.
+                It's what David talks about in the next section.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 137                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-how-does-ai-impact-development-137">
+        <title>AI for People Who Aren't a Market</title>
+
+        <introduction>
+            <p>
+                David and I talked about this in the first of two episodes
+                (<xref ref="biblio-podcast-137" text="custom">Clements and Stern, episode 137, 2025</xref>).
+                It's about twenty-seven minutes.
+                You don't need to listen before reading on, but it's worth
+                hearing at some point.
+                It's also at
+                <url href="https://www.idems.international/podcast/137-ai-in-international-development-part-1/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-how-does-ai-impact-development-podcast-137">
+                <caption>The IDEMS Podcast, episode 137: AI in International Development, Part 1</caption>
+                <interactive xml:id="int-how-does-ai-impact-development-podcast-137"
+                             iframe="https://www.idems.international/podcast-player/6572/137-ai-in-international-development-part-1.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+
+            <p>
+                I'll be honest about how the episode starts.
+                I'm a data scientist, and I said I was interested in AI but
+                couldn't see how it connected to international development.
+                David's answer started with a forum he'd been at, with funders
+                and the head of a foundation.
+                What follows is David's account of it, and we haven't checked
+                his claims beyond what he told us.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-farmers">
+            <title>Farmers need it too</title>
+
+            <p>
+                At the forum, David says, the head of the foundation joked
+                that farmers in low-resource places shouldn't care about AI.
+                He disagreed.
+                Farmers in those places need to identify crop pests and plant
+                diseases just as much as anyone, and a phone camera can help.
+            </p>
+
+            <p>
+                The technique isn't new.
+                David points out that image recognition has been around a long
+                time, and that his aunt uses it on her phone to identify the
+                birds in her garden.
+                The catch is that it only works if there's a bank of labelled
+                images to learn from.
+                In low-resource places, he says, those banks mostly don't
+                exist.
+                That's why the tools fail exactly where they're needed.
+            </p>
+
+            <p>
+                This is what Nuru's 2,756 labelled photos were.
+                It's an image bank, and somebody had to build it.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-who-pays">
+            <title>Who pays?</title>
+
+            <p>
+                So who builds the image bank?
+                David's answer is that the incentives are different, even
+                though the need isn't.
+                AI is seen first as a commercial opportunity, and farmers in
+                Niger, he says, aren't a sensible market for it.
+                He says India is building image banks and using existing
+                algorithms well, but mostly inside closed commercial products
+                that don't carry over to other places.
+            </p>
+
+            <p>
+                His suggestion is to build tools on established, open-source
+                methods, with local students and researchers doing the work.
+                There are more of them, and it can be cost-effective.
+                It would need grant funding to start, he says, and venture
+                capital wouldn't fit.
+                If it works, the tools could be reused elsewhere.
+            </p>
+
+            <p>
+                That's worth comparing with Nuru.
+                The project describes itself as publicly supported.
+                So it's one example of a tool that wasn't built to turn a
+                profit.
+                But it doesn't tell us how it's kept going, and we haven't
+                looked.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-advice">
+            <title>Who gives the advice?</title>
+
+            <p>
+                Here's a point I hadn't thought about.
+                David says the best pest and disease app he knows was made by
+                a pesticide company.
+                Its business is selling pesticide once the pest has been
+                identified.
+                Pesticide isn't always the best treatment, so an identification
+                app owned by the company that sells the cure has a conflict of
+                interest.
+            </p>
+
+            <p>
+                His view is that the advice after the identification should
+                come from academic or expert groups who can give balanced
+                advice.
+                In Nuru's case, the paper says the app gives its advice offline
+                and can connect farmers to researcher experts when there's a
+                network.
+                That's a different arrangement from the pesticide company, though
+                the paper can't tell us how well it works in practice.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-good-enough">
+            <title>Good enough, and not the newest</title>
+
+            <p>
+                It feels as if AI is moving very fast.
+                David agrees it does, but says that comes mostly from
+                generative AI.
+                The techniques he thinks are needed for development date from
+                the 1990s, and took more than thirty years to become usable at
+                scale.
+                Generative AI also depends on language, and he says minority
+                languages still have a long way to go.
+            </p>
+
+            <p>
+                So he'd rather aim for tools that are <q>good enough to be
+                functional</q>.
+                They work offline, on a phone.
+                Cases the tool can't identify can go into a queue for a human.
+                Nuru fits this fairly well.
+                It's not the newest idea, it runs without a connection, and it
+                says in plain terms where it's weak.
+            </p>
+
+            <p>
+                David ends by saying that identifying a pest or disease is a
+                solvable part of a much bigger problem.
+                The hard part, he says, is the human and social infrastructure
+                around it.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Podcast 138                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-how-does-ai-impact-development-138">
+        <title>Feedback, and Keeping People in the Loop</title>
+
+        <introduction>
+            <p>
+                The second episode moves from farms to classrooms
+                (<xref ref="biblio-podcast-138" text="custom">Clements and Stern, episode 138, 2025</xref>).
+                It's about twenty minutes, and it's also at
+                <url href="https://www.idems.international/podcast/138-ai-in-international-development-part-2/">idems.international</url>.
+                Kenya comes up here, where it didn't in the first one.
+            </p>
+
+            <figure xml:id="fig-how-does-ai-impact-development-podcast-138">
+                <caption>The IDEMS Podcast, episode 138: AI in International Development, Part 2</caption>
+                <interactive xml:id="int-how-does-ai-impact-development-podcast-138"
+                             iframe="https://www.idems.international/podcast-player/6599/138-ai-in-international-development-part-2.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-feedback">
+            <title>Feedback without machine learning</title>
+
+            <p>
+                David starts with programs from over fifty years ago, which
+                gave feedback using choices that someone had written in
+                advance.
+                He calls it a <q>choose your own adventure</q>, and I called it
+                a flowchart.
+                He says we still don't use these well in education.
+            </p>
+
+            <p>
+                His example is STACK, the question system used in this book.
+                If you leave out a bracket in a maths answer, STACK can tell,
+                because it can read and work with the algebra.
+                Someone wrote that feedback, and it doesn't change from one
+                student to the next.
+            </p>
+
+            <p>
+                He also makes a point about scale that I'd not heard put this
+                way.
+                If 2% of 100,000 students make the same mistake, that's 2,000
+                students.
+                That's enough to see the pattern and improve the feedback,
+                with no machine learning at all.
+                The catch, he says, is that the field hasn't collaborated on
+                how to give good feedback, so every system starts again.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-interpret">
+            <title>Where AI could help</title>
+
+            <p>
+                David's suggestion is to use AI for one narrow job.
+                A student types an answer in their own words, and the AI works
+                out what they meant, checking with the student if it isn't
+                sure.
+                Then the written feedback takes over.
+                The feedback stays in the hands of the people who wrote it.
+            </p>
+
+            <p>
+                Working out what someone meant is a much smaller problem than
+                answering anything at all.
+                So a smaller model could do it, he says, possibly on a phone.
+                That ties back to the last section.
+                It's good enough, it's small, and it can work offline.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-humans">
+            <title>Helping people, not replacing them</title>
+
+            <p>
+                I asked about Kenya, where we work and where David used to
+                teach.
+                David says that in Kenya a tutor market is growing, where
+                middle-class families hire university students to tutor their
+                children.
+                He suggests an AI assistant could support those tutors, and
+                even help to set standards for the work.
+                He says that most technologies that have taken off in Kenya
+                keep people in the loop, and gives M-Pesa as the classic
+                example.
+                He says it has created more employment than almost anything
+                else he knows.
+            </p>
+
+            <p>
+                Then I asked why this would work better in Kenya than in the
+                UK.
+                His answer is about incentives again.
+                In Europe, he says, labour is expensive, so AI is sold as a way
+                to cut it.
+                In Kenya, labour isn't the main cost, so a tool that helps
+                people can create work instead.
+                That's his view, and it's a big claim.
+                It's one to test against what you see around you.
+            </p>
+
+            <p>
+                Go back to Busia.
+                Nuru didn't replace the extension agents.
+                If anything, the study suggests they matter more.
+                Training moved their scores, and two weeks with the app moved
+                them very little.
+                The farmers' scores stayed where they were.
+                A phone gives a farmer an answer.
+                It doesn't give her the skill, or someone to ask when she
+                disagrees.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. What else is out there                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-how-does-ai-impact-development-landscape">
+        <title>What Else Is Out There?</title>
+
+        <p>
+            Nuru is one tool.
+            Wayan Vota, who co-founded ICTworks, has put together a list of 18
+            AI uses in international development.
+            They cover health, humanitarian relief, climate, agriculture,
+            education and governance, among others
+            (<xref ref="biblio-ictworks-2024" text="custom">Vota, 2024</xref>).
+            It includes an app, Plantix, that identifies plant pests from
+            photos, like Nuru.
+            It also includes a flood forecasting service, a tool that listens
+            for illegal logging, and a maths tutor in India.
+            One entry is a study that predicted election violence in Kenya
+            50 to 150 days ahead, which the post says was 85% accurate.
+            That figure is only reported in the post, and we haven't looked up
+            the original study.
+        </p>
+
+        <p>
+            Two things are worth noticing about the list.
+            First, it comes from the projects themselves, so what it says
+            about how well each tool works is what the projects say.
+            Second, lists go out of date.
+            The post notes that one of them, a malaria test read by a
+            smartphone, is no longer active.
+            So a list like this is a good place to start looking, and a poor
+            place to stop.
+        </p>
+
+        <p>
+            It's different from the posts that come from software companies.
+            One, from a company that sells documentation software, says AI is
+            changing learning and development at work.
+            It talks about personalised learning paths, instant feedback and
+            analytics, and it ends by promoting the company's products
+            (<xref ref="biblio-madcap" text="custom">Ather, n.d.</xref>).
+            It doesn't mention low-resource settings at all.
+            The page gives two publication dates, 2023 and 2026, so we can't
+            tell which is right.
+            It's a good example of what AI sounds like when somebody is selling
+            it.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Practise (STACK)                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-how-does-ai-impact-development-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO: STACK question to go here.
+        </p>
+
+        <!-- Ideas, based on the case study:
+             - Give the one-leaf and six-leaf accuracy figures for a condition
+               and ask which result is more believable, and why.
+             - Match each statement (works offline, trained on Tanzanian
+               images, tested in Busia) to what it does and doesn't tell you.
+        -->
+
+        <!--
+        <exercise xml:id="ex-how-does-ai-impact-development-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-how-does-ai-impact-development-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Try It: data first                                          -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-how-does-ai-impact-development-worked-example">
+        <title>Try It: One Leaf or Six?</title>
+
+        <introduction>
+            <p>
+                Here are the figures from the field test of Nuru.
+                They're from the paper, and they show how often the app got
+                the diagnosis right on 50 plants.
+                We'll look at the data first, and talk about it afterwards.
+            </p>
+
+            <table xml:id="table-how-does-ai-impact-development-accuracy">
+                <title>Percentage of leaves diagnosed correctly by Nuru in the field</title>
+
+                <tabular halign="left">
+                    <col halign="left" width="40%"/>
+                    <col halign="left" width="30%"/>
+                    <col halign="left" width="30%"/>
+                    <row header="yes" bottom="minor">
+                        <cell>Condition</cell>
+                        <cell>One leaf</cell>
+                        <cell>Six leaves</cell>
+                    </row>
+                    <row>
+                        <cell>CMD</cell>
+                        <cell>59</cell>
+                        <cell>93</cell>
+                    </row>
+                    <row>
+                        <cell>CBSD</cell>
+                        <cell>21</cell>
+                        <cell>73</cell>
+                    </row>
+                    <row>
+                        <cell>Cassava green mite damage</cell>
+                        <cell>56</cell>
+                        <cell>93</cell>
+                    </row>
+                </tabular>
+            </table>
+        </introduction>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-look">
+            <title>Look first</title>
+
+            <p>
+                Spend ten minutes with the table, or with R if you'd like to
+                plot it.
+                Write down three things you notice.
+                Don't worry about being clever.
+            </p>
+
+            <program language="r">
+                <code>
+accuracy &lt;- data.frame(
+  condition  = c("CMD", "CBSD", "Cassava green mite"),
+  one_leaf   = c(59, 21, 56),
+  six_leaves = c(93, 73, 93)
+)
+
+# How much does looking at six leaves add?
+accuracy$gain &lt;- accuracy$six_leaves - accuracy$one_leaf
+accuracy
+
+barplot(t(as.matrix(accuracy[, c("one_leaf", "six_leaves")])),
+        beside = TRUE, names.arg = accuracy$condition,
+        legend.text = c("One leaf", "Six leaves"),
+        ylab = "Diagnosed correctly (%)", ylim = c(0, 100))
+                </code>
+                <output>
+           condition one_leaf six_leaves gain
+1                CMD       59         93   34
+2               CBSD       21         73   52
+3 Cassava green mite       56         93   37
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-how-does-ai-impact-development-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                Six leaves is better than one for every condition.
+                The gain is biggest for CBSD, which goes up by 52 percentage
+                points, but it's the condition with the lowest figures
+                either way.
+                Even with six leaves, the app gets about one CBSD plant in four
+                wrong.
+            </p>
+
+            <p>
+                One reading from a single leaf is a noisy measurement.
+                A plant has many leaves, and they don't all show the problem
+                the same way.
+                Looking at more of them gives the app more to go on.
+                The authors don't claim more than that, and neither should we.
+            </p>
+
+            <p>
+                Now think about what this means for the farmer.
+                Six leaves per plant is more work than one.
+                And the table says nothing about which mistake costs her more:
+                being told a sick plant is healthy, or being told a healthy
+                plant is sick.
+                That's a question for Chapter 9, but it's worth having in the
+                back of your mind.
+            </p>
+
+            <p>
+                Also, these figures are from one study, on 50 plants that
+                experts chose.
+                The paper reports much lower accuracy for plants with only mild
+                symptoms.
+                So it's a good guide to what the app can do, and not a promise
+                for every plant in every field.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 7. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-how-does-ai-impact-development">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-1">
+            <title>Profile Nuru</title>
+            <statement>
+                <p>
+                    Write a short profile of Nuru, answering these questions.
+                    <ol>
+                        <li>Who built it, and who pays for it?</li>
+                        <li>Who uses it, and who else is affected by it?</li>
+                        <li>What data was it trained on, and where did that data come from?</li>
+                        <li>What advice does it give?</li>
+                        <li>What happens if it's wrong, and who pays for that?</li>
+                        <li>Where is the human in the loop?</li>
+                    </ol>
+                    Say where you've had to guess, because the chapter doesn't
+                    tell you.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-2">
+            <title>Coastal Tanzania to Busia</title>
+            <statement>
+                <p>
+                    Nuru was trained on photos from the coast of Tanzania, and
+                    tested in Busia County.
+                    Suppose you work for a county government elsewhere in
+                    Kenya, and you're asked whether to give it to extension
+                    agents.
+                    What would you want to know first?
+                    Write down three questions, and say what answer would
+                    change your mind.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-3">
+            <title>Which mistake?</title>
+            <statement>
+                <p>
+                    With one leaf, Nuru identified CBSD correctly 21% of the
+                    time.
+                    Think about two kinds of mistake.
+                    In one, it says a plant with CBSD is healthy.
+                    In the other, it says a healthy plant has CBSD.
+                    Which is worse for a farmer, and why?
+                    Does your answer change if the farmer's neighbours are
+                    also growing cassava?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-4">
+            <title>Why didn't the farmers' scores move?</title>
+            <statement>
+                <p>
+                    In Busia, the farmers' scores went from about 30% to about
+                    31% over two weeks.
+                    Suggest at least three reasons why.
+                    For each, say what data you'd want to see to find out
+                    whether it's true.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-5">
+            <title>Who pays?</title>
+            <statement>
+                <p>
+                    David says farmers in Niger aren't a sensible market for
+                    AI, and so the incentives are different.
+                    Find out who pays for Nuru today.
+                    Is it still being developed?
+                    Does what you find match what David says should happen?
+                    Say how you know.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-6">
+            <title>The pesticide app</title>
+            <statement>
+                <p>
+                    David says an app that identifies pests, made by a company
+                    that sells pesticide, has a conflict of interest.
+                    Think of another AI tool used in Kenya, where the same
+                    organisation both gives advice and gains from what you do
+                    next.
+                    What would you change to protect the user?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-7">
+            <title>Replace or help?</title>
+            <statement>
+                <p>
+                    Think of a job in Kenya that an AI tool could do, such as
+                    answering questions in a clinic or marking an exam.
+                    Describe one version of the tool that replaces the person,
+                    and one that helps the person.
+                    Who benefits, and who loses, in each?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-8">
+            <title>Check a list</title>
+            <statement>
+                <p>
+                    Pick one of the 18 uses in the ICTworks post.
+                    Find out whether it's still running, who pays for it, and
+                    whether anyone outside the project has tested how well it
+                    works.
+                    Write a paragraph on what you found, and what you couldn't
+                    find.
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-how-does-ai-impact-development">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-mrisho-2020">
+            Mrisho, Mbilinyi, Ndalahwa, Ramcharan, Kehs, McCloskey, Murithi,
+            Hughes and Legg (2020). Accuracy of a smartphone-based object
+            detection model, PlantVillage Nuru, in identifying the foliar
+            symptoms of the viral diseases of cassava, CMD and CBSD.
+            Frontiers in Plant Science, 11, article 590889.
+            <url href="https://doi.org/10.3389/fpls.2020.590889"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-cgiar-nuru">
+            CGIAR Monitoring, Evaluation and Learning (2019). Innovation
+            record for PlantVillage Nuru (reporting year 2019). Reported by
+            the project, not independently evaluated.
+            <url href="https://mel.cgiar.org/innovation/getinnovationview/id/251"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-137">
+            Clements, L. and Stern, D. (2025). The IDEMS Podcast, episode 137:
+            AI in International Development, Part 1.
+            <url href="https://www.idems.international/podcast/137-ai-in-international-development-part-1/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-138">
+            Clements, L. and Stern, D. (2025). The IDEMS Podcast, episode 138:
+            AI in International Development, Part 2.
+            <url href="https://www.idems.international/podcast/138-ai-in-international-development-part-2/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-ictworks-2024">
+            Vota, W. (2024). 18 real-world uses of artificial intelligence in
+            international development today. ICTworks, 1 August 2024.
+            <url href="https://www.ictworks.org/artificial-intelligence-in-international-development/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-madcap">
+            Ather, M. S. (n.d.). How AI is transforming learning and
+            development: what you need to know. MadCap Software blog (guest
+            post).
+            <url href="https://www.madcapsoftware.com/blog/the-impact-of-ai-in-learning-and-development/"/>.
+        </biblio>
+    </references>
+</chapter>

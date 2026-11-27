@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<!--
+  PROTOTYPE: "Where do you draw the line?" (chapter 9).
+  Two contexts so far: 1 = cancer screening, 2 = spam filter.
+  The student drags a line over a histogram of scores. After "Submit Answers" the page
+  reveals the true groups, the four counts, sensitivity and specificity, the
+  costs, and where other cost views would put the line on the same data.
+  There is no right answer. The mark is a completion mark (1/1 for any line).
+  The ten per-mille figures, costs and ratios below are teaching values, not
+  real data. They are meant to be argued about.
+-->
+  <question type="stack">
+    <name>
+      <text>Where do you draw the line? (false positives and false negatives)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[[[if test="ctx=1"]]
+<p><strong>Cancer screening.</strong>
+A county hospital in Kenya runs a screening day for {#N#} adults.
+A blood test gives each person a biomarker level.
+People with the cancer tend to have higher levels,
+but plenty of people without it have high levels too.
+The numbers here are invented.</p>
+<p>From earlier screening days, the hospital knows that about {#pr#} in every 100 adults screened have this cancer.
+About two thirds of the people without it score between {#a0#} and {#b0#}.
+About two thirds of the people with it score between {#a1#} and {#b1#}.
+So a level in the overlap could belong to either.</p>
+<p>You choose the line.
+People at or above the line are called <em>positive</em>
+and referred for a biopsy.
+People below it are called <em>negative</em> and sent home.
+You can see everyone's level, but not who really has the cancer.</p>
+[[else]]
+<p><strong>Spam filter.</strong>
+A company in Nairobi gets {#N#} emails in a week.
+The filter gives each email a spam score from 0 to 100.
+Spam tends to score higher,
+but plenty of real emails score high too.
+The numbers here are invented.</p>
+<p>From earlier weeks, the company knows that about {#pr#} in every 100 emails are spam.
+About two thirds of the real emails score between {#a0#} and {#b0#}.
+About two thirds of the spam scores between {#a1#} and {#b1#}.
+So a score in the overlap could belong to either.</p>
+<p>You choose the line.
+Emails at or above the line are called <em>positive</em>
+and go to the spam folder.
+Emails below it are called <em>negative</em> and go to the inbox.
+You can see every email's score, but not which ones are really spam.</p>
+[[/if]]
+
+<p>Each bar shows how many [[if test="ctx=1"]]people[[else]]emails[[/if]]
+had a score in that range.
+Drag the round handle under the graph to place your line.
+There's no right answer here.
+We want to see where you'd put it, and why.</p>
+
+[[jsxgraph width="100%" height="360px" input-ref-ans1="thrRef"]]
+var smin = {#smin#}, smax = {#smax#}, bw = {#bw#}, nb = {#nb#};
+var cnt = {#ctot#};
+var ymax = Math.max.apply(null, cnt) * 1.15;
+var pad = (smax - smin) * 0.05;
+var yh = -ymax * 0.1;
+var board = JXG.JSXGraph.initBoard(divid, {
+    boundingbox: [smin - pad, ymax, smax + pad, -ymax * 0.25],
+    axis: true,
+    showCopyright: false,
+    showNavigation: false,
+    pan: {enabled: false},
+    zoom: {enabled: false}
+});
+board.defaultAxes.y.defaultTicks.setAttribute({generateLabelText: function(tick, zero, value) {
+    return value < -1e-9 ? '' : String(Math.round(value));
+}});
+for (var k = 0; k < nb; k++) {
+    if (cnt[k] > 0) {
+        var x0 = smin + k * bw, x1 = x0 + bw;
+        board.create('polygon', [[x0, 0], [x1, 0], [x1, cnt[k]], [x0, cnt[k]]], {
+            fillColor: '#94a3b8', fillOpacity: 0.85,
+            borders: {strokeColor: '#ffffff', strokeWidth: 1, fixed: true, highlight: false},
+            vertices: {visible: false, fixed: true},
+            fixed: true, highlight: false, hasInnerPoints: false
+        });
+    }
+}
+var rail = board.create('segment', [[smin - pad, yh], [smax + pad, yh]], {
+    strokeColor: '#cbd5e1', strokeWidth: 8, fixed: true, highlight: false,
+    firstArrow: false, lastArrow: false
+});
+rail.point1.setAttribute({visible: false, fixed: true});
+rail.point2.setAttribute({visible: false, fixed: true});
+var g = board.create('glider', [smin + (smax - smin) * 0.5, yh, rail], {
+    name: '', size: 9, strokeColor: '#1d4ed8', fillColor: '#2563eb', highlight: true
+});
+board.create('polygon', [
+    [function() { return g.X(); }, 0],
+    [smax + pad, 0],
+    [smax + pad, ymax],
+    [function() { return g.X(); }, ymax]
+], {
+    fillColor: '#f59e0b', fillOpacity: 0.12,
+    borders: {visible: false}, vertices: {visible: false},
+    fixed: true, highlight: false, hasInnerPoints: false
+});
+board.create('line', [
+    [function() { return g.X(); }, 0],
+    [function() { return g.X(); }, 1]
+], {strokeColor: '#1e293b', strokeWidth: 3, fixed: true, highlight: false});
+board.create('text', [function() { return g.X() - pad * 0.3; }, ymax * 0.95, 'called negative'], {
+    anchorX: 'right', fontSize: 14, fixed: true, highlight: false
+});
+board.create('text', [function() { return g.X() + pad * 0.3; }, ymax * 0.95, 'called positive'], {
+    anchorX: 'left', fontSize: 14, fixed: true, highlight: false
+});
+board.create('text', [function() { return g.X() + pad * 0.45; }, yh, function() { return 'line at ' + g.X().toFixed(1); }], {
+    anchorX: 'left', anchorY: 'middle', fontSize: 14, fixed: true, highlight: false
+});
+stack_jxg.bind_point(thrRef, g);
+[[/jsxgraph]]
+<p style="text-align:center;">[[if test="ctx=1"]]Biomarker level (made-up units)[[else]]Spam score[[/if]]</p>
+
+<div style="display:none;">[[input:ans1]] [[validation:ans1]]</div>
+
+
+<p>Move the handle at least once, then press Submit Answers. You can move the line and submit again as often as you like.</p>
+
+[[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>There isn't one right line for these scores.
+Where you'd put it depends on what each kind of mistake costs, and on who pays.
+Try again for a new set of scores. The share of people who really are positive changes every time,
+and so does the number of false alarms your line gives.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* ---------- Which context? 1 = cancer screening, 2 = spam filter ---------- */
+ctx: rand(2)+1;
+N: 1000;
+
+/* Settings per context (invented teaching values):
+   lowest score, highest score, mean and sd of the negatives,
+   lowest and highest number of positives out of 1000 (base rate). */
+smin_l: [0, 0];
+smax_l: [40, 100];
+mu0_l:  [10, 25];
+sd0_l:  [3, 12];
+pmin_l: [20, 450];
+pmax_l: [80, 750];
+
+smin: smin_l[ctx];
+smax: smax_l[ctx];
+mu0:  mu0_l[ctx];
+sd0:  sd0_l[ctx];
+
+/* Random base rate: the number of real positives out of 1000 */
+n_pos: pmin_l[ctx] + rand(pmax_l[ctx]-pmin_l[ctx]+1);
+n_neg: N - n_pos;
+
+/* Random separation and spread: the groups always overlap */
+dd:  (13+rand(8))/10;          /* gap between group means, in sds: 1.3 to 2.0 */
+mu1: mu0 + dd*sd0;
+sd1: sd0*(9+rand(4))/10;       /* positives are 0.9 to 1.2 times as spread */
+
+/* Normal random numbers by the Box-Muller method */
+zr() := block([u1,u2],
+    u1: (rand(999999)+1)/1000000.0,
+    u2: rand(1000000)/1000000.0,
+    float(sqrt(-2*log(u1))*cos(2*%pi*u2)));
+
+clampr(x) := float(max(smin, min(smax, round(10*x)/10)));
+
+negs: makelist(clampr(mu0+sd0*zr()), i, 1, n_neg);
+poss: makelist(clampr(mu1+sd1*zr()), i, 1, n_pos);
+
+/* Histogram bins */
+nb: 50;
+bw: float((smax-smin)/nb);
+binof(s) := max(1, min(nb, floor((s-smin)/bw)+1));
+nbin: map(binof, negs);
+pbin: map(binof, poss);
+cn: makelist(length(sublist(nbin, lambda([b], is(b=k)))), k, 1, nb);
+cp: makelist(length(sublist(pbin, lambda([b], is(b=k)))), k, 1, nb);
+ctot: cn + cp;
+
+/* Context shown to the student: rough base rate and typical score ranges (about two thirds of each group) */
+pr: round(n_pos/10);
+fmtc(x) := if ctx=1 then float(round(10*x)/10) else round(x);
+a0: fmtc(mu0-sd0);
+b0: fmtc(mu0+sd0);
+a1: fmtc(mu1-sd1);
+b1: fmtc(mu1+sd1);
+
+/* One decimal place, as text */
+fmt1(x) := float(round(10*x)/10);
+
+/* Counting and cost helpers */
+cnt_ge(L, thr) := length(sublist(L, lambda([s], is(s>=thr))));
+costf(thr, cfp, cfn) := cfp*cnt_ge(negs, thr) + cfn*(n_pos - cnt_ge(poss, thr));
+cand: append([smin], makelist(float(smin+bw*k), k, 1, nb-1), [float(smax+bw)]);
+bestt(cfp, cfn) := block([cs, m, j],
+    cs: map(lambda([x], costf(x, cfp, cfn)), cand),
+    m: lmin(cs),
+    j: first(sublist_indices(cs, lambda([c], is(c=m)))),
+    cand[j]);
+
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>context {#ctx#}, {#n_pos#} positives, gap {#dd#}, spread {#sd1/sd0#}</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text>{#ctx#}, {#n_pos#}, {#dd#}</text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<h4>Here's what your line did</h4>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<h4>Here's what your line did</h4>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<h4>Here's what your line did</h4>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>[(smin+smax)/2, 0]</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/* The student's line. ans1 is a point [x, y] from the handle. */
+thr: float(first(ans1));
+
+TP: cnt_ge(poss, thr);
+FP: cnt_ge(negs, thr);
+FN: n_pos - TP;
+TN: n_neg - FP;
+flagged: TP + FP;
+sens: float(TP/n_pos);
+spec: float(TN/n_neg);
+ppv: if flagged>0 then float(TP/flagged) else 0;
+fprate: float(FP/n_neg);
+fnrate: float(FN/n_pos);
+lean: if fprate > fnrate + 0.05 then 1 elseif fnrate > fprate + 0.05 then 2 else 3;
+
+/* Where two other views of the costs would put the line on the same scores.
+   Teaching ratios only: a miss costing 20 false alarms, or a false alarm costing 10 misses. */
+t_miss: bestt(1, 20);
+t_alarm: bestt(10, 1);
+fp_miss: cnt_ge(negs, t_miss);
+fn_miss: n_pos - cnt_ge(poss, t_miss);
+fp_alarm: cnt_ge(negs, t_alarm);
+fn_alarm: n_pos - cnt_ge(poss, t_alarm);
+
+/* Teaching cost for the cancer context: about $60 (KES 7,800) per unneeded biopsy */
+kes_fp: 7800*FP;
+usd_fp: 60*FP;
+
+/* Position of the line for the picture, kept inside the plot */
+thr_plot: max(smin - 0.05*(smax-smin), min(smax + 0.05*(smax-smin), thr));]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Any line earns the completion mark.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ans1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty>0</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You put the line at {#fmt1(thr)#}.
+That called {#flagged#} [[if test="ctx=1"]]people[[else]]emails[[/if]] positive
+and {#N-flagged#} negative.
+Here's the picture again, now with the real groups showing.</p>
+
+[[jsxgraph width="100%" height="360px"]]
+var smin = {#smin#}, smax = {#smax#}, bw = {#bw#}, nb = {#nb#};
+var cn = {#cn#}, cp = {#cp#};
+var thr = {#thr_plot#}, tMiss = {#t_miss#}, tAlarm = {#t_alarm#};
+var tot = [];
+for (var k = 0; k < nb; k++) { tot.push(cn[k] + cp[k]); }
+var ymax = Math.max.apply(null, tot) * 1.15;
+var pad = (smax - smin) * 0.05;
+var board = JXG.JSXGraph.initBoard(divid, {
+    boundingbox: [smin - pad, ymax, smax + pad, -ymax * 0.25],
+    axis: true,
+    showCopyright: false,
+    showNavigation: false,
+    pan: {enabled: false},
+    zoom: {enabled: false}
+});
+board.defaultAxes.y.defaultTicks.setAttribute({generateLabelText: function(tick, zero, value) {
+    return value < -1e-9 ? '' : String(Math.round(value));
+}});
+function bar(x0, x1, y0, y1, col) {
+    board.create('polygon', [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], {
+        fillColor: col, fillOpacity: 0.9,
+        borders: {strokeColor: '#ffffff', strokeWidth: 1, fixed: true, highlight: false},
+        vertices: {visible: false, fixed: true},
+        fixed: true, highlight: false, hasInnerPoints: false
+    });
+}
+for (var k = 0; k < nb; k++) {
+    var x0 = smin + k * bw, x1 = x0 + bw;
+    if (cn[k] > 0) { bar(x0, x1, 0, cn[k], '#94a3b8'); }
+    if (cp[k] > 0) { bar(x0, x1, cn[k], cn[k] + cp[k], '#d55e00'); }
+}
+function vline(x, col, dash, w, label, yfrac, side) {
+    board.create('line', [[x, 0], [x, 1]], {
+        strokeColor: col, strokeWidth: w, dash: dash, fixed: true, highlight: false
+    });
+    board.create('text', [x + (side === 'l' ? -1 : 1) * pad * 0.3, ymax * yfrac, label], {
+        anchorX: side === 'l' ? 'right' : 'left', fontSize: 13, strokeColor: col, fixed: true, highlight: false
+    });
+}
+vline(tMiss, '#0072b2', 2, 2, 'misses cost more', 0.88, tMiss > smax - (smax - smin) * 0.3 ? 'l' : 'r');
+vline(tAlarm, '#009e73', 2, 2, 'false alarms cost more', 0.78, tAlarm > smax - (smax - smin) * 0.3 ? 'l' : 'r');
+vline(thr, '#1e293b', 0, 3, 'your line', 0.97, thr > smax - (smax - smin) * 0.2 ? 'l' : 'r');
+[[/jsxgraph]]
+<p style="text-align:center;">
+<span style="color:#64748b;">&#9632;</span> really negative
+&nbsp;&nbsp;
+<span style="color:#d55e00;">&#9632;</span> really positive
+&nbsp;&nbsp;
+Solid line: yours. Dashed lines: other views of the costs (explained below).</p>
+
+<h4>The four counts</h4>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr>
+<th style="border:1px solid #94a3b8; padding:6px 10px;"></th>
+<th style="border:1px solid #94a3b8; padding:6px 10px;">[[if test="ctx=1"]]Has the cancer[[else]]Really spam[[/if]]</th>
+<th style="border:1px solid #94a3b8; padding:6px 10px;">[[if test="ctx=1"]]Doesn't have it[[else]]Real email[[/if]]</th>
+</tr>
+<tr>
+<th style="border:1px solid #94a3b8; padding:6px 10px;">Called positive</th>
+<td style="border:1px solid #94a3b8; padding:6px 10px;"><strong>{#TP#}</strong> true positives</td>
+<td style="border:1px solid #94a3b8; padding:6px 10px;"><strong>{#FP#}</strong> false positives</td>
+</tr>
+<tr>
+<th style="border:1px solid #94a3b8; padding:6px 10px;">Called negative</th>
+<td style="border:1px solid #94a3b8; padding:6px 10px;"><strong>{#FN#}</strong> false negatives</td>
+<td style="border:1px solid #94a3b8; padding:6px 10px;"><strong>{#TN#}</strong> true negatives</td>
+</tr>
+</table>
+
+[[if test="flagged=N"]]
+<p>Your line is so far left that everything is called positive.
+Nobody is missed, so there are no false negatives.
+But every [[if test="ctx=1"]]healthy person[[else]]real email[[/if]] is flagged too.
+A line like this isn't really sorting anyone.
+It's worth asking when a rule like "flag everything" might still be the right call.</p>
+[[else]][[if test="flagged=0"]]
+<p>Your line is so far right that nothing is called positive.
+There are no false positives, because nobody is flagged.
+But every
+[[if test="ctx=1"]]person with the cancer[[else]]spam email[[/if]]
+is missed.
+It's worth asking when a rule like "flag nothing" might still be the right call.</p>
+[[/if]][[/if]]
+
+<h4>Sensitivity and specificity</h4>
+<p>[[if test="ctx=1"]]{#n_pos#} of the {#N#} people really had the cancer.[[else]]{#n_pos#} of the {#N#} emails really were spam.[[/if]]
+Your line found {#TP#} of them, which is {#fmt1(100*sens)#}%.
+That's the <em>sensitivity</em>.
+It says how good the line is at finding the ones that really are positive.</p>
+<p>[[if test="ctx=1"]]{#n_neg#} people didn't have the cancer.[[else]]{#n_neg#} emails were real.[[/if]]
+Your line correctly left {#TN#} of them alone, which is {#fmt1(100*spec)#}%.
+That's the <em>specificity</em>.
+It says how good the line is at clearing the ones that really are negative.</p>
+[[if test="flagged>0"]]
+<p>Of the {#flagged#} [[if test="ctx=1"]]people[[else]]emails[[/if]] you flagged, {#TP#} really were positive,
+which is {#fmt1(100*ppv)#}%.
+[[if test="ctx=1"]]
+This time only {#n_pos#} in {#N#} people had the cancer.
+When few people have it, even a small share of false alarms among the many who don't can outnumber the real cases.
+Try again and you'll get a different share.
+[[else]]
+This time {#n_pos#} in {#N#} emails were spam.
+When most of the mail is spam, most of what you flag really is spam, even with a rough line.
+Try again and you'll get a different share.
+[[/if]]
+</p>
+[[/if]]
+
+<h4>What your line suggests</h4>
+<p>Among the [[if test="ctx=1"]]people without the cancer[[else]]real emails[[/if]],
+your line flagged {#fmt1(100*fprate)#}%.
+Among the [[if test="ctx=1"]]people with the cancer[[else]]spam emails[[/if]],
+it missed {#fmt1(100*fnrate)#}%.</p>
+[[if test="lean=1"]]
+<p>So your line flags a bigger share of the negatives than it misses of the positives.
+[[if test="ctx=1"]]That leans towards sending more healthy people for a biopsy, so that fewer people with cancer are sent home.[[else]]That leans towards sending more real emails to the spam folder, so that less spam reaches the inbox.[[/if]]
+If that's what you meant, the costs below might back you up, or they might not.
+If it isn't, you can move the line and try again.</p>
+[[else]][[if test="lean=2"]]
+<p>So your line misses a bigger share of the positives than it flags of the negatives.
+[[if test="ctx=1"]]That leans towards sending fewer healthy people for a biopsy, even though more people with cancer are sent home.[[else]]That leans towards keeping real emails in the inbox, even though more spam gets through.[[/if]]
+If that's what you meant, the costs below might back you up, or they might not.
+If it isn't, you can move the line and try again.</p>
+[[else]]
+<p>So your line gives about the same share of each kind of mistake.
+It doesn't lean much either way.
+Whether that's the right balance depends on what each mistake costs, which we look at next.</p>
+[[/if]][[/if]]
+
+<h4>What the mistakes cost here</h4>
+[[if test="ctx=1"]]
+<p><strong>A false positive</strong> sends a healthy person for a biopsy.
+That costs a day of travel and work, a procedure fee and some weeks of worry.
+As a teaching figure, say about $60 (KES 7,800) each.
+At that figure, your {#FP#} unneeded biopsies come to about ${#fmt1(usd_fp/1000)#} thousand (KES {#fmt1(kes_fp/1000)#} thousand),
+before counting the worry.</p>
+<p><strong>A false negative</strong> tells someone with cancer that they're fine.
+The cancer is found later, when it's usually harder and more expensive to treat,
+and some people die who could have been treated.
+We haven't put a money figure on that, because the human cost is the point.</p>
+<p>The $60 figure is invented, so you can argue with it.</p>
+<h4>The second stage</h4>
+<p>A positive result here isn't a diagnosis. It's a referral for a biopsy, which checks directly.
+So most false positives get corrected, at a cost.
+A false negative has no second look, because nobody is checking the people who were sent home.</p>
+<h4>How the line could improve</h4>
+<p>The hospital can compare the biopsy results with the biomarker levels of the people it referred.
+Over months, that shows whether the line is too high or too low.
+The people who were sent home are rarely followed up, so the missed cases are the hardest ones to learn from.</p>
+[[else]]
+<p><strong>A false positive</strong> puts a real email in the spam folder.
+Usually that's a small thing.
+Sometimes it's an invoice, a job offer or a school fee reminder that nobody sees in time.
+The cost falls on whoever sent the email and whoever was waiting for it.</p>
+<p><strong>A false negative</strong> lets spam into the inbox.
+Each one costs a few seconds to delete.
+A phishing email is different, because one click can cost someone real money.</p>
+<h4>The second stage</h4>
+<p>Most people glance at the spam folder now and then, so a real email in there is sometimes rescued.
+That softens a false positive.
+A spam email in the inbox gets deleted by the person who sees it.
+So each mistake has its own safety net, though neither net is reliable.</p>
+<h4>How the line could improve</h4>
+<p>When someone moves a message into or out of the spam folder, they're correcting the filter.
+The company can retrain the filter on those corrections, so the scores get better and the line can move.
+A real email that nobody ever finds in the spam folder never gets corrected, though.</p>
+[[/if]]
+
+<h4>The same scores, with different costs</h4>
+<p>The best line depends on the costs as well as the data.
+Here are two other views of the same {#N#} scores.
+The costs are teaching values, so please argue with them.</p>
+<p>If a missed case cost 20 times a false alarm, a team would put the line at {#fmt1(t_miss)#}.
+That gives {#fp_miss#} false positives and {#fn_miss#} false negatives.</p>
+<p>If a false alarm cost 10 times a miss, a team would put the line at {#fmt1(t_alarm)#}.
+That gives {#fp_alarm#} false positives and {#fn_alarm#} false negatives.</p>
+<p>Yours was at {#fmt1(thr)#}, with {#FP#} false positives and {#FN#} false negatives.
+The scores are the same in all three cases. Only the costs change.</p>
+
+<h4>A question to take with you</h4>
+<p>[[if test="ctx=1"]]Who decides what a missed cancer and a needless biopsy are worth?
+Would the patient, the hospital and the funder all agree?
+[[else]]Who decides what a lost email and an unwanted one are worth?
+Would the sender, the receiver and the company's IT team all agree?
+[[/if]]</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>108014041</deployedseed>
+    <deployedseed>1959511246</deployedseed>
+    <deployedseed>816436111</deployedseed>
+    <deployedseed>400722986</deployedseed>
+    <deployedseed>1698316184</deployedseed>
+    <deployedseed>1706780385</deployedseed>
+    <deployedseed>1754389866</deployedseed>
+    <deployedseed>1291409367</deployedseed>
+    <deployedseed>656393818</deployedseed>
+    <deployedseed>1401604798</deployedseed>
+    <deployedseed>1802932511</deployedseed>
+    <deployedseed>1777036950</deployedseed>
+    <deployedseed>991500899</deployedseed>
+    <deployedseed>528739029</deployedseed>
+    <deployedseed>946687141</deployedseed>
+    <deployedseed>1458003917</deployedseed>
+    <deployedseed>1796236703</deployedseed>
+    <deployedseed>77982848</deployedseed>
+    <deployedseed>585717378</deployedseed>
+    <deployedseed>378177958</deployedseed>
+    <deployedseed>782831200</deployedseed>
+    <deployedseed>40912977</deployedseed>
+    <deployedseed>1680345217</deployedseed>
+    <deployedseed>485215521</deployedseed>
+    <deployedseed>1629206318</deployedseed>
+    <deployedseed>1697516062</deployedseed>
+    <deployedseed>1059551007</deployedseed>
+    <deployedseed>409689161</deployedseed>
+    <deployedseed>33668620</deployedseed>
+    <deployedseed>1970620725</deployedseed>
+    <deployedseed>692230212</deployedseed>
+    <deployedseed>142265964</deployedseed>
+    <deployedseed>1239573623</deployedseed>
+    <deployedseed>1594340983</deployedseed>
+    <deployedseed>737232006</deployedseed>
+    <deployedseed>340994868</deployedseed>
+    <deployedseed>547741996</deployedseed>
+    <deployedseed>1371157557</deployedseed>
+    <deployedseed>1604720474</deployedseed>
+    <deployedseed>23399515</deployedseed>
+  </question>
+
+</quiz>

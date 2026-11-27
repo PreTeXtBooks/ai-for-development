@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 3: Innovation, Hype, and Harm  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch3-research.md):
+  - Moodle course section: https://ecampus.idems.international/course/section.php?id=5989 (first third)
+  - Podcasts 263 and 264 (Earthkeepers versus AI Empires, parts 1 and 2),
+    full transcripts read through helpers. Speakers are David Stern and
+    Kate Fleming (not Lily), so they are written about in the third person.
+  - Case study: Kenya's suspended Microsoft/G42 geothermal data centre at
+    Olkaria. David mentions it in 263. Facts come from ONE news page read in
+    full (ThinkGeoEnergy, 8 May 2026) which itself relies on Business Insider
+    Africa and The Star. DatacenterDynamics returned 403. Ruto's "switch off
+    half the country" line is only in a search summary, so it is NOT used.
+  - Try It uses SIMULATED data (diminishing returns with more training data).
+  - Practise (STACK) is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-innovation-hype-and-harm" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Innovation, Hype, and Harm</title>
+
+    <introduction xml:id="intro-innovation-hype-and-harm">
+        <p>
+            Suppose someone offers to build a billion dollar
+            (about KES 130 billion at the 2026 rate) data centre in your
+            country, powered by a volcano.
+            Most of us would say yes.
+            It sounds like innovation.
+            It sounds like jobs, and the future arriving.
+        </p>
+
+        <p>
+            In Kenya, that offer was made, accepted, and then suspended.
+            It's a good place to start a chapter about hype, because it asks
+            a question we don't ask often enough.
+            When a technology is described as inevitable, who is
+            describing it, and what does it need from the people who are
+            supposed to welcome it?
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Explain why a new technology can be exciting and still
+                        have costs that fall on people who didn't choose it.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Separate AI as a set of techniques from the
+                        infrastructure and the story that has grown up around
+                        it.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe what David and Kate mean by the
+                        <q>AI empire</q> and by <q>artificial wealth</q>.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Say why <q>it's inevitable</q> is a claim to check, not
+                        a fact.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Read a table of results and decide when more data or
+                        more computing power has stopped paying for itself.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-innovation-hype-and-harm-case-study">
+        <title>Case Study: A Data Centre Kenya Couldn't Power</title>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-deal">
+            <title>The deal</title>
+
+            <p>
+                About two years before it was suspended, Kenya signed an
+                agreement with Microsoft and G42, an AI company based in the
+                United Arab Emirates, for a large data centre.
+                It was to sit in KenGen's Green Energy Park at Olkaria, a
+                geothermal field in the Rift Valley, so the power would come
+                from steam rising out of the ground.
+                The investment was described as US$1 billion (about KES 130
+                billion).
+                The first stage was meant to be finished by May 2026
+                (<xref ref="biblio-thinkgeoenergy-2026" text="custom">Cariaga, 2026</xref>).
+            </p>
+
+            <p>
+                A data centre is a warehouse of computers.
+                Those computers store data and run the models behind the AI
+                tools many of us use.
+                It's easy to forget that, because we usually call it
+                <q>the cloud</q>.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-power">
+            <title>The power problem</title>
+
+            <p>
+                In May 2026, Kenya's President William Ruto announced that the
+                project was suspended.
+                The reason was electricity.
+                The project would need about one gigawatt of power, and
+                Kenya's total installed capacity is about three gigawatts
+                (<xref ref="biblio-thinkgeoenergy-2026" text="custom">Cariaga, 2026</xref>).
+                So one building would ask for about a third of everything the
+                country can generate.
+                Two other reports quote the President as saying that switching it
+                on would mean having to <q>shut off power for half the
+                country</q>
+                (<xref ref="biblio-techish-datacentre-2026" text="custom">The Analyst, 2026</xref>;
+                <xref ref="biblio-techtrends-2026" text="custom">Kamau, 2026</xref>).
+            </p>
+
+            <p>
+                Be careful with that comparison.
+                Installed capacity isn't the same as what's actually available
+                on a given day, or as how much is being used.
+                One of the reports gives the regulator's figures: 3,192 megawatts
+                of grid-connected capacity in June 2025, and a record peak demand
+                of 2,444 megawatts in January 2026
+                (<xref ref="biblio-techish-datacentre-2026" text="custom">The Analyst, 2026</xref>).
+                Against that peak, one gigawatt is about 41%.
+                The reports round the figures differently, so treat all of this
+                as a rough guide.
+                Even so it tells you something.
+                The planned data centre wasn't a small addition to the grid.
+                It was a very big one.
+            </p>
+
+            <p>
+                There was a money problem too.
+                The report says that some government officials told the press
+                that a concept note for the project had already been
+                declined funding by the National Treasury.
+                It also says that by August 2025, government and Microsoft
+                people knew the May 2026 date would be missed.
+                That's the report's account of what officials said.
+                Other reports word it differently: that the Treasury didn't
+                approve the funding framework, or that the approval never came.
+                We haven't seen the papers.
+            </p>
+
+            <p>
+                So the story isn't that Kenya said no to technology.
+                President Ruto wants to grow the country's capacity to ten
+                thousand megawatts, for industry and growth.
+                The story is that a big promise met the grid, and the grid
+                didn't give way.
+                The reports call it suspended, paused, stalled and delayed.
+                None of them says it was cancelled.
+                The project might come back, perhaps in another size.
+                We don't know.
+            </p>
+
+            <p>
+                If this story sounds familiar, it is also in the sister book to
+                this one, Principles of Responsible AI, in chapter 8 (<q>Who is
+                Responsible?</q>), which looks at it from the side of
+                responsibility.
+                Here we use it to ask about hype.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-lessons">
+            <title>What to take from it</title>
+
+            <p>
+                Here are three things we'd like you to notice.
+            </p>
+
+            <p>
+                First, the announcement and the reality were two years apart.
+                Everyone who watched the headlines in 2024 heard the
+                innovation.
+                Fewer people heard about the megawatts.
+            </p>
+
+            <p>
+                Second, the costs were physical.
+                Electricity, water, land and money are all limited.
+                When a data centre uses a lot of one of them, somebody else
+                gets less, or pays more.
+            </p>
+
+            <p>
+                Third, this wasn't a failure of the technology.
+                AI could work perfectly well and the building still not get
+                built.
+                That's the difference between <em>what a tool can do</em> and
+                <em>what it takes to run it at the scale someone has
+                promised</em>.
+                That difference is what the two podcasts for this chapter
+                are about.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 263                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-innovation-hype-and-harm-263">
+        <title>There Is No Cloud, Only the Earth</title>
+
+        <introduction>
+            <p>
+                David Stern and Kate Fleming recorded two episodes about a
+                meeting David had just been to
+                (<xref ref="biblio-podcast-263" text="custom">Fleming and Stern, episode 263, 2026</xref>).
+                This first one is about twenty-three minutes.
+                You can also find it at
+                <url href="https://www.idems.international/podcast/263-earth-keepers-versus-ai-empires-part-1/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-innovation-hype-and-harm-podcast-263">
+                <caption>The IDEMS Podcast, episode 263: Earthkeepers versus AI Empires (Part 1)</caption>
+                <interactive xml:id="int-innovation-hype-and-harm-podcast-263"
+                             iframe="https://www.idems.international/podcast-player/12218/263-earth-keepers-versus-ai-empires-part-1.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+
+            <p>
+                The meeting was called <q>Earthkeepers versus AI Empires</q>.
+                It took place in Zambia, and brought together activists,
+                technologists, researchers and civil society groups.
+                David says it was global, with many people from Africa and
+                South America as well as from Europe and North America.
+                Kate says that the book <em>Empire of AI</em> by Karen Hao
+                runs through the conversation
+                (<xref ref="biblio-hao-2025" text="custom">Hao, 2025</xref>).
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-zambia">
+            <title>Why Zambia</title>
+
+            <p>
+                David explains that Zambia is one of the world's big copper
+                producers, and that it's becoming a home for large data
+                centres.
+                He says the meeting discussed those data centres as a risk to
+                the environment, a human rights problem, and unnecessary.
+                Kate points out that the competition for water, power and
+                other limited resources happens in the US and the UK too, not
+                only in Zambia.
+            </p>
+
+            <p>
+                A line from the meeting stuck with David.
+                People kept saying <q>there is no cloud, there's only the
+                earth</q>.
+                Data centres, he says, are <q>the physical embodiment of the
+                cloud</q>.
+                They are hungry for data, and hungry for water.
+                That's exactly the thing you could see in Kenya.
+                In the episode, David mentions it himself.
+                While he was away, Kenya said it wouldn't go ahead with its
+                data centres, because the grid couldn't take them.
+                That's David's account.
+                Our case study gives you the report behind it.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-not-inevitable">
+            <title>Not inevitable</title>
+
+            <p>
+                Kate reads a passage from Karen Hao's book, which quotes the
+                economists Daron Acemoglu and Simon Johnson.
+                The point is that new technologies don't automatically lead to
+                widespread prosperity.
+                Whether they enrich a few people or lift many depends on who
+                holds the power.
+                Only <q>cataclysmic shifts in society or powerful organised
+                resistance</q> have moved that, according to the passage.
+                We haven't checked the original, and the transcript isn't clear
+                where the quotation ends, so treat the wording with care.
+            </p>
+
+            <p>
+                Kate also says there's a <q>rallying ambition</q> that makes AI
+                look like progress, and that people now spot harm faster
+                because of what they learned from social media.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-tool-or-empire">
+            <title>The tool and the empire</title>
+
+            <p>
+                This is the part we'd most like you to hold onto.
+                David separates AI as a technology, which he says has been
+                developing for about eighty years, from the way it's being
+                built and sold now.
+                The people at the meeting weren't all against AI.
+                Some were proud not to use it, but others used it and found it
+                useful.
+                What they pushed against was what David calls an
+                <q>empire</q>, a model of AI that needs enormous data
+                centres, enormous investment and a lot of other people's
+                resources.
+            </p>
+
+            <p>
+                He gives an example of how that can go wrong even without a
+                data centre.
+                Indigenous communities in America had their languages studied
+                in ways that weren't respectful.
+                They described it as <q>not as protection, but as capture</q>.
+                David says academia has been partly captured by the empire as
+                well.
+            </p>
+
+            <p>
+                Then comes the claim that surprised us.
+                David says that the AI people use for everyday tasks doesn't
+                need these data centres.
+                Everything people really care about, he says, could be done
+                <q>without the big data centres</q>, though not without any
+                data centres at all.
+                That's a strong claim, and it's his opinion from a podcast.
+                We'll come back to it in the Try It.
+            </p>
+
+            <p>
+                Kate keeps it balanced.
+                AI, she says, is <q>neither all good nor all bad</q>, and the
+                grand vision can be co-opted.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Podcast 264                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-innovation-hype-and-harm-264">
+        <title>Artificial Wealth and the Idea of Inevitability</title>
+
+        <introduction>
+            <p>
+                Part 2 is about twenty-seven minutes
+                (<xref ref="biblio-podcast-264" text="custom">Fleming and Stern, episode 264, 2026</xref>).
+                Kate asks David who was in the room, what was on the agenda,
+                and what he took away.
+                It's also at
+                <url href="https://www.idems.international/podcast/264-earth-keepers-versus-ai-empires-part-2/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-innovation-hype-and-harm-podcast-264">
+                <caption>The IDEMS Podcast, episode 264: Earthkeepers versus AI Empires (Part 2)</caption>
+                <interactive xml:id="int-innovation-hype-and-harm-podcast-264"
+                             iframe="https://www.idems.international/podcast-player/12229/264-earth-keepers-versus-ai-empires-part-2.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-rivers">
+            <title>Four rivers</title>
+
+            <p>
+                The three-day meeting was organised around four tracks, named
+                after Zambia's four major rivers: mining and minerals, data
+                centres and infrastructure, food sovereignty and agricultural
+                biodiversity, and power.
+                David had planned to join the food sovereignty track, which
+                links to IDEMS's agroecology work.
+                The convener, Jim Thomas, persuaded him to try the power
+                track instead.
+                He found it the most challenging.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-artificial-wealth">
+            <title>Artificial wealth</title>
+
+            <p>
+                David reports that the framing at the meeting was that the
+                biggest AI companies hold more accumulated wealth than has
+                existed at almost any point in recorded history, apart from
+                the slave trade and colonialism.
+                He says a participant described this as the
+                <q>artificial wealth of the AI empire</q>.
+                We haven't seen figures for it, and it's his report of what
+                was said at the meeting.
+            </p>
+
+            <p>
+                The idea behind <q>artificial</q> is that a lot of that wealth
+                is perceived.
+                It rests on belief about what the technology will be able to
+                do, more than on assets you could point to.
+                If that belief fell away, there would be a bubble to burst,
+                and David says that's a danger for society, not only for
+                investors.
+            </p>
+
+            <p>
+                This links to the Kenya case.
+                A deal like the Olkaria data centre is easy to sign when the
+                belief is strong.
+                The power, the budget and the Treasury are the parts that
+                don't depend on belief.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-inevitable">
+            <title>The inevitability story</title>
+
+            <p>
+                David describes the narrative as <q>you are either with us or
+                against us, this is inevitable</q>.
+                His point is that it's a story and not a fact.
+                Many paths are technically possible.
+                He says he'd felt isolated before the meeting, and came
+                away feeling <q>seen</q> and <q>heard</q>.
+            </p>
+
+            <p>
+                Kate agrees, and adds a point of her own.
+                She says AGI, the idea of an AI that can do everything a
+                human can, has become a <q>false god</q> with diminishing
+                returns under the current approach.
+                She suggests it might be better treated as a research
+                direction than as the thing the whole economy is built on.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-alternatives">
+            <title>Smaller, owned by the people who use it</title>
+
+            <p>
+                Both of them spend the last part of the episode on
+                alternatives.
+                David says that if you separate AI tools from the
+                infrastructure and the story, most problems in communities can
+                be solved with tools we already have, modest amounts of data
+                and achievable computing, under community governance and
+                ownership.
+                He says <q>garbage in, garbage out</q> is a reason for
+                communities to control the inputs.
+                He suggests research should focus on doing more with less
+                data and less computing power.
+            </p>
+
+            <p>
+                Kate talks about moving from general systems, which try to do
+                everything, to specialist systems where people control their
+                own data.
+                She gives the example of preserving a language.
+                There are many small, efficient, expert-held datasets, she
+                says, but they're <q>not conducive to monopoly power</q>.
+                That's part of why they get less attention.
+            </p>
+
+            <p>
+                David uses a garden as a picture.
+                <q>What if tech was sort of like tending a garden?</q>
+                A garden needs human effort, and it gives the people who tend
+                it real choices.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-hear-with-care">
+            <title>Listening with care</title>
+
+            <p>
+                These are two people talking, and they're on one side of a
+                debate.
+                They're open about that.
+                The claims about the wealth of the companies, about what
+                everyday AI needs, and about Kenya's grid come from the
+                conversation and haven't been checked here.
+                Some of the transcript is also garbled.
+                So use the episodes to learn what the argument is, and the
+                Kenya case and the next sections to test it.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-innovation-hype-and-harm-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO (Lily): STACK question to go here.
+        </p>
+
+        <!--
+          Ideas:
+          1. Share of the grid: 1 GW out of an installed capacity of 3 GW.
+             Randomise both, ask for the percentage, and a follow-up on why
+             installed capacity isn't the same as demand.
+          2. Read a table of accuracy against training size and ask where the
+             extra rows stopped paying for themselves.
+
+        <exercise xml:id="ex-innovation-hype-and-harm-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-innovation-hype-and-harm-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-innovation-hype-and-harm-worked-example">
+        <title>Try It: When Does More Stop Helping?</title>
+
+        <introduction>
+            <p>
+                David says that most everyday AI doesn't need giant data
+                centres.
+                Kate says the big approach is hitting diminishing returns.
+                You don't have to take either of them on trust.
+                We can test a small version of the claim.
+            </p>
+
+            <p>
+                We'll make up a problem.
+                Each case has three measurements, and we want to predict a
+                yes or no.
+                It could be whether a farm will have a poor harvest, or
+                whether a household will miss a loan payment.
+                We build a model on a small set of rows, then on more, then on
+                far more, and each time test it on 20,000 cases it hasn't
+                seen.
+            </p>
+
+            <p>
+                This is simulated data, and the model is a very simple one.
+                It's not a large language model, so it can't tell us how
+                those behave.
+                What it can show is the shape of the thing we're asking
+                about.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R.
+                Then look at the table, and write down where you think the
+                extra data stopped being worth it.
+            </p>
+
+            <program language="r">
+                <code>
+options(scipen = 999)
+set.seed(2026)
+
+make_data &lt;- function(n) {
+  x1 &lt;- rnorm(n); x2 &lt;- rnorm(n); x3 &lt;- rnorm(n)
+  p  &lt;- plogis(1.2 * x1 - 0.8 * x2 + 0.5 * x3)
+  data.frame(x1, x2, x3, y = rbinom(n, 1, p))
+}
+
+test  &lt;- make_data(20000)
+sizes &lt;- c(20, 50, 100, 200, 500, 1000, 5000, 20000, 100000)
+
+acc &lt;- sapply(sizes, function(n) {
+  train &lt;- make_data(n)
+  fit   &lt;- glm(y ~ x1 + x2 + x3, data = train, family = binomial)
+  pred  &lt;- predict(fit, test, type = "response") &gt; 0.5
+  mean(pred == test$y)
+})
+
+results &lt;- data.frame(training_rows = sizes, accuracy = round(100 * acc, 1))
+results$extra_points &lt;- c(NA, round(diff(results$accuracy), 1))
+results$rows_added   &lt;- c(NA, diff(sizes))
+results
+                </code>
+                <output>
+  training_rows accuracy extra_points rows_added
+1            20     71.8           NA         NA
+2            50     71.8          0.0         30
+3           100     73.3          1.5         50
+4           200     73.5          0.2        100
+5           500     73.7          0.2        300
+6          1000     73.6         -0.1        500
+7          5000     73.7          0.1       4000
+8         20000     73.8          0.1      15000
+9        100000     73.9          0.1      80000
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                The first jump is the big one.
+                Going from 50 rows to 100 gains 1.5 percentage points.
+                After about 100 rows, nearly everything has been learned.
+                From 500 rows to 100,000, which is two hundred times more
+                data, the accuracy rises by only 0.2 percentage points.
+            </p>
+
+            <p>
+                Now think about what it costs.
+                The last row needs 80,000 more rows than the one before, and
+                gets 0.1 points for it.
+                More rows means more storing, more collecting, more cleaning
+                and more computing.
+                So the cost keeps climbing while the gain flattens.
+                That's what we call <term>diminishing returns</term>.
+            </p>
+
+            <p>
+                Why did it flatten?
+                The model is very simple, and the problem has some noise in it
+                that no amount of data can remove.
+                About 74% is the best this model can do on this problem.
+                More data can only help us get closer to that ceiling.
+                It can't raise it.
+            </p>
+
+            <p>
+                There's a question for the real world.
+                The ceiling for this model is low because it's a simple model.
+                A much bigger model has a higher ceiling, and might be worth
+                a lot of data.
+                But the same shape often shows up: a lot of the gain comes
+                early, and the later gains cost far more.
+                Whether that's true for the tool you're thinking of is
+                something to find out, not assume.
+            </p>
+
+            <p>
+                Remember this is made-up data, with one simple model.
+                It doesn't show that large AI models have stopped improving,
+                and it doesn't show that David and Kate are right.
+                It shows why the question is worth asking before you
+                commit a billion dollars, or a third of a grid.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-innovation-hype-and-harm-plot">
+            <title>Draw it</title>
+
+            <p>
+                A picture can be easier to read than a table.
+                Because the sizes grow so fast, we put them on a log scale.
+            </p>
+
+            <program language="r">
+                <code>
+plot(results$training_rows, results$accuracy, type = "b", log = "x",
+     xlab = "Training rows (log scale)", ylab = "Accuracy on unseen cases (%)")
+                </code>
+            </program>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-innovation-hype-and-harm">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-1">
+            <title>Who pays?</title>
+            <statement>
+                <p>
+                    List the things the Olkaria data centre would have needed
+                    from Kenya: electricity, money, land, water, skills.
+                    For each, say who would have provided it, and who might
+                    have gone without or paid more.
+                    Which of them is easiest to see in a news headline?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-2">
+            <title>A third of the grid</title>
+            <statement>
+                <p>
+                    The planned data centre needed about 1 gigawatt, and
+                    Kenya's installed capacity is about 3 gigawatts.
+                    Work out the share.
+                    Then list two reasons why that number could mislead you,
+                    and say what data you would ask for to do it properly.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-3">
+            <title>Tool or empire?</title>
+            <statement>
+                <p>
+                    David separates AI as a technology from the empire built
+                    around it.
+                    Pick an AI tool you've used, perhaps for writing, for
+                    translation or for farming advice.
+                    What does it need to run?
+                    Where do the computers sit, and who owns them?
+                    Could a smaller version do the part you care about?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-4">
+            <title>It's inevitable</title>
+            <statement>
+                <p>
+                    Find a headline, advert or speech that says AI is
+                    inevitable, or that a country will be left behind
+                    without it.
+                    Who is saying it, and what do they gain if you believe
+                    it?
+                    What evidence would change your mind?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-5">
+            <title>Artificial wealth</title>
+            <statement>
+                <p>
+                    In your own words, what could <q>artificial wealth</q>
+                    mean?
+                    How does it differ from a company that owns land,
+                    factories or farms?
+                    If the belief behind it collapsed, who would be hurt, and
+                    would they be the same people who gained when it grew?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-6">
+            <title>Where does it flatten?</title>
+            <statement>
+                <p>
+                    In the Try It, suppose each extra 1,000 rows costs KES
+                    10,000 to collect and clean.
+                    Using the table, at what size would you stop, and why?
+                    How would your answer change if a wrong prediction could
+                    cost a family its harvest?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-7">
+            <title>Change the simulation</title>
+            <statement>
+                <p>
+                    In the Try It, change the coefficients in
+                    <c>make_data</c> so the signal is stronger, for example
+                    by doubling them.
+                    What happens to the ceiling?
+                    Now add two more predictors with no signal, only noise.
+                    Does more data help the model ignore them?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-8">
+            <title>Small and owned</title>
+            <statement>
+                <p>
+                    Kate describes specialist systems where a community
+                    controls its own data, such as preserving a language.
+                    Think of a Kenyan example: a language, a crop, a local
+                    health problem.
+                    What data would it need, who would hold it, and what
+                    would stop it being captured by a bigger company?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-9">
+            <title>Checking the claim</title>
+            <statement>
+                <p>
+                    David says that everyday AI could be done without big
+                    data centres.
+                    What would you need to read, measure or ask to test it?
+                    Try to find one independent source that agrees, and one
+                    that disagrees.
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-innovation-hype-and-harm">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-thinkgeoenergy-2026">
+            Cariaga, C. (2026). Kenya suspends plans for Microsoft's
+            geothermal-powered data centre. ThinkGeoEnergy, 8 May 2026. The
+            article relies on Business Insider Africa and The Star (Kenya).
+            <url href="https://www.thinkgeoenergy.com/kenya-suspends-plans-for-microsofts-geothermal-powered-data-centre/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-techish-datacentre-2026">
+            The Analyst (2026). Kenya stalls $1 billion Microsoft-G42 data
+            centre plan as the power maths catches up. tech-ish, 9 May 2026.
+            A news report.
+            <url href="https://tech-ish.com/2026/05/09/kenya-microsoft-g42-data-centre-stalled/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-techtrends-2026">
+            Kamau, G. (2026). Kenya's Microsoft-G42 data centre ambitions meet
+            power constraints. TechTrendsKE, 7 May 2026. A news report.
+            <url href="https://techtrendske.co.ke/2026/05/07/kenya-microsoft-g42-data-centre-delayed/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-hao-2025">
+            Hao, K. (2025). Empire of AI. Discussed in the podcast episodes;
+            not read for this chapter.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-263">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 263:
+            Earthkeepers versus AI Empires (Part 1). 19 May 2026.
+            <url href="https://www.idems.international/podcast/263-earth-keepers-versus-ai-empires-part-1/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-264">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 264:
+            Earthkeepers versus AI Empires (Part 2). 22 May 2026.
+            <url href="https://www.idems.international/podcast/264-earth-keepers-versus-ai-empires-part-2/"/>.
+        </biblio>
+    </references>
+</chapter>

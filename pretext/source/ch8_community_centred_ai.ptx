@@ -1,0 +1,848 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 8: Community-Centred AI  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch8-research.md):
+  - RETITLED from "Human Centred AI" (Moodle 5994) because podcast 272 says
+    "human-centred" has been captured and "community-centred" is the better
+    word. The chapter follows 272 and 273.
+  - Podcasts 272 (The Foundations of Community-Centred AI) and 273 (The
+    Future of Work Beyond AI Empires). Full transcripts read through
+    helpers. Speakers are David Stern and Kate Fleming (third person).
+  - Case study: Kenya's electronic community health information system
+    (eCHIS) and the community health promoters who use it. Three 2025 and
+    2026 papers read through a helper (PLoS One, Oxford Open Digital Health,
+    Frontiers in Health Services). The helper flagged conflicts between the
+    fetch tool's summaries and the verbatim text, and relied on verbatim.
+  - Try It is SIMULATED (six wards, three ways of sharing child
+    vaccination data).
+  - Practise (STACK) is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-community-centred-ai" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Community-Centred AI</title>
+
+    <introduction xml:id="intro-community-centred-ai">
+        <p>
+            Think of the person in your area who knows who is expecting a
+            baby, which child missed a vaccination, and which household is
+            struggling.
+            In a lot of Kenya, that person is a community health promoter.
+            They walk from house to house, and they know their neighbours.
+        </p>
+
+        <p>
+            Now give them a phone with an app that records everything they
+            see.
+            What changes?
+            Whose tool is it?
+            Who gets to see what they record, and who decides what to do with
+            it?
+            Those are the questions this chapter is about.
+            The podcasts for it say the answer is to build AI around
+            communities, and not around individual users or around the
+            companies that run the platforms.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Explain what community-centred means, and why David
+                        and Kate prefer it to human-centred.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe what it means for a community to own, adapt
+                        and audit a tool, and not only use it.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Say what it means to share some data and not all of
+                        it, and what each choice costs.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Discuss what AI could mean for work, especially for
+                        young people, teachers and community workers.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Ask of any tool: who does the work around it, who is
+                        paid, and who can see what it records?
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-community-centred-ai-case-study">
+        <title>Case Study: A Phone for the Community Health Promoter</title>
+
+        <subsection xml:id="subsec-community-centred-ai-system">
+            <title>The system</title>
+
+            <p>
+                Kenya's community health promoters, or CHPs, are the first
+                link between households and the health system.
+                Many of them once worked as uncompensated volunteers, and one
+                study says that lack of pay contributed to high attrition
+                (<xref ref="biblio-ireri-2025" text="custom">Ireri et al., 2025</xref>).
+                They recorded what they did on paper, in books approved by the
+                Ministry of Health.
+            </p>
+
+            <p>
+                Since 2021, the government has been replacing that with a phone
+                app called the electronic community health information system,
+                or eCHIS.
+                It was piloted in Kisumu in 2021 and is now in all 47
+                counties, though one official quoted in the same study says 43
+                of 47.
+                One study reports it reaching 95% of about 107,000 promoters
+                (<xref ref="biblio-ireri-2025" text="custom">Ireri et al., 2025</xref>).
+                With the phone, a promoter registers households, records
+                visits and follow-ups, and files reports.
+                Their supervisors, called community health assistants, watch a
+                dashboard to see how each promoter is doing
+                (<xref ref="biblio-kagiri-2026" text="custom">Kagiri et al., 2026</xref>).
+            </p>
+
+            <p>
+                Pay changed too.
+                The paper reports a monthly stipend of KES 2,500 (about US$19)
+                from the national government, and a similar amount from
+                counties, since 2017.
+                One promoter said receiving it is <q>a big encouragement</q>.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-voices">
+            <title>What the promoters say</title>
+
+            <p>
+                A 2026 study interviewed 22 people in Kakamega, Kisumu and
+                Migori: 12 promoters, 6 supervisors and 4 county staff
+                (<xref ref="biblio-kagiri-2026" text="custom">Kagiri et al., 2026</xref>).
+                The promoters said the data helps them plan visits and arrive
+                prepared, with a household's history on the phone.
+                Training helped, and so did WhatsApp groups where peers help
+                each other, and a deal that let them use the app without
+                buying data bundles.
+            </p>
+
+            <p>
+                They also described what gets in the way.
+                Training varied from two to five days, and some thought it was
+                too short.
+                Phones broke, and syncing failed.
+                Some promoters said the stipend isn't enough to live on, so
+                they took other work, and missed visits.
+            </p>
+
+            <p>
+                And then there's something the study picks up that matters for
+                this chapter.
+                Households sometimes held back sensitive information, so
+                the records under-reported what was happening.
+                People don't always want to tell a neighbour, with a phone in
+                hand, about a stigmatised illness.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-missing">
+            <title>What the studies don't say</title>
+
+            <p>
+                Here's the gap.
+                The promoters report feeling accountable to both their
+                supervisors and the communities they serve.
+                But none of the three papers we read reports whether the
+                promoters, or the households and community around them, can
+                see or use the data the app collects.
+                The supervisors can.
+                The study of the national scale-up didn't include any
+                community members, and its sample was mostly county health
+                managers and supervisors, with some promoters, policy makers and
+                developers.
+            </p>
+
+            <p>
+                So the picture we have is a well-used government tool, with
+                real benefits for the promoters.
+                What we can't say is whose tool it is.
+            </p>
+
+            <p>
+                A 2026 survey of 310 community health workers in five counties
+                gives some numbers
+                (<xref ref="biblio-muriithi-2026" text="custom">Muriithi et al., 2026</xref>).
+                More than 97% of them agreed that eCHIS is useful and that it's
+                easy to use, and 77% agreed they intend to keep using it.
+                Learning it was easier for only about 74%.
+                Those are the paper's own figures, and they come from workers
+                answering questions about a tool they were given.
+            </p>
+
+            <p>
+                We should say something about that paper, because it
+                disagrees with itself in two places.
+                Its first table lists 3 workers preferring eCHIS and 307
+                preferring paper tools, while its discussion says eCHIS was
+                preferred by more than 99%.
+                Its discussion also says three of its measures relate
+                positively and significantly to usefulness and ease of use,
+                while its results table marks some of those links as not
+                supported.
+                We don't know which version is right, so we've used none of the
+                preference figures, and the three figures above come from its
+                results text.
+                Check them against the paper before you rely on them.
+            </p>
+
+            <p>
+                The other studies are interviews, and they rely on what people
+                said in a few counties.
+                None of this tells us whether a promoter's neighbours would
+                recognise the system as theirs.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 272                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-community-centred-ai-272">
+        <title>Community, Not Just Human</title>
+
+        <introduction>
+            <p>
+                David Stern and Kate Fleming ask what a good alternative would
+                look like in episode 272
+                (<xref ref="biblio-podcast-272" text="custom">Fleming and Stern, episode 272, 2026</xref>).
+                It's about twenty-seven minutes.
+                It's also at
+                <url href="https://www.idems.international/podcast/272-the-foundations-of-community-centred-ai/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-community-centred-ai-podcast-272">
+                <caption>The IDEMS Podcast, episode 272: The Foundations of Community-Centred AI</caption>
+                <interactive xml:id="int-community-centred-ai-podcast-272"
+                             iframe="https://www.idems.international/podcast-player/12616/272-the-foundations-of-community-centred-ai.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-community-centred-ai-word">
+            <title>Why community?</title>
+
+            <p>
+                Kate begins by saying this is IDEMS's vision and not the only
+                one, and that many visions are needed.
+                David says he hears <q>human-centred</q> and already thinks of
+                community, but that the first term has been captured to mean
+                something narrower.
+                Kate's reasoning is that the real place where power sits
+                isn't the individual.
+                It's the community, built from small groups of people with
+                knowledge and skills.
+                <q>Community</q> is broad, they note.
+                It includes expert communities and companies as well as local
+                ones.
+            </p>
+
+            <p>
+                Kate says the foundational problems are about data and
+                community.
+                Communities should have agency over their data, including
+                software, content and analysis, and be able to work closely
+                with other communities if they choose.
+                What they build shouldn't be an isolated fork.
+                It should be part of a network that can talk across
+                communities, which David calls deep interoperability.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-sharing">
+            <title>Sharing some, not all</title>
+
+            <p>
+                This is the part to pay attention to.
+                David says collaboration is often blocked by all-or-nothing
+                choices.
+                A group refuses to share private data at all, when what it
+                needs to protect is only some of it, or when sharing
+                aggregates would do.
+                He wants people to be able to say what they want to protect
+                and what they're willing to share.
+                He contrasts this with today's practice of ticking a box
+                without knowing what you've given away.
+            </p>
+
+            <p>
+                His example is a farmer federation in Niger that owns its
+                farmers' data, which he says has changed the balance of power
+                with researchers, partners and government.
+                He doesn't give details, and we haven't checked it.
+            </p>
+
+            <p>
+                Kate adds that these are social problems to be negotiated,
+                often with no single right answer.
+                Sometimes you need two versions of a solution that can talk to
+                each other.
+                She cites a negotiator's view that most negotiations have a
+                win-win, if people stop negotiating from fear.
+                You'll try one way of sharing some data in the Try It.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-adapt">
+            <title>Adapt, don't just adopt</title>
+
+            <p>
+                David says communities should adapt systems to their context,
+                not simply adopt them.
+                Kate describes the goal as communities owning and adapting a
+                programme, from the software's design to how it's delivered,
+                while staying connected to a global programme that keeps
+                evolving, so that what one community learns can reach another.
+            </p>
+
+            <p>
+                She says not everything should be decentralised.
+                You still need core organisations to set up and maintain
+                systems, while communities keep them and can audit them.
+                David adds that organisations are communities too, at
+                different levels, and that a hierarchy can be fluid.
+            </p>
+
+            <p>
+                Her picture of ownership is a washing machine.
+                You buy it and it's yours, and when it breaks you pay for a
+                repair, without being locked into permanent fees.
+                She'd like a community to be able to buy an AI agent in the
+                same way, and call on help when needed.
+            </p>
+
+            <p>
+                Put that beside eCHIS.
+                The promoters use a tool built elsewhere, supplied by the
+                government with partners, and run on central servers.
+                Nothing we read says a community can change it, own the data
+                or audit it.
+                That's not a criticism of the system.
+                It's a way of seeing what <q>community-centred</q> would add.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Podcast 273                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-community-centred-ai-273">
+        <title>What Happens to Work?</title>
+
+        <introduction>
+            <p>
+                Episode 273 is about work
+                (<xref ref="biblio-podcast-273" text="custom">Fleming and Stern, episode 273, 2026</xref>).
+                It's about thirty-three minutes.
+                You can find it at
+                <url href="https://www.idems.international/podcast/273-the-future-of-work-beyond-ai-empires/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-community-centred-ai-podcast-273">
+                <caption>The IDEMS Podcast, episode 273: The Future of Work Beyond AI Empires</caption>
+                <interactive xml:id="int-community-centred-ai-podcast-273"
+                             iframe="https://www.idems.international/podcast-player/12629/273-the-future-of-work-beyond-ai-empires.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-community-centred-ai-choice">
+            <title>A choice, not a forecast</title>
+
+            <p>
+                Kate says she finds the topic more exciting than gloomy.
+                David's starting point is that the future is a choice for
+                society.
+                Doom is one possibility and not the only one.
+            </p>
+
+            <p>
+                His hopeful picture is of schools where AI tutors help, and
+                teachers spend less time on bureaucracy and more with students,
+                colleagues and parents.
+                His dystopian picture is people trained narrowly by AI to fill
+                the roles the systems need.
+                Kate says classroom time is lost to tracking many students'
+                progress, which AI could take on so that creative and shared
+                work could grow.
+            </p>
+
+            <p>
+                She uses the phrase <q>reverse centaur</q> for people reduced
+                to cleaning up after AI and managing its mess.
+                She doesn't think complete unemployment is what we're heading
+                for.
+                David says big tech is laying people off despite high profits,
+                because it's optimising for other goals.
+                It could optimise for social value instead, and social
+                enterprises could play a larger part.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-young">
+            <title>The young, and the first job</title>
+
+            <p>
+                David says AI reverses the usual pattern, so that young people
+                are now the ones struggling.
+                An expert with AI agents has what he calls <q>a team of
+                interns, but much cheaper</q>.
+                Entry-level jobs are shrinking, including for graduates.
+                Kate says businesses have increasingly stopped training
+                early-career staff, while trades still use apprenticeships,
+                where people learn to manage clients and work across teams.
+                She suggests publicly organised apprenticeships or work
+                programmes could bridge the next five to ten years, citing the
+                American New Deal.
+            </p>
+
+            <p>
+                David thinks governments differ, and market forces may also
+                push apprenticeships, though nobody knows whether there'll be
+                enough or where.
+                They don't give figures, and none of this is about Kenya.
+                But you can see the question in the case study.
+                Community health promoters are a workforce that formerly worked
+                without pay.
+                When a tool arrives, who pays for the people who use it?
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-problems">
+            <title>These aren't AI problems</title>
+
+            <p>
+                Kate criticises activism that mainly regulates existing
+                systems, and says regulation can be a blunt tool.
+                She wants alternatives built now, in visible steps, by
+                builders, activists, community workers and non-profits
+                together.
+                She says <q>these aren't AI problems</q>: they're policy and
+                value choices.
+            </p>
+
+            <p>
+                They end with a disagreement worth noticing.
+                David suggests that, in a world of abundance,
+                <q>collaboration can and should outcompete
+                competitiveness</q>.
+                Kate doesn't accept that abundance is the premise, and says
+                cooperation also works under scarcity.
+                She gives an example of boys stranded after a shipwreck who
+                cooperated, without naming it.
+                Her aim is systems that change how people relate to each
+                other.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-care">
+            <title>Listening with care</title>
+
+            <p>
+                These are two people thinking aloud, and some of the claims are
+                guesses.
+                David's hundred-year picture of AI tutors is a hope, not a
+                forecast.
+                Kate says she isn't sure who first made the argument that AI
+                would create more work.
+                The shipwreck case isn't sourced.
+                The transcripts are automatic, and some lines aren't labelled
+                with a speaker.
+                Kenya doesn't come up in either episode.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-community-centred-ai-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO (Lily): STACK question to go here.
+        </p>
+
+        <!--
+          Ideas:
+          1. Randomised ward counts: ask for coverage by ward, then ask which
+             wards a rule of "hide any ward with fewer than N children" would
+             hide, and what the overall figure becomes.
+          2. Match each of these to "keep local", "share aggregates",
+             "share records": a home address, a ward-level count, a
+             vaccination status.
+
+        <exercise xml:id="ex-community-centred-ai-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-community-centred-ai-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-community-centred-ai-worked-example">
+        <title>Try It: What Do You Share?</title>
+
+        <introduction>
+            <p>
+                Imagine six wards in a county.
+                Community health promoters in each have recorded whether the
+                children in their ward were vaccinated.
+                A researcher at the county office wants the figures to plan
+                where to send supplies.
+            </p>
+
+            <p>
+                There are three ways the wards could share.
+                They could hand over every child's record.
+                They could hand over only the counts for each ward.
+                Or they could hand over counts but hide any ward with fewer
+                than 30 children, because in a very small ward, a count can
+                point at a particular family.
+                We'll try all three and see what each one gives up.
+            </p>
+
+            <p>
+                The data is made up.
+                We invented the ward sizes and vaccination rates.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-community-centred-ai-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R.
+                Look at the three outputs.
+                Which one would you be comfortable with if you were the
+                promoter in Ward F?
+                Which one would you want if you were planning supplies?
+            </p>
+
+            <program language="r">
+                <code>
+set.seed(2026)
+ward_size &lt;- c(Ward_A = 120, Ward_B = 150, Ward_C = 90, Ward_D = 200, Ward_E = 25, Ward_F = 8)
+ward_cov  &lt;- c(0.82, 0.74, 0.65, 0.88, 0.60, 0.50)
+
+children &lt;- do.call(rbind, lapply(seq_along(ward_size), function(i) {
+  data.frame(ward = names(ward_size)[i],
+             vaccinated = rbinom(ward_size[i], 1, ward_cov[i]))
+}))
+
+# Choice 1: share the records themselves
+head(children, 6)
+nrow(children)
+
+# Choice 2: share only ward counts
+counts &lt;- as.data.frame.matrix(table(children$ward,
+            factor(children$vaccinated, labels = c("not_vaccinated", "vaccinated"))))
+counts$children &lt;- counts$not_vaccinated + counts$vaccinated
+counts$coverage_pct &lt;- round(100 * counts$vaccinated / counts$children, 1)
+counts
+
+# Choice 3: share ward counts, but hide any ward with fewer than 30 children
+shared &lt;- counts
+shared[shared$children &lt; 30, c("not_vaccinated", "vaccinated", "coverage_pct")] &lt;- NA
+shared
+
+# What can still be worked out from what was shared?
+round(100 * sum(shared$vaccinated, na.rm = TRUE) / sum(shared$children[!is.na(shared$vaccinated)]), 1)
+round(100 * sum(counts$vaccinated) / sum(counts$children), 1)
+                </code>
+                <output>
+    ward vaccinated
+1 Ward_A          1
+2 Ward_A          1
+3 Ward_A          1
+4 Ward_A          1
+5 Ward_A          1
+6 Ward_A          1
+[1] 593
+       not_vaccinated vaccinated children coverage_pct
+Ward_A             20        100      120         83.3
+Ward_B             34        116      150         77.3
+Ward_C             33         57       90         63.3
+Ward_D             21        179      200         89.5
+Ward_E             10         15       25         60.0
+Ward_F              3          5        8         62.5
+       not_vaccinated vaccinated children coverage_pct
+Ward_A             20        100      120         83.3
+Ward_B             34        116      150         77.3
+Ward_C             33         57       90         63.3
+Ward_D             21        179      200         89.5
+Ward_E             NA         NA       25           NA
+Ward_F             NA         NA        8           NA
+[1] 80.7
+[1] 79.6
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-community-centred-ai-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                The first choice gives everything.
+                The researcher could work out any figure they wanted.
+                But there are 593 rows, one per child, and in Ward F, with 8
+                children, a record could be tied to a family.
+                That's the trade-off David describes with the tick box:
+                everything or nothing.
+            </p>
+
+            <p>
+                The second choice gives the same counts for each ward, and no
+                individual records.
+                For planning supplies, that's nearly all the researcher needed.
+                It's what David means by sharing aggregates when aggregates
+                would do.
+            </p>
+
+            <p>
+                The third choice protects the smallest wards.
+                But look at the last two numbers.
+                With Wards E and F hidden, the overall coverage is 80.7%.
+                With everyone included, it's 79.6%.
+                The rule that protected the small wards also hid the two with
+                the lowest coverage, so the county looks better than it is.
+            </p>
+
+            <p>
+                So the choice has a cost, and who pays it matters.
+                Privacy rules that hide small places can hide the very places
+                with the least.
+                One response is to hide the count but still tell the county
+                that two wards were hidden, and why.
+                Another is to let the wards decide: Ward F might agree to
+                share if it can see how the numbers will be used.
+                That's the negotiation Kate talks about.
+            </p>
+
+            <p>
+                Remember this is invented, with small, made-up wards.
+                Real disclosure rules are more careful than hiding anything
+                below a cut-off, and we haven't said where 30 comes from.
+                What carries over is the question: when you share less, who
+                disappears?
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-community-centred-ai">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-community-centred-ai-1">
+            <title>Whose tool?</title>
+            <statement>
+                <p>
+                    Using what the case study says, list what a community health
+                    promoter can and can't do with eCHIS: record, see, change,
+                    delete, share.
+                    What would a community-centred version let the community
+                    do that this one doesn't?
+                    What would a community need in place to be able to do it?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-2">
+            <title>Who sees the data?</title>
+            <statement>
+                <p>
+                    Supervisors see a dashboard.
+                    Households, as far as we can tell, don't.
+                    Would you want a household to be able to see what's been
+                    recorded about it?
+                    What could go right, and what could go wrong, for a family
+                    with a stigmatised illness?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-3">
+            <title>Under-reporting</title>
+            <statement>
+                <p>
+                    The study says some households held back sensitive
+                    information.
+                    How would that affect a dashboard that compares promoters
+                    or wards?
+                    How would you check whether it was happening?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-4">
+            <title>Pay for the people behind the tool</title>
+            <statement>
+                <p>
+                    A promoter's stipend in the study was KES 2,500 a month,
+                    plus a county top-up.
+                    Promoters said it wasn't enough, so some took other work.
+                    What does that do to the quality of the data?
+                    Who should pay, and how would you find out how much it
+                    should be?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-5">
+            <title>Human or community?</title>
+            <statement>
+                <p>
+                    David and Kate prefer <q>community-centred</q> to
+                    <q>human-centred</q>.
+                    Describe, in a sentence each, a design that is
+                    human-centred but not community-centred, and one that is
+                    both.
+                    Which communities are involved in the second?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-6">
+            <title>Washing machine or subscription?</title>
+            <statement>
+                <p>
+                    Kate's picture of ownership is a washing machine, not a
+                    subscription.
+                    Pick a digital tool used in your area, such as a farm
+                    advice service or a school app.
+                    Is it more like a washing machine or a subscription?
+                    What would have to change to make it the other?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-7">
+            <title>Where to draw the line</title>
+            <statement>
+                <p>
+                    In the Try It, change 30 to 10, then to 50.
+                    What happens to the overall figure each time?
+                    Which wards are hidden?
+                    How would you decide where to put the line, and who should
+                    be in the room when you do?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-8">
+            <title>Say what's hidden</title>
+            <statement>
+                <p>
+                    Write the note you would send with the third table, telling
+                    the county office that two wards have been hidden.
+                    What would you tell them, and what would you leave out to
+                    protect the families?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-9">
+            <title>The first job</title>
+            <statement>
+                <p>
+                    David says entry-level jobs are shrinking.
+                    Think of a young person in your county looking for a first
+                    job in a community, health or farming role.
+                    What would an apprenticeship need to include, and who
+                    would pay for it?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-10">
+            <title>Is it an AI problem?</title>
+            <statement>
+                <p>
+                    Kate says these aren't AI problems, they're policy and
+                    value choices.
+                    Take one problem from the case study, such as who pays
+                    promoters or who owns the data.
+                    What decision has to be made, who should make it, and what
+                    would AI change about it, if anything?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-community-centred-ai">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-kagiri-2026">
+            Kagiri, M., Wagacha, P., Ochieng, D., et al. (2026). Enablers and
+            barriers to Electronic Community Health Information System (eCHIS)
+            usage in Kenya: a Work System Framework analysis of frontline
+            health worker experiences. PLoS One, 21(10), e0358994. A
+            qualitative study of 22 interviews in Kakamega, Kisumu and Migori
+            in 2024.
+            <url href="https://doi.org/10.1371/journal.pone.0358994"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-ireri-2025">
+            Ireri, S., Waiganjo, P., Ochieng, D. O., et al. (2025). An
+            exploration of the successful scale-up of the electronic
+            community health information system in Kenya. Oxford Open Digital
+            Health, 3, oqaf020. A qualitative case study, mostly of county
+            health managers and supervisors.
+            <url href="https://doi.org/10.1093/oodh/oqaf020"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-muriithi-2026">
+            Muriithi, G. N., Arasa, R. and Mutetei, T. M. (2026).
+            Implementation process and acceptability of the electronic
+            community health information system among community health
+            workers in Kenya. Frontiers in Health Services, 6, 1818937. A
+            survey of 310 workers in five counties. The paper contradicts
+            itself in places (see the chapter).
+            <url href="https://doi.org/10.3389/frhs.2026.1818937"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-272">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 272:
+            The Foundations of Community-Centred AI. 19 June 2026.
+            <url href="https://www.idems.international/podcast/272-the-foundations-of-community-centred-ai/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-273">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 273:
+            The Future of Work Beyond AI Empires. 23 June 2026.
+            <url href="https://www.idems.international/podcast/273-the-future-of-work-beyond-ai-empires/"/>.
+        </biblio>
+    </references>
+</chapter>

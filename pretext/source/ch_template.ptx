@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter N: CHANGE ME  -->
+<!-- ================================================================= -->
+<!--
+  NOTES:
+  - Moodle course section(s): TODO
+  - Podcasts and readings: TODO
+  - Case study idea (NOT researched or verified, just a prompt):
+    TODO
+  - Structure (same as every chapter):
+      1. Case study (Kenya), at the start of the chapter, leading into
+         the key point of the podcasts
+      2. Practise (a STACK question)
+      3. Try It (data first: look at the data, then name the idea)
+      4. Exercises
+-->
+<chapter xml:id="ch-CHANGE-ME" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>CHANGE ME</title>
+
+    <introduction xml:id="intro-CHANGE-ME">
+        <p>
+            TODO: a hook and a short overview of the chapter.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        TODO: objective.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study (ideally Kenya-based)                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-CHANGE-ME-case-study">
+        <title>Case Study</title>
+
+        <p>
+            TODO: case study.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. A STACK question                                            -->
+    <!--    Put the question .xml in pretext/assets/stack/ (or in a    -->
+    <!--    question-bank submodule there) and point @source at it.    -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-CHANGE-ME-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO: STACK question to go here.
+        </p>
+
+        <!--
+        <exercise xml:id="ex-CHANGE-ME-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-CHANGE-ME-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Try It: a data-first explanation                            -->
+    <!--    Start with the data, let the reader notice something, and  -->
+    <!--    only then name the idea. See Ch 6 of Principles of          -->
+    <!--    Responsible AI ("Is It the Village?") for the pattern.     -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-CHANGE-ME-worked-example">
+        <title>Try It</title>
+
+        <p>
+            TODO: worked example.
+        </p>
+
+        <!--
+        <program language="r">
+            <code>
+# R code goes here (use &lt; for &lt; and &amp; for &amp;)
+            </code>
+        </program>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. Exercises (can include more STACK questions)                -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-CHANGE-ME">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-CHANGE-ME-1">
+            <statement>
+                <p>
+                    TODO: exercise.
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- Sources: add a <references> block here once the chapter cites     -->
+    <!-- anything (an empty one will not build).                           -->
+</chapter>

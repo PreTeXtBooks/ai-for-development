@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 10: Adaptation and Realism  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch10-research.md):
+  - Moodle 5995 (Adaptation and Realism): BLURB ONLY (what might go wrong
+    and how will you respond; realism, trade-offs, ethical responsibility).
+  - Podcast 274 (The Power of the AI Narrative), the series finale. Full
+    transcript read through a helper. Speakers are David Stern and Kate
+    Fleming (third person).
+  - Case study: index-based livestock insurance (IBLI) in Marsabit and other
+    parts of northern Kenya. READ BY ME from the extracted text of two PDFs:
+    the ILRI research brief (Jensen, Barrett and Mude, May 2015) and the
+    working paper "Index Insurance Quality and Basis Risk: Evidence from
+    Northern Kenya" (Jensen, Barrett and Mude; the version read is a 2016
+    revise-and-resubmit). Both are by researchers close to the programme.
+  - Try It is SIMULATED (a perfect index, 200 households, 8 seasons, invented
+    numbers) and links back to chapter 9: a payout rule is a classifier.
+  - Practise (STACK) is a placeholder for Lily to write.
+  - This is the last chapter, so it ends with a short look back.
+-->
+<chapter xml:id="ch-adaptation-and-realism" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Adaptation and Realism</title>
+
+    <introduction xml:id="intro-adaptation-and-realism">
+        <p>
+            Not every idea survives contact with the real world.
+            That's fine.
+            Development work isn't about perfect models.
+            It's about noticing what went wrong and changing what you do.
+        </p>
+
+        <p>
+            This chapter has two parts.
+            The first is a Kenyan idea that sounded almost too good: insure
+            herders against drought, using data from a satellite.
+            It worked, partly, and the people who studied it were honest about
+            what it couldn't do.
+            The second is the last of the podcast series, about why one story
+            about AI has been told so loudly, and what it takes to build
+            something different.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Explain basis risk, and say which part of it a better
+                        design could fix and which part it couldn't.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Read evidence about a programme, noticing who produced
+                        it and what it leaves out.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Explain why <q>it's inevitable</q> is a story that
+                        takes effort to keep telling.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe benchmarking and swapping as a way of
+                        adapting, and say what it needs.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        For an idea of your own, say what might go wrong, how
+                        you'd notice, and how you'd respond.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-adaptation-and-realism-case-study">
+        <title>Case Study: Insurance Read From Space</title>
+
+        <subsection xml:id="subsec-adaptation-and-realism-idea">
+            <title>The idea</title>
+
+            <p>
+                In the dry lands of northern Kenya, livestock are the main
+                store of wealth, and drought can wipe out a herd.
+                Normal insurance doesn't reach these places.
+                Checking each herd and each claim would cost more than the
+                premiums could cover
+                (<xref ref="biblio-jensen-2015" text="custom">Jensen et al., 2015</xref>).
+                For years the safety net was the humanitarian response after a
+                drought had already happened.
+            </p>
+
+            <p>
+                Researchers, working with private insurers, tried something
+                different.
+                Index-based livestock insurance, or IBLI, doesn't look at your
+                herd at all.
+                It looks at a satellite measure of how green the rangeland is,
+                and pays out when that falls far enough below normal.
+                Because the signal is public and cheap to read, and nobody can
+                influence it, the costs drop.
+                It was launched in Marsabit in January 2010, and later spread
+                to Isiolo, Wajir, Garissa and Mandera
+                (<xref ref="biblio-jensen-2015" text="custom">Jensen et al., 2015</xref>).
+                By April 2015, 10,067 contracts had been sold and US$149,007
+                (about KES 19.4 million at the 2026 rate) paid out.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-reality">
+            <title>Where it meets reality</title>
+
+            <p>
+                The catch is that the satellite sees the area, not your herd.
+                The payout follows the index, not your loss.
+                The gap between the two is called <term>basis risk</term>.
+            </p>
+
+            <p>
+                The researchers measured it using years of surveys of the same
+                households.
+                In Marsabit, IBLI covered only 62 to 77% of the herd
+                mortality risk households faced.
+                Some of the gap came from the index being slightly off.
+                A much larger part came from differences between households in
+                the same area: one family loses animals and its neighbour
+                doesn't
+                (<xref ref="biblio-jensen-2015" text="custom">Jensen et al., 2015</xref>).
+                That part wasn't something a cleverer index could remove.
+                The authors say it was mostly random and hard to explain from
+                household characteristics
+                (<xref ref="biblio-jensen-2016" text="custom">Jensen et al., 2016</xref>).
+            </p>
+
+            <p>
+                This is a point about design.
+                The index had been built with the aim of minimising basis
+                risk, and the team still couldn't remove most of it.
+                The working paper warns against promoting such products as if
+                they always do what they say, and says a poorly performing one
+                could amount to <q>lottery tickets under an insurance
+                label</q>.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-results">
+            <title>What happened next</title>
+
+            <p>
+                The brief reports that more than 40% of surveyed households
+                bought IBLI at least once.
+                But many stopped.
+                Demand responded to price, to how much money a household had
+                to hand, to basis risk, and to how the season looked.
+                Two of the early sales windows in Marsabit were cancelled for
+                logistical reasons.
+            </p>
+
+            <p>
+                For households that did buy it, the evaluators report
+                benefits, especially in a drought.
+                In the severe 2011 drought, insured households in Marsabit
+                were 36% less likely to expect to sell animals in distress, and
+                25% less likely to expect to cut meals.
+                Across years, insured households spent more on veterinary and
+                vaccination services, and reported higher milk output and
+                income.
+                The brief also says that, per extra client, IBLI was far more
+                cost effective than the government's cash transfer
+                programme in the same region, though at current scale the two
+                were comparable
+                (<xref ref="biblio-jensen-2015" text="custom">Jensen et al., 2015</xref>).
+            </p>
+
+            <p>
+                So it was neither a failure nor a fix.
+                The authors' summary is that it's an important tool but not a
+                single-shot solution to poverty or disaster.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-careful">
+            <title>How far to trust it</title>
+
+            <p>
+                Be careful with the evidence, as always.
+                The brief and the paper are written by the researchers who
+                evaluated the programme, at Cornell University and the
+                International Livestock Research Institute, which is part of
+                the programme's research team.
+                We haven't seen an independent evaluation.
+            </p>
+
+            <p>
+                The paper says that of the eight seasons it studied, one was a
+                severe drought, described as a one-in-sixty-year event, and two
+                others were milder droughts.
+                So drought may be over-represented in the data.
+                The version we read is a working paper, and the brief dates
+                from 2015.
+                We did not find a recent evaluation, so we don't know how the
+                programme looks now.
+            </p>
+
+            <p>
+                What makes the case useful is the honesty.
+                The people who studied it measured the product's weakness,
+                published it, and said what could and couldn't be fixed.
+                That's adaptation: finding out what the real limit is and
+                saying so.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 274                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-adaptation-and-realism-274">
+        <title>The Power of the Narrative</title>
+
+        <introduction>
+            <p>
+                The last episode in David and Kate's series is about stories
+                (<xref ref="biblio-podcast-274" text="custom">Fleming and Stern, episode 274, 2026</xref>).
+                It's about twenty minutes.
+                It's also at
+                <url href="https://www.idems.international/podcast/274-the-power-of-the-ai-narrative/">idems.international</url>.
+                (The site's numbering around this episode is inconsistent, so
+                look for the title.)
+            </p>
+
+            <figure xml:id="fig-adaptation-and-realism-podcast-274">
+                <caption>The IDEMS Podcast, episode 274: The Power of the AI Narrative</caption>
+                <interactive xml:id="int-adaptation-and-realism-podcast-274"
+                             iframe="https://www.idems.international/podcast-player/12707/274-the-power-of-the-ai-narrative.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-adaptation-and-realism-story">
+            <title>A story that took work</title>
+
+            <p>
+                Kate says that from around 2020 to 2022, an organised lobbying
+                and public relations effort, with OpenAI at its centre in her
+                view, helped shape what people think AI is and made one
+                vision of it seem inevitable.
+                She says that by 2022 US policymakers were ringing AI
+                companies to ask how the technology worked, and links this to
+                a race between the US and China.
+                That's her account, and we haven't checked it.
+            </p>
+
+            <p>
+                David's aim is to <q>liberate AI from the AI empires</q>.
+                First, he says, people have to recognise them as empires.
+                He says AI is a tool, and <q>a tool is nothing more than what
+                it can do</q>.
+                It isn't a single thing.
+                The popular idea of AI needs to be wide enough for people to
+                say <q>this is AI as well</q>.
+                Kate's version is <q>there's no inevitability here</q>.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-build">
+            <title>Build, don't only resist</title>
+
+            <p>
+                Kate says much anti-AI activism is reactive, such as
+                <q>we don't want this data centre</q>, without a picture of
+                the alternative.
+                She'd rather ask what problem is being solved, and build
+                things that make the data centres unnecessary.
+                She compares it to the Luddites, who she thinks were more
+                visionary than history says, though she adds she isn't sure
+                that's true.
+            </p>
+
+            <p>
+                David says fighting a single data centre is a losing battle
+                while society keeps asking for this kind of AI, because
+                another will be built elsewhere.
+                The bigger question is whether they're needed.
+                He points to the idea from the earlier episodes: if the same
+                results can be had with smaller models, much of the
+                infrastructure could sit unused.
+                He compares it to the transatlantic cable boom, where capacity
+                was oversupplied and the boom crashed.
+                That's his analogy.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-benchmark">
+            <title>Strategy, benchmarks and swapping</title>
+
+            <p>
+                Kate calls the big companies' strategy of making their vision
+                feel inevitable, and their product scarce, <q>a very fragile
+                strategy</q>.
+                She cites a price going from about US$15 per user per month to
+                about US$1,000 per user per month (about KES 2,000 and KES
+                130,000), as stated in the episode.
+                We don't know where those figures come from.
+            </p>
+
+            <p>
+                David's practical advice is to adapt.
+                People building systems that act on a task should keep
+                testing the newest large models against smaller, cheaper
+                ones, and swap in the small one when it's good enough for
+                that job.
+                He thinks the swaps will happen quickly once prices rise.
+                He would bet on small models over large data centres.
+                Then he adds <q>nobody knows</q>, and says so honestly.
+            </p>
+
+            <p>
+                Kate describes using these tools for narrow tasks, and
+                finding that they're not expert enough, with diminishing
+                returns.
+                She says skilled work still matters.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-infrastructure">
+            <title>Infrastructure, or a subscription?</title>
+
+            <p>
+                Kate makes a point about how AI is sold.
+                The companies treat it as a subscription, she says, when it's
+                really infrastructure.
+                She compares it to expensive highways she saw in Nairobi,
+                which she says were built by China, and asks to be corrected
+                if that's wrong.
+                Only the wealthy can use them.
+                Infrastructure priced out of reach doesn't do its job.
+            </p>
+
+            <p>
+                They end on the imbalance.
+                David says the money behind one vision is the real
+                difference, and calls it <q>a real David and Goliath</q>.
+                Kate says experts outside the pundit class often share their
+                view, but they don't organise, and they're usually
+                unfunded.
+                David says Hao's book <q>gave us language</q> to have a
+                voice, and both say they weren't paid to promote it.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-care">
+            <title>Listening with care</title>
+
+            <p>
+                This is the last of a series by two people on one side of a
+                debate.
+                The lobbying history, the price figures, the Nvidia
+                researcher's article, the Altman remark and the Nairobi
+                highways are their claims, and we haven't checked them.
+                The transcript is automatic and has errors.
+                Kenya comes up only in the highways example.
+            </p>
+
+            <p>
+                What carries over to the case study is the method.
+                IBLI's story improved because people measured the product
+                against what it was meant to do.
+                David's advice does the same for AI tools: benchmark, and
+                swap when the evidence says to.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. What might go wrong                                         -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-adaptation-and-realism-wrong">
+        <title>What Might Go Wrong?</title>
+
+        <p>
+            For any idea of your own, here are three questions to ask before
+            you start.
+        </p>
+        <ol>
+            <li>
+                <p>
+                    What might go wrong?
+                    List the ways, using the checklist from chapter 9.
+                </p>
+            </li>
+            <li>
+                <p>
+                    How would you notice?
+                    What would you measure, how often, and who would tell you?
+                </p>
+            </li>
+            <li>
+                <p>
+                    How would you respond?
+                    What would you change, stop, or give up?
+                </p>
+            </li>
+        </ol>
+
+        <p>
+            Realism means accepting trade-offs.
+            IBLI could have been made cheaper, or simpler, or more accurate,
+            but not all three, and it couldn't remove the part of the risk
+            that belongs to one household.
+            Every design leaves something out.
+            Ethical responsibility is being clear about what you've left out,
+            and who it affects.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-adaptation-and-realism-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO (Lily): STACK question to go here.
+        </p>
+
+        <!--
+          Ideas:
+          1. Give a table of seasons with an area-average loss and a payout
+             rule (pay when the average is above a strike). Ask which
+             households are paid, and the share of big losses that go
+             unpaid.
+          2. Randomise the strike and the spread between households, and ask
+             how the share of households with a big loss and no payout
+             changes. Link to the draw-the-line question in chapter 9.
+
+        <exercise xml:id="ex-adaptation-and-realism-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-adaptation-and-realism-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-adaptation-and-realism-worked-example">
+        <title>Try It: A Perfect Index, and Still Not Enough</title>
+
+        <introduction>
+            <p>
+                Imagine a satellite index that is exactly right.
+                It reports the true average share of animals lost in the area,
+                with no error.
+                Surely that would be a good insurance product?
+                Let's find out.
+            </p>
+
+            <p>
+                We invent 200 households and eight seasons.
+                In each season, the area's average loss is set (one season is a
+                severe drought).
+                Each household's own loss varies around that average.
+                The insurance pays everyone in the area whenever the average
+                is above 15%.
+                We call a loss of more than 20% of a herd a big loss.
+            </p>
+
+            <p>
+                All of this is invented.
+                The spread of 10 percentage points between households is made
+                up, chosen to be plausible, and not taken from the studies.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-adaptation-and-realism-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R.
+                Look at the two tables.
+                In which season does the insurance pay?
+                Do the households with big losses and the households that get
+                paid line up?
+            </p>
+
+            <program language="r">
+                <code>
+set.seed(2026)
+seasons   &lt;- 1:8
+area_mean &lt;- c(0.05, 0.06, 0.04, 0.30, 0.08, 0.15, 0.05, 0.07)   # area average share lost
+n_hh      &lt;- 200
+
+herds &lt;- do.call(rbind, lapply(seasons, function(s) {
+  data.frame(season = s, household = 1:n_hh,
+             loss = pmax(0, pmin(1, rnorm(n_hh, mean = area_mean[s], sd = 0.10))))
+}))
+
+# A PERFECT index: it reports the true area average exactly. Pay when it is above 15%.
+strike      &lt;- 0.15
+herds$index &lt;- area_mean[herds$season]
+herds$paid  &lt;- herds$index &gt; strike
+herds$big   &lt;- herds$loss &gt; 0.20
+
+head(herds, 6)
+
+with(herds, table(paid = ifelse(paid, "index pays", "index does not pay"),
+                  household = ifelse(big, "big loss (over 20%)", "no big loss")))
+
+by_season &lt;- aggregate(cbind(paid, big) ~ season, data = herds, FUN = mean)
+by_season$area_average &lt;- area_mean
+by_season[, c("season", "area_average", "paid", "big")]
+                </code>
+                <output>
+  season household       loss index  paid   big
+1      1         1 0.10205891  0.05 FALSE FALSE
+2      1         2 0.00000000  0.05 FALSE FALSE
+3      1         3 0.06392381  0.05 FALSE FALSE
+4      1         4 0.04152512  0.05 FALSE FALSE
+5      1         5 0.00000000  0.05 FALSE FALSE
+6      1         6 0.00000000  0.05 FALSE FALSE
+                    household
+paid                 big loss (over 20%) no big loss
+  index does not pay                 158        1242
+  index pays                         169          31
+  season area_average paid   big
+1      1         0.05    0 0.065
+2      2         0.06    0 0.070
+3      3         0.04    0 0.080
+4      4         0.30    1 0.845
+5      5         0.08    0 0.100
+6      6         0.15    0 0.325
+7      7         0.05    0 0.040
+8      8         0.07    0 0.110
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-adaptation-and-realism-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                The index pays in one season only, the drought, when the area
+                average is 30%.
+                In that season 84.5% of households had a big loss, and all of
+                them were paid.
+                That's the insurance working.
+            </p>
+
+            <p>
+                But look at the second table.
+                In the drought season 31 household-seasons were paid and
+                didn't have a big loss.
+                And 158 household-seasons had a big loss with no payment,
+                even though the index was exactly right.
+                Season 6 is the sharpest: the area average was exactly at the
+                strike, so nothing was paid, yet a third of households,
+                32.5%, lost more than a fifth of their animals.
+            </p>
+
+            <p>
+                Where did that come from?
+                We built the index perfectly.
+                The loss is that individual households vary around the area
+                average, and an area-wide index can't see it.
+                That's what the real researchers found, in real data: most of
+                the leftover risk was between households, and couldn't be
+                designed away.
+            </p>
+
+            <p>
+                Now think back to chapter 9.
+                A payout rule is a classifier.
+                It looks at the index and says <q>pay</q> or <q>don't pay</q>.
+                A household with a big loss and no payment is a false negative.
+                A household paid without a big loss is a false positive.
+                So the question <q>where do you put the strike?</q> is the same
+                question as <q>where do you draw the line?</q>
+                Move it lower and you pay more households who didn't need it,
+                and the premium has to rise.
+                Move it higher and more big losses go unpaid.
+                There's no setting with no cost.
+            </p>
+
+            <p>
+                Remember this is invented.
+                The real programme's index wasn't perfect, and the spread
+                between households was different.
+                The shape is what matters: a perfect index still leaves risk.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Looking back                                                -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-adaptation-and-realism-looking-back">
+        <title>Looking Back</title>
+
+        <p>
+            We started this book with an app for cassava farmers and a phone,
+            and we finish with a satellite.
+            Between them, each chapter added a question to ask about a tool
+            that claims to help.
+        </p>
+        <ul>
+            <li>
+                <p>Who is it for, and who isn't a market? (Chapter 1)</p>
+            </li>
+            <li>
+                <p>What is standing in for what, and what happens when people
+                react to it? (Chapter 2)</p>
+            </li>
+            <li>
+                <p>What does it cost to run, and who pays? (Chapters 3 and 5)</p>
+            </li>
+            <li>
+                <p>How is it built, and could it be smaller? (Chapter 4)</p>
+            </li>
+            <li>
+                <p>Whose data is it, and what's lost when it's taken out of its
+                context? (Chapter 6)</p>
+            </li>
+            <li>
+                <p>Who builds it, and who does the human work? (Chapter 7)</p>
+            </li>
+            <li>
+                <p>Which community owns it, can adapt it, and can see it?
+                (Chapter 8)</p>
+            </li>
+            <li>
+                <p>How do you check it, and who is harmed by its mistakes?
+                (Chapter 9)</p>
+            </li>
+            <li>
+                <p>What goes wrong, and how will you respond? (This chapter)</p>
+            </li>
+        </ul>
+
+        <p>
+            None of these needs a computer science degree.
+            They need curiosity, and the willingness to look at the numbers
+            before the headline.
+            David and Kate say there's no inevitability here.
+            We agree, and we hope you'll use these questions on whatever you
+            build next.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 7. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-adaptation-and-realism">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-adaptation-and-realism-1">
+            <title>Basis risk in your own words</title>
+            <statement>
+                <p>
+                    Explain basis risk to a herder who has never heard the
+                    term, in about 100 words.
+                    Use one example of a household that was paid but didn't
+                    need it, and one that needed it but wasn't paid.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-2">
+            <title>Fixable or not?</title>
+            <statement>
+                <p>
+                    The studies say part of the gap between payouts and losses
+                    could be reduced by a better index and part could not.
+                    Which was which, and why?
+                    Suggest one change that might reduce the part that could be
+                    reduced.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-3">
+            <title>Who wrote the evidence?</title>
+            <statement>
+                <p>
+                    The IBLI studies were written by people close to the
+                    programme.
+                    What does that make you more sure of, and what less?
+                    What would an independent evaluation add?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-4">
+            <title>Move the strike</title>
+            <statement>
+                <p>
+                    In the Try It, change <c>strike</c> from 0.15 to 0.10, and
+                    then to 0.20.
+                    How does the number of household-seasons that are paid and
+                    didn't have a big loss change?
+                    The number that had a big loss and weren't paid?
+                    Who would pay for a lower strike?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-5">
+            <title>More spread</title>
+            <statement>
+                <p>
+                    Change <c>sd = 0.10</c> to 0.05 and then to 0.20.
+                    What happens to the unpaid big losses with a perfect
+                    index?
+                    What does that say about regions where households differ a
+                    lot from each other?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-6">
+            <title>A classifier by another name</title>
+            <statement>
+                <p>
+                    Using what you learned in chapter 9, label each of the four
+                    cells of the first table as true positive, false positive,
+                    false negative or true negative.
+                    Which error is worse for a herder, and which for the
+                    insurer?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-7">
+            <title>Benchmark and swap</title>
+            <statement>
+                <p>
+                    David advises testing the newest large models against
+                    smaller ones, and swapping when the small one is good
+                    enough.
+                    Choose a task from this book, such as flagging a pest or
+                    answering a farmer's question.
+                    What would you measure to decide, and what would you do if
+                    the small model were nearly as good?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-8">
+            <title>Who tells the story?</title>
+            <statement>
+                <p>
+                    Find an advert, speech or article that says AI will
+                    transform some part of life in Kenya.
+                    Who produced it, and who benefits if you believe it?
+                    What would you check before acting on it?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-9">
+            <title>Infrastructure or subscription?</title>
+            <statement>
+                <p>
+                    Kate says AI should be treated as infrastructure, and
+                    infrastructure priced out of reach fails its purpose.
+                    Take a digital service you know, such as mobile money or a
+                    farm advice line.
+                    Is it priced like infrastructure?
+                    Who is left out?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-10">
+            <title>Your idea</title>
+            <statement>
+                <p>
+                    Take an idea of your own, from this course or elsewhere.
+                    Answer the three questions: what might go wrong, how would
+                    you notice, and how would you respond?
+                    Which trade-offs have you accepted, and who bears them?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-11">
+            <title>The book in nine questions</title>
+            <statement>
+                <p>
+                    Pick one tool from this book and answer each of the nine
+                    questions in the Looking Back section for it.
+                    Which question is the hardest to answer from public
+                    information, and why?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-adaptation-and-realism">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-jensen-2015">
+            Jensen, N., Barrett, C. and Mude, A. (2015). The favourable
+            impacts of Index-Based Livestock Insurance: evaluation results
+            from Ethiopia and Kenya. ILRI Research Brief 52, May 2015. By
+            researchers connected to the programme's evaluation.
+            <url href="https://cgspace.cgiar.org/server/api/core/bitstreams/5727f175-dcf2-4522-9910-2f3bde5f0b6e/content"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-jensen-2016">
+            Jensen, N. D., Barrett, C. B. and Mude, A. G. (2016). Index
+            insurance quality and basis risk: evidence from northern Kenya.
+            Working paper (the 2016 revise-and-resubmit version).
+            <url href="http://barrett.dyson.cornell.edu/files/papers/Basis%20Risk%20R%20and%20R%202016_2_26.pdf"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-274">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 274:
+            The Power of the AI Narrative. 26 June 2026.
+            <url href="https://www.idems.international/podcast/274-the-power-of-the-ai-narrative/"/>.
+        </biblio>
+    </references>
+</chapter>

@@ -1,0 +1,902 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 9: Stress-Testing an Idea  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch9-research.md):
+  - Moodle 5991 (Evaluation and Peer Review) + 5992 (Applying Data in
+    Development), merged. Text seen: notes/moodle-5991-5992-text.md.
+  - NO PODCAST from the series (263 to 274 are placed elsewhere). Lily will
+    come back to the podcast question. Candidates noted in the coverage table.
+  - This chapter is where two checklist items with no other chapter land:
+    PITFALLS (5989: unbalanced data, Simpson's Paradox, missing data) and
+    FALSE POSITIVES AND NEGATIVES (5990), by Lily's decision.
+  - Case study: a published Kenyan eCHIS survey (Muriithi et al. 2026) whose
+    own table and text disagree. READ FROM THE PAPER'S OWN TEXT (Table 1,
+    Table 5, Discussion, Section 3.5). It is a peer-review case, so it is
+    written carefully and neutrally. Lily may want to anonymise it or swap it.
+  - The Excel case: Register (Karabus, 2020) and The Conversation (Clough,
+    2020), both read by a helper. The BBC original was not read.
+  - Practise: Lily's idea of an interactive STACK question (ten contexts, a
+    draggable line). Two-context prototype in assets/stack/draw-the-line.xml (cancer screening, spam filter); Lily reviewing before the full 20. Spec in notes/ch9-stack-threshold-spec.md, superseded by her newer brief.
+  - Try It: three small data-first R examples (the row limit, Simpson's
+    Paradox, base rates). Numbers from Lily's Diagnostic Testing document for
+    the base rates; the others invented, and labelled.
+-->
+<chapter xml:id="ch-stress-testing-an-idea" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Stress-Testing an Idea</title>
+
+    <introduction xml:id="intro-stress-testing-an-idea">
+        <p>
+            Good ideas rarely arrive finished.
+            They get better because someone asks an awkward question.
+            What are you assuming?
+            Who isn't in the picture?
+            What happens when it goes wrong?
+        </p>
+
+        <p>
+            In this chapter, you become the person asking.
+            We use a short checklist that summarises the book so far, apply it
+            to a published paper and to the cases we've met, and add the two
+            pieces we haven't covered yet: the ways data can mislead, and what
+            happens when a system makes mistakes.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Review a project or paper, giving strengths, things to
+                        improve and risks.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Use the six-question checklist: proxies, feedback
+                        loops, pitfalls, false positives and negatives,
+                        ownership and feasibility.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Spot unbalanced data, Simpson's Paradox and missing
+                        data.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Explain how false positives and false negatives affect
+                        different people, and why the right threshold depends
+                        on the context.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Ask of a real tool in a sector what it does, who built
+                        it, who owns it, and what it needs to run.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-case-study">
+        <title>Case Study: A Paper That Disagrees With Itself</title>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-paper">
+            <title>The paper</title>
+
+            <p>
+                In chapter 8 we met Kenya's electronic community health
+                information system, eCHIS.
+                A 2026 paper surveyed 310 community health workers in five
+                counties about it
+                (<xref ref="biblio-muriithi-2026" text="custom">Muriithi et al., 2026</xref>).
+                It measures whether workers find the system useful and easy to
+                use, and tests whether the way it was rolled out is linked to
+                that.
+                Its headline conclusion is that eCHIS <q>is widely accepted by
+                the community health workers</q> and that its implementation
+                <q>can be considered successful</q>.
+            </p>
+
+            <p>
+                It's a real attempt to ask a worthwhile question.
+                The sample covers five counties.
+                The authors say openly that they reached 78% of the sample
+                they'd planned, because of limited resources.
+                We used some of its figures in chapter 8.
+                Now let's review it, the way a peer reviewer would.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-reading">
+            <title>What a careful reader finds</title>
+
+            <p>
+                A reviewer reads the table and the text side by side.
+                Here are things we found in the paper's own words.
+            </p>
+
+            <p>
+                <em>The first table and the discussion disagree.</em>
+                Table 1 lists the workers' preference between eCHIS and
+                paper-based tools.
+                It gives eCHIS as 3 workers (0.97%) and paper-based tools as
+                307 (99.03%).
+                The discussion says eCHIS <q>was preferred by more than 99
+                percent</q> of respondents.
+                Both can't be right.
+                The likeliest explanation is that the labels in the table are
+                the wrong way round, but a reader can't tell from the paper
+                alone, and the authors would need to say.
+            </p>
+
+            <p>
+                <em>The discussion claims more than the results table shows.</em>
+                The discussion says three constructs from the study's framework,
+                coherence, cognitive participation and reflexive monitoring,
+                <q>were found to relate positively and significantly</q> with
+                both perceived usefulness and perceived ease of use.
+                The results table has eight paths from those framework
+                constructs to usefulness and ease of use.
+                Only three are significant, and each construct has just one.
+                Coherence is significant for ease of use only
+                (coefficient .3911, p below .001), with a path to usefulness of
+                .0716 (p = 0.463).
+                Cognitive participation is significant for usefulness only
+                (.2783, p = 0.045), with a path to ease of use of .0745
+                (p = 0.541).
+                Reflexive monitoring is significant for ease of use only
+                (.3272, p = 0.031), with a path to usefulness of .1657
+                (p = 0.169).
+                The fourth construct, collective action, has no significant
+                path at all.
+            </p>
+
+            <p>
+                <em>The conclusions go further than the model.</em>
+                The paper concludes that the implementation process
+                <q>significantly influences</q> acceptability and that it
+                <q>can be considered successful</q>.
+                But the model never tests implementation as one thing, and
+                nothing in it measures success.
+                The high acceptance comes from simple percentages: more than
+                97% agreed it was useful, and 77% agreed they intended to keep
+                using it.
+            </p>
+
+            <p>
+                <em>Small slips.</em>
+                The methods give 0.70 as the reliability threshold, then say
+                a scale <q>met the minimum threshold of 0.07</q>, which is
+                almost certainly a typo.
+                And the paper reports that the validity of the collective
+                action measure was not achieved, yet it still draws
+                conclusions about collective action.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-fair">
+            <title>Being fair</title>
+
+            <p>
+                None of this means the study is worthless.
+                The percentages in the results text match the paper's abstract
+                and conclusion on acceptance, as far as we checked, and the
+                authors were open about what they couldn't do.
+                Every paper has errors, and reading them well is a skill.
+                A good review says what works, then what needs fixing, then
+                what it would take to trust the conclusion.
+                Here, a reviewer might ask the authors to check the labels in
+                Table 1, to rewrite the discussion to match Table 5, and to
+                say what <q>successful</q> would need to mean and how it was
+                measured.
+            </p>
+
+            <p>
+                It's also a reminder about how to use sources.
+                We didn't use any preference figure from this paper, because
+                we couldn't tell which version was correct.
+                That's the habit we'd like you to take from here.
+                Check the table against the sentence.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Peer review                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-peer-review">
+        <title>What a Good Review Does</title>
+
+        <p>
+            Peer review is collaborative improvement.
+            The aim isn't to find fault for its own sake.
+            The aim is to help an idea become clearer, more ethical or more
+            feasible.
+        </p>
+
+        <p>
+            A useful review of a project or paper has three parts.
+        </p>
+        <ol>
+            <li>
+                <p>
+                    <em>Strengths.</em>
+                    What's working, and why.
+                    Say it specifically, because the author needs to know what
+                    to keep.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>Things to improve.</em>
+                    What's unclear, unsupported or missing, with a suggestion
+                    for each.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>Risks.</em>
+                    What could go wrong if the idea goes ahead as it is, and
+                    who would be affected.
+                </p>
+            </li>
+        </ol>
+
+        <p>
+            Ask questions as well as making points.
+            <q>What would you do if the survey reached only half of the
+            households?</q> invites a better answer than <q>this is weak</q>.
+            Start with six general questions: What problem is being defined?
+            What is being assumed?
+            What context might be missing?
+            What data is relied on?
+            What unintended consequences could occur?
+            And who is not in the picture?
+        </p>
+
+        <p>
+            When you're the one being reviewed, the harder part is the last
+            step.
+            Notice what surprised you in the feedback, and which comments you
+            decided not to take, and why.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. The checklist                                               -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-checklist">
+        <title>The Six-Question Checklist</title>
+
+        <p>
+            Here's a checklist you can use on any idea.
+            Each question points back to part of this book, and two of them
+            are new in this chapter.
+            We've answered it for eCHIS, as far as the sources let us.
+        </p>
+
+        <ol>
+            <li>
+                <p>
+                    <em>Proxies.</em>
+                    Are any variables standing in for something else, are they
+                    justified, and what outcomes might they miss?
+                    (Chapter 2.)
+                    For eCHIS, the dashboard counts what promoters record, such
+                    as visits.
+                    That's a proxy for care, and the study found households
+                    sometimes held back sensitive information, so a record can
+                    under-state what's happening.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>Feedback loops.</em>
+                    Could the system reinforce a problem over time?
+                    (Chapter 2.)
+                    If supervisors judge promoters on the dashboard, promoters
+                    may record what looks good.
+                    We don't know whether that happens, and a reviewer would
+                    ask.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>Pitfalls.</em>
+                    Is the data balanced, what will be missing, and whose voice
+                    won't be heard?
+                    (This chapter.)
+                    The survey reached 310 workers in five counties of 47, and
+                    only the workers.
+                    No households or community members were asked.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>False positives and negatives.</em>
+                    Who is harmed by errors, and are thresholds transparent?
+                    (This chapter.)
+                    For eCHIS this is a question about referrals: a missed
+                    danger sign against an unnecessary trip to a clinic.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>Ownership.</em>
+                    Who controls the data, who benefits, and can anyone
+                    challenge it?
+                    (Chapters 5, 6 and 8.)
+                    Supervisors can see the data.
+                    We found nothing that says households or communities can.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>Feasibility.</em>
+                    Is the infrastructure realistic, and is human capacity
+                    considered?
+                    (Chapters 7 and 8.)
+                    Phones broke, syncing failed, training varied from two to
+                    five days, and some promoters said the stipend wasn't
+                    enough to live on.
+                </p>
+            </li>
+        </ol>
+
+        <p>
+            Try the same list on ElimuLeo, on Penda's AI Consult, or on the
+            ride-hailing drivers.
+            You'll find that some answers are easy and some are
+            <q>we don't know</q>.
+            Both are useful findings.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. Pitfalls                                                    -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-pitfalls">
+        <title>Three Ways Data Misleads</title>
+
+        <p>
+            Even with good intentions, data can mislead.
+            Three pitfalls come up again and again in development.
+            You'll see each in the Try It.
+        </p>
+
+        <p>
+            <term>Unbalanced data</term> means some groups are over-represented,
+            under-represented or missing.
+            A health survey that oversamples towns and misses nomadic
+            communities describes the towns well and tells you little about
+            everyone else.
+        </p>
+
+        <p>
+            <term>Simpson's Paradox</term> is when a trend that holds in every
+            group reverses when you combine the groups.
+            A region can look better overall while being worse for every
+            single group, because the groups are different sizes.
+        </p>
+
+        <p>
+            <term>Missing data</term> is common everywhere.
+            In development it's often missing for reasons that matter: rural
+            areas are harder to survey, informal populations aren't
+            registered, and displaced communities aren't recorded.
+            Missing doesn't mean unimportant.
+            Often, the missingness is itself a sign of inequality.
+            You saw this in chapter 8, when hiding small wards hid the ones
+            with the lowest coverage.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Errors                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-errors">
+        <title>Two Kinds of Mistake</title>
+
+        <p>
+            Every classification system has to draw a line.
+            People on one side are called positive, and on the other side
+            negative.
+            It will get some wrong in each direction.
+        </p>
+
+        <p>
+            A <term>false positive</term> says yes when the answer should have
+            been no.
+            A <term>false negative</term> says no when it should have been yes.
+            In development these aren't abstract.
+            They can mean a missed diagnosis, a loan refused, aid that never
+            arrives, or a student wrongly accused.
+        </p>
+
+        <p>
+            The key question isn't <q>which error is more common?</q>
+            It's <q>which error is worse, here, and for whom?</q>
+            A flood warning that's wrong costs a day's disruption.
+            A flood that's missed costs lives.
+            An exam cheating flag that's wrong can end a student's year.
+            So the right place to draw the line is different in each.
+        </p>
+
+        <p>
+            There's one more thing to know, and it surprises most people.
+            When something is rare, even a good test gives many false alarms.
+            You'll see the numbers in the Try It.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Sector reality                                              -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-sector">
+        <title>What's Already Out There</title>
+
+        <p>
+            Before you build something, find out what already exists.
+            That's the move from a hypothetical idea to an applied one.
+            For any real tool in a sector, ask five things.
+        </p>
+        <ul>
+            <li>
+                <p>What problem does it solve?</p>
+            </li>
+            <li>
+                <p>What data does it use, and how is it collected?</p>
+            </li>
+            <li>
+                <p>What infrastructure does it need to run?</p>
+            </li>
+            <li>
+                <p>Who built it, who funds it, and who owns it?</p>
+            </li>
+            <li>
+                <p>What went wrong, and for whom?</p>
+            </li>
+        </ul>
+
+        <p>
+            You've already met tools from several sectors.
+            Nuru, in agriculture, was developed with public support
+            (chapter 1).
+            AI Consult, in health, is a commercial large model used in
+            clinics, with authors from both a Kenyan clinic group and an AI
+            company (chapter 4).
+            ElimuLeo, in education, is a free service built by a non-profit
+            and a government institute (chapter 7).
+            eCHIS, in community health, is a government system (chapter 8).
+        </p>
+
+        <p>
+            Notice how different their set-ups are.
+            When people ask whether open or commercial systems are better, the
+            useful question is what each choice does to access, equity and
+            governance.
+            Who can see inside it, who can change it, who can run it without
+            paying, and who can leave?
+            Chapters 5, 6 and 8 have more on that.
+        </p>
+
+        <p>
+            Our case studies are only a few of the tools out there.
+            Your own sector will have others, and finding them, and what they
+            leave out, is a good first step for any project.
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 7. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-stack">
+        <title>Practise: Where Do You Draw the Line?</title>
+
+        <p>
+            Every test has to draw a line somewhere.
+            Above the line, we call a result positive.
+            Below it, we call it negative.
+            Wherever we put the line, we make two kinds of mistake.
+            A false positive is a flag on something that was fine.
+            A false negative is a miss.
+        </p>
+
+        <p>
+            In this question you'll see a set of scores for a real situation,
+            and you'll choose where the line goes.
+            Then we'll show you what your line did, and what the mistakes cost.
+            There's no right answer.
+            We care about your reasoning.
+            You can try again for a new situation and a new set of scores.
+        </p>
+
+        <exercise xml:id="ex-stress-testing-an-idea-stack-1">
+            <title>Where do you draw the line?</title>
+            <stack source="stack/draw-the-line.xml" label="stk-stress-testing-an-idea-1"/>
+        </exercise>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 8. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-worked-example">
+        <title>Try It: Three Ways to Be Fooled</title>
+
+        <introduction>
+            <p>
+                In each of these, look at the numbers first.
+                Write down what you notice before reading on.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-limit">
+            <title>The file that couldn't hold everything</title>
+
+            <p>
+                In October 2020, England's health agency, Public Health
+                England, announced that 15,841 positive coronavirus cases
+                had been left out of the daily figures.
+                The cases were from 25 September to 2 October
+                (<xref ref="biblio-register-2020" text="custom">Karabus, 2020</xref>).
+                Labs sent their results as text files, which were loaded into
+                an older Excel format with a limit of 65,536 rows per
+                spreadsheet.
+                Each case took several rows, so a sheet really held about
+                1,400 cases
+                (<xref ref="biblio-conversation-2020" text="custom">Clough, 2020</xref>).
+                Once it was full, the rest was left off, and no one saw an
+                error.
+            </p>
+
+            <p>
+                Here's the same effect in made-up data.
+                We pretend there's one row per case, for simplicity, and the
+                cases grow each day.
+            </p>
+
+            <program language="r">
+                <code>
+set.seed(2026)
+days  &lt;- as.Date("2020-09-25") + 0:7
+cases &lt;- data.frame(date = sort(sample(days, 70000, replace = TRUE,
+                                       prob = seq(1, 2, length.out = 8))))
+
+full &lt;- table(cases$date)
+kept &lt;- table(head(cases, 65536)$date)
+
+out &lt;- data.frame(date = names(full),
+                  in_full_file = as.integer(full),
+                  after_limit  = as.integer(kept[names(full)]))
+out$after_limit[is.na(out$after_limit)] &lt;- 0
+out$lost &lt;- out$in_full_file - out$after_limit
+out
+nrow(cases)
+nrow(head(cases, 65536))
+                </code>
+                <output>
+        date in_full_file after_limit  lost
+1 2020-09-25         5890        5890     0
+2 2020-09-26         6853        6853     0
+3 2020-09-27         7514        7514     0
+4 2020-09-28         8347        8347     0
+5 2020-09-29         9076        9076     0
+6 2020-09-30         9939        9939     0
+7 2020-10-01        10791       10791     0
+8 2020-10-02        11590        7126  4464
+[1] 70000
+[1] 65536
+                </output>
+            </program>
+
+            <p>
+                Nothing is wrong on the first seven days.
+                The whole loss is on the last, and the numbers on earlier days
+                look fine.
+                That's why it's hard to see.
+                A file that loses its end looks like a day with fewer cases.
+                It's the same lesson as missing data: the thing that's gone
+                doesn't announce itself.
+                You'd catch it by asking how many rows you expected, and
+                comparing it to how many you got.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-simpson">
+            <title>Better overall, worse for everyone</title>
+
+            <p>
+                Here are dropout numbers for two regions.
+                They're invented, and follow the pattern in the Moodle
+                example.
+            </p>
+
+            <program language="r">
+                <code>
+d &lt;- data.frame(
+  region  = rep(c("A", "B"), each = 2),
+  sex     = rep(c("boys", "girls"), 2),
+  pupils  = c(900, 100, 200, 800),
+  dropped = c(90, 20, 10, 120)
+)
+d$rate_pct &lt;- round(100 * d$dropped / d$pupils, 1)
+d
+
+tot &lt;- aggregate(cbind(pupils, dropped) ~ region, data = d, FUN = sum)
+tot$rate_pct &lt;- round(100 * tot$dropped / tot$pupils, 1)
+tot
+                </code>
+                <output>
+  region   sex pupils dropped rate_pct
+1      A  boys    900      90     10.0
+2      A girls    100      20     20.0
+3      B  boys    200      10      5.0
+4      B girls    800     120     15.0
+  region pupils dropped rate_pct
+1      A   1000     110       11
+2      B   1000     130       13
+                </output>
+            </program>
+
+            <p>
+                Region A has the lower dropout rate overall: 11% against 13%.
+                But look at the first table.
+                For boys, A is worse: 10% against 5%.
+                For girls, A is worse as well: 20% against 15%.
+                A looks better only because most of its pupils are boys, who
+                drop out less in both regions.
+            </p>
+
+            <p>
+                So which region is doing better?
+                If you compare groups that are alike, boys with boys and girls
+                with girls, B is.
+                The overall figure answers a different question, and hides a
+                serious problem for girls in both regions.
+                The remedy is to look at the groups, and not only the total.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-rare">
+            <title>When the thing is rare</title>
+
+            <p>
+                Suppose a test for a disease is good: it finds 81.5% of people
+                who have it, and correctly clears 99.1% of those who don't.
+                The disease affects 2.2% of people.
+                We test 10,000.
+                (These figures are from the course's diagnostic testing
+                material.)
+            </p>
+
+            <program language="r">
+                <code>
+n &lt;- 10000; prev &lt;- 0.022; se &lt;- 0.815; sp &lt;- 0.991
+diseased &lt;- n * prev
+tp &lt;- round(diseased * se); fn &lt;- round(diseased - tp)
+healthy &lt;- n - diseased
+tn &lt;- round(healthy * sp); fp &lt;- round(healthy - tn)
+
+matrix(c(tp, fn, fp, tn), nrow = 2,
+       dimnames = list(test = c("positive", "negative"),
+                       truth = c("diseased", "healthy")))
+c(positives = tp + fp, false_positives = fp,
+  percent_false = round(100 * fp / (tp + fp), 1))
+                </code>
+                <output>
+          truth
+test       diseased healthy
+  positive      179      88
+  negative       41    9692
+
+  positives false_positives   percent_false
+        267              88              33
+                </output>
+            </program>
+
+            <p>
+                Of the 267 people who test positive, 88 don't have the
+                disease.
+                That's a third of the positives, from a test that's right more
+                than 99% of the time for healthy people.
+            </p>
+
+            <p>
+                The reason is that there are many more healthy people than
+                sick ones.
+                A tiny error rate applied to 9,780 healthy people still
+                produces 88 mistakes, and the 179 true cases can't outweigh
+                that.
+                So the same test gives very different results depending on how
+                common the thing is.
+                Anyone reading a positive result needs to know that, and so do
+                the people designing the response to it.
+            </p>
+
+            <p>
+                Everything here was invented or taken from course notes, not
+                from a real Kenyan programme.
+                It's meant to show a pattern, and the pattern is real.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 9. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-stress-testing-an-idea">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-stress-testing-an-idea-1">
+            <title>Review a case</title>
+            <statement>
+                <p>
+                    Pick ElimuLeo (chapter 7), AI Consult (chapter 4) or the
+                    ride-hailing case (chapter 5).
+                    Answer the six questions of the checklist for it.
+                    Mark each answer as <q>known</q>, <q>partly known</q> or
+                    <q>we don't know</q>.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-2">
+            <title>Write the review</title>
+            <statement>
+                <p>
+                    Write a review of the eCHIS survey paper, of about 250
+                    words.
+                    Give strengths, things to improve, and risks.
+                    What would you ask the authors to do before you'd trust
+                    their conclusion?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-3">
+            <title>Table against text</title>
+            <statement>
+                <p>
+                    Find a paper or report on a Kenyan project, and compare one
+                    table with the sentence in the text that describes it.
+                    Do they agree?
+                    If they don't, what would you need to find out?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-4">
+            <title>Who isn't in the picture?</title>
+            <statement>
+                <p>
+                    The eCHIS survey asked only community health workers.
+                    List three other groups whose views would help judge
+                    whether it's a good system.
+                    What would you ask each of them?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-5">
+            <title>Spot the paradox</title>
+            <statement>
+                <p>
+                    In the Simpson's Paradox table, change the numbers so that
+                    Region A is better overall <em>and</em> better for both
+                    boys and girls.
+                    What has to be true of the group sizes?
+                    Then change them so that the overall comparison is the
+                    reverse of the group ones in a different way.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-6">
+            <title>Rare things</title>
+            <statement>
+                <p>
+                    In the base-rate example, change the share of people with
+                    the disease from 2.2% to 0.2%, and then to 20%.
+                    What share of the positives are false each time?
+                    What does that tell you about using the same test in a
+                    clinic where most patients are sick, and in a general
+                    screening?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-7">
+            <title>Which error is worse?</title>
+            <statement>
+                <p>
+                    For each of these, say whether a false positive or a false
+                    negative is worse, and for whom: a flood warning; a mobile
+                    money fraud alert; a flag for students likely to drop out;
+                    a screening test for tuberculosis.
+                    Is there a case where you can't say?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-8">
+            <title>Who sets the line?</title>
+            <statement>
+                <p>
+                    A bank's model flags people likely to default on a loan.
+                    The bank sets the threshold.
+                    How might the right threshold look to the bank?
+                    How might it look to a borrower who is refused?
+                    Who should be in the room when it's set?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-9">
+            <title>Catching a silent loss</title>
+            <statement>
+                <p>
+                    In the row-limit example, no error appeared.
+                    Write three checks that would have caught the missing
+                    cases, for example comparing counts at each stage.
+                    Where in a real data pipeline would you put them?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-10">
+            <title>Ground your idea</title>
+            <statement>
+                <p>
+                    Choose a sector you care about and find one real tool used
+                    in it.
+                    Answer the five questions: the problem, the data, the
+                    infrastructure, who built and owns it, and what went
+                    wrong.
+                    Would it work in your context, and what would have to
+                    change?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-11">
+            <title>Open or commercial?</title>
+            <statement>
+                <p>
+                    For the tool you chose, is it open or commercial, or
+                    something in between?
+                    Who can see how it works, change it, run it for free, or
+                    stop using it?
+                    How does that affect who benefits?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-stress-testing-an-idea">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-register-2020">
+            Karabus, J. (2020). Excel: England's COVID-19 contact tracing
+            error. The Register, 5 October 2020.
+            <url href="https://www.theregister.com/2020/10/05/excel_england_coronavirus_contact_error/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-conversation-2020">
+            Clough, P. (2020). Why you should never use Excel to count
+            coronavirus cases. The Conversation, 7 October 2020.
+            <url href="https://theconversation.com/why-you-should-never-use-excel-to-count-coronavirus-cases-147681"/>.
+        </biblio>
+    </references>
+</chapter>

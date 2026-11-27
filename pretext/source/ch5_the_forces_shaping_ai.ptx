@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 5: The Forces Shaping AI  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch5-research.md):
+  - Moodle course section: https://ecampus.idems.international/course/section.php?id=5989 (last third)
+  - Podcasts 267 (The Forces Shaping AI) and 268 (What Lies Behind AI as a
+    Product?). Full transcripts read through helpers. Speakers are David
+    Stern and Kate Fleming, written about in the third person.
+  - Case study: Kenya's ride-hailing drivers (Uber, Bolt, Little, Faras) and
+    the fare war. ONE source read: a Reuters story (19 Aug 2024) as published
+    by TimesLIVE. Three other pages (TechCabal x2, IOL) returned 403. Nothing
+    on the 18% commission cap or the court case is used.
+  - This is a platform and algorithmic-pricing case, not an "AI model" case.
+    It was chosen because it is the exact playbook Kate describes in 267 and
+    is a Kenyan case. Say if you'd prefer something more AI-specific.
+  - Try It uses ILLUSTRATIVE numbers (not Kenyan statistics), labelled so.
+  - Practise (STACK) is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-the-forces-shaping-ai" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>The Forces Shaping AI</title>
+
+    <introduction xml:id="intro-the-forces-shaping-ai">
+        <p>
+            Open a taxi app in Nairobi and you see a price.
+            It's a single number, and it arrives in a second.
+            It looks like a fact about the trip.
+        </p>
+
+        <p>
+            But that number is the end of a long chain.
+            It depends on who paid for the app to exist, who owns the
+            computers that set the price, who owns the car, and who pays for
+            the fuel.
+            Most of that chain you can't see.
+            This chapter is about what sits behind a tool that looks like a
+            product, and about the forces that decide how AI, and the
+            platforms around it, are built and paid for.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Describe the platform playbook David and Kate talk
+                        about, and say which stage a real case is at.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Explain the difference between AI as a product and AI
+                        as a system, with an example.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Name the things that sit behind an AI tool: data,
+                        computing power, labour, materials and money.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Say what an externality is, and who pays for one in a
+                        case you know.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Use a simple table to check whether a price covers
+                        the costs of the person doing the work.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-forces-shaping-ai-case-study">
+        <title>Case Study: The Fare That Drivers Set Themselves</title>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-war">
+            <title>A price war</title>
+
+            <p>
+                In Nairobi, several companies compete to carry passengers: the
+                global firms Uber and Bolt, and local start-ups Little and
+                Faras.
+                A Reuters report from August 2024 describes the result as a
+                price war
+                (<xref ref="biblio-reuters-2024" text="custom">Reuters, 2024</xref>).
+                Fares have been pushed down, sometimes with extra discounts on
+                top.
+            </p>
+
+            <p>
+                The drivers don't work for the companies.
+                They're called partners, and they bring their own cars.
+                Many of those cars are on loan.
+                The drivers told the reporters about rising living costs, and
+                higher prices for fuel and spare parts.
+                They'd also struck over low commissions, twice in 2024 and at
+                least once in 2023.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-algorithm">
+            <title>Setting their own fares</title>
+
+            <p>
+                So some drivers did something unusual.
+                They started agreeing prices among themselves, on a
+                walkie-talkie app, and printing fare guides.
+                One driver describes proposing a rate from the guide's chart, or
+                quickly multiplying by 1.5.
+                The drivers' guide gave a minimum of about 300 shillings for a
+                trip, while app fares could be around 200 shillings or less.
+                One driver said about half the passengers agree to pay more.
+            </p>
+
+            <p>
+                The companies weren't pleased.
+                Uber said such arrangements break its guidelines, and told
+                drivers to get back into line.
+                Its East Africa head said it was reviewing reports of
+                customers being overcharged, and encouraged riders to report
+                them.
+                Bolt's Kenya manager said the company was discouraging
+                fare-hiking.
+            </p>
+
+            <p>
+                We should be careful about what this case shows.
+                It's one news report, from 2024.
+                We haven't seen the companies' accounts, or any figures on what
+                drivers actually earn.
+                We don't know how the story has moved on.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-why">
+            <title>Why it belongs in an AI course</title>
+
+            <p>
+                The fare on the screen is set by software.
+                It reacts to demand, to competition and to what the company
+                wants to achieve.
+                The drivers can't see inside it, and they can't negotiate with
+                it.
+                So they negotiated with each other, and set a different price
+                on top of it.
+                It's an old kind of response, from people who have no say in
+                how a system works, to the one place they do have a say: what
+                they ask for.
+            </p>
+
+            <p>
+                And it points at a question that the two podcasts in this
+                chapter ask.
+                When a company offers you a service that costs less than it
+                should, who is paying the difference?
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 267                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-forces-shaping-ai-267">
+        <title>The Playbook and the Narrative</title>
+
+        <introduction>
+            <p>
+                David Stern and Kate Fleming continue their series on
+                <em>Empire of AI</em> with this episode
+                (<xref ref="biblio-podcast-267" text="custom">Fleming and Stern, episode 267, 2026</xref>).
+                It's about twenty-two minutes.
+                It's also at
+                <url href="https://www.idems.international/podcast/267-the-forces-shaping-ai/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-the-forces-shaping-ai-podcast-267">
+                <caption>The IDEMS Podcast, episode 267: The Forces Shaping AI</caption>
+                <interactive xml:id="int-the-forces-shaping-ai-podcast-267"
+                             iframe="https://www.idems.international/podcast-player/12510/267-the-forces-shaping-ai.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-more-with-more">
+            <title>Do more with more</title>
+
+            <p>
+                David says the dominant story is <q>do more with more</q>.
+                The way to progress, it says, is always more data, more
+                computing and more money, with artificial general
+                intelligence at the end of it.
+                He says that story is supported by a whole economy: data
+                centres, infrastructure, and promises about returns on the
+                investment.
+                He calls the hope that general intelligence will solve all
+                our problems narrow and speculative.
+            </p>
+
+            <p>
+                Kate calls the utopian part of the story <q>a fig leaf on what
+                is fundamentally Silicon Valley as usual</q>.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-playbook">
+            <title>The playbook</title>
+
+            <p>
+                Kate sets out what she sees as the usual playbook, and says
+                she isn't the best person to explain it.
+                It goes like this.
+            </p>
+
+            <ol>
+                <li>
+                    <p>
+                        Go after growth, and aim for a monopoly.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Undercut everyone else, using money from investors to
+                        cover the losses.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Make people dependent on the service.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Capture the policy, so the rules favour you.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Then raise the price.
+                    </p>
+                </li>
+            </ol>
+
+            <p>
+                Her illustration is a taxi ride to the airport that costs a few
+                dollars while the money lasts, and costs far more after.
+                David adds a counterpoint.
+                Profit is secondary at first, because users can be turned into
+                revenue later, and many large start-ups aren't profitable.
+            </p>
+
+            <p>
+                Treat that as a list of questions, not a law.
+                Take the Nairobi case.
+                There are several competitors, so no one has a monopoly.
+                Prices are low, and drivers are bearing costs.
+                Which stage is it at?
+                Is anyone dependent?
+                We haven't enough evidence to say, and the exercises ask you to
+                look for some.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-compute-data">
+            <title>Computing, data and who can compete</title>
+
+            <p>
+                Kate says it began with control of computing power.
+                That's what gave OpenAI its logic of ten times more.
+                She links it to Shoshana Zuboff's book on surveillance
+                capitalism
+                (<xref ref="biblio-zuboff-2019" text="custom">Zuboff, 2019</xref>).
+                Whoever controls the collection of data and the computing power
+                builds a barrier that nobody else can match.
+            </p>
+
+            <p>
+                David isn't so sure the barrier is permanent.
+                He argues that computing could be democratised, and that
+                there may already be more of it than society needs.
+                The next innovation, he says, may come from doing the same, or
+                more, with less.
+                He mentions an article by an Nvidia researcher on small
+                language models as a sign of it.
+                We haven't seen it, and he doesn't name it, so treat that as a
+                pointer and not as evidence.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-capture">
+            <title>Who pays, and who decides</title>
+
+            <p>
+                Kate says one effect is learned helplessness.
+                Citizens are told AI is too complicated to understand or to
+                regulate, so they stop asking.
+                She says people are getting more sceptical.
+            </p>
+
+            <p>
+                They also talk about research.
+                Funding and hiring have moved researchers towards what
+                companies want, so there's less pushback from universities.
+                David says research funding follows trends, so academic
+                interests follow commercial ones.
+                He says that by a figure he saw, which he doesn't source, the
+                five largest AI firms hold more wealth than the five largest
+                European economies combined.
+                We haven't checked it.
+            </p>
+
+            <p>
+                The point Kate ends on is about costs.
+                Businesses don't pay for the harms they cause.
+                Taxpayers, communities and the environment do.
+                Economists call those costs <term>externalities</term>.
+                She calls AI the poster child for <q>we have got to start
+                holding businesses accountable</q>.
+                David asks whether regulation is still possible, now that
+                deregulation has made the current position possible.
+                Both agree to come back to policy capture in another episode.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Podcast 268                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-forces-shaping-ai-268">
+        <title>A Product, or a System?</title>
+
+        <introduction>
+            <p>
+                The next episode asks what's behind the product
+                (<xref ref="biblio-podcast-268" text="custom">Fleming and Stern, episode 268, 2026</xref>).
+                It's about twenty-three minutes.
+                You can also find it at
+                <url href="https://www.idems.international/podcast/268-what-lies-behind-ai-as-a-product/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-the-forces-shaping-ai-podcast-268">
+                <caption>The IDEMS Podcast, episode 268: What Lies Behind AI as a Product?</caption>
+                <interactive xml:id="int-the-forces-shaping-ai-podcast-268"
+                             iframe="https://www.idems.international/podcast-player/12535/268-what-lies-behind-ai-as-a-product.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-product">
+            <title>What the product hides</title>
+
+            <p>
+                Kate says Silicon Valley has been good at presenting AI as a
+                product.
+                A product is an output and an experience.
+                The people, the materials and the other inputs behind it get
+                swept under the carpet.
+                What she's asking us to look at is a <term>sociotechnical
+                system</term>: technology and the people and rules around it,
+                taken together.
+            </p>
+
+            <p>
+                She structures the system around data.
+                How is it held, captured, collected, cleaned and processed?
+                Who does that work, and what does it cost?
+                In business, she says, these pieces are often bought and sold
+                in a race to the cheapest provider, which is what makes cost
+                and labour so easy to hide.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-cloud">
+            <title>There is no cloud</title>
+
+            <p>
+                David says he hadn't understood the product story behind
+                <q>the cloud</q> until the meeting in Zambia, where the slogan
+                was <q>there is no cloud, there's only Earth</q>.
+                Cloud computing runs in physical data centres, on physical
+                machines with a limited life.
+                Selling it as something without a body is, he says, good
+                marketing.
+            </p>
+
+            <p>
+                Kate adds that it changes our habits.
+                She keeps old photos and files because paying a little more
+                each month is easier than deciding what to delete.
+                Nobody asks her to think about the cost of that.
+            </p>
+
+            <p>
+                They both mention Fairphone, a phone company that tracks where
+                each mineral comes from.
+                David says that work makes the phone more expensive, and he'd
+                like society to make it the standard.
+                Kate says the market treats such a company as making poor
+                decisions, because it rewards the cheapest product at scale.
+                David's reply is a good one to remember: the system isn't
+                broken.
+                It <q>works extremely well, that's the problem</q>, for the
+                things it measures.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-labour">
+            <title>The labour behind the data</title>
+
+            <p>
+                Kate's main example is the cleaning of training data.
+                Images scraped from the internet include violent and sexual
+                content, and someone has to look at it and decide what it is.
+                She says that's done by very low-paid workers.
+                She names Scale AI, and says it goes to countries like
+                Venezuela and Kenya, where people are poor and in precarious
+                positions.
+                The workers are contractors without workplace rights, she says,
+                and when they try to organise, the work is moved elsewhere.
+                She calls it labour exploitation being offshored.
+                She says the same about moderators who watch violent material
+                on social media platforms.
+                These are her claims in a conversation, and we haven't checked
+                them.
+            </p>
+
+            <p>
+                David raises a view that comes up often in these debates.
+                The digital jobs may not be great, he says, but people value
+                them, and <q>trade, not aid</q> is a real concern.
+                Kate agrees the jobs matter, and says the test is whether the
+                pay is fair and the work is reliable.
+                She'd like to see models where workers run their own
+                businesses, instead of a precarious workforce.
+                And she asks who gets rich, and when enough is enough.
+            </p>
+
+            <p>
+                These two views don't cancel out.
+                A job can be wanted and badly designed.
+                What David and Kate both want is for the question to be
+                visible.
+                If AI is seen as a product, they say, there's no way to ask
+                which AI company is ethical enough, because the labour is
+                invisible.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-data-trust">
+            <title>Data, trust and who it's for</title>
+
+            <p>
+                Kate says the common way of getting data is surveillance, and
+                that produces the kind of data that reinforces harm and bias.
+                Better data may need community ownership and different ways of
+                sharing.
+                If people don't trust how their data will be used, they won't
+                share it.
+            </p>
+
+            <p>
+                She and David end on how hard it is to work this way.
+                Kate says that as a social enterprise, IDEMS has been told it
+                isn't eligible for some funding because its focus is impact and
+                not narrow profit.
+                David's answer is that they don't need a level playing field.
+                A good enough business can win even on a field tilted against
+                it.
+                They say regulation tends to favour the product model, and
+                that they'll come back to it in another episode.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-care">
+            <title>Listening with care</title>
+
+            <p>
+                This is a conversation between two people on one side of a
+                debate.
+                The company claims, the figures on wealth, and the claim about
+                Scale AI aren't ours and aren't checked.
+                Several names are given only by first name.
+                And the transcript is automatic, with some errors.
+                Use the episodes to learn the argument, and use the Kenya case
+                and the Try It to test it.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-forces-shaping-ai-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO (Lily): STACK question to go here.
+        </p>
+
+        <!--
+          Ideas:
+          1. Break-even fare: give randomised paid and driven kilometres,
+             cost per km, loan per day and commission, and ask for the
+             break-even fare per km. Follow up with what happens when the
+             commission rises.
+          2. Match each of these to a stage of the playbook, or to "not
+             enough information".
+
+        <exercise xml:id="ex-the-forces-shaping-ai-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-the-forces-shaping-ai-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-forces-shaping-ai-worked-example">
+        <title>Try It: Does the Fare Cover the Driver?</title>
+
+        <introduction>
+            <p>
+                The price on the screen is what the passenger sees.
+                What does the driver see?
+                Let's build a small table, and see what the price leaves out.
+            </p>
+
+            <p>
+                These numbers are made up, round, and for illustration.
+                They're not Kenyan statistics, and they're not from the
+                news report.
+                We imagine a driver who drives 130 kilometres in a day, of
+                which 100 are with a passenger.
+                Fuel and wear cost KES 20 for every kilometre driven, paid or
+                not, and the car loan costs KES 1,500 a day.
+                The platform takes a commission from each fare.
+                We'll vary the fare per paid kilometre, and the commission.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R.
+                Then look at the table.
+                Write down what the driver is left with at each fare, and at
+                what fare the driver stops losing money.
+            </p>
+
+            <program language="r">
+                <code>
+paid_km      &lt;- 100
+driven_km    &lt;- 130
+cost_per_km  &lt;- 15 + 5
+loan_per_day &lt;- 1500
+costs        &lt;- driven_km * cost_per_km + loan_per_day
+
+fare_per_km &lt;- c(30, 40, 50, 60, 70)
+commission  &lt;- c(0.10, 0.18, 0.25)
+
+take_home &lt;- sapply(commission, function(c) paid_km * fare_per_km * (1 - c) - costs)
+rownames(take_home) &lt;- paste0("fare ", fare_per_km)
+colnames(take_home) &lt;- paste0("commission ", 100 * commission, "%")
+costs
+take_home
+                </code>
+                <output>
+[1] 4100
+        commission 10% commission 18% commission 25%
+fare 30          -1400          -1640          -1850
+fare 40           -500           -820          -1100
+fare 50            400              0           -350
+fare 60           1300            820            400
+fare 70           2200           1640           1150
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-the-forces-shaping-ai-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                At a fare of KES 30 a kilometre the driver loses money
+                whatever the commission.
+                At KES 50 the answer depends entirely on the commission: a
+                gain of 400 at 10%, nothing at 18%, and a loss of 350 at 25%.
+                The same fare, from the passenger's point of view, can be a
+                living or a loss.
+            </p>
+
+            <p>
+                Now ask where the loss goes.
+                A cheap fare doesn't make the costs vanish.
+                The fuel still has to be bought, and the loan paid.
+                The driver absorbs it, in a smaller income, in a car that's
+                maintained less, or in longer hours.
+                In the language of the podcast, those are costs pushed onto
+                someone who isn't in the price.
+                That's what an externality looks like in numbers.
+            </p>
+
+            <p>
+                We can also ask the question the other way round.
+                What's the lowest fare that covers the driver's costs?
+            </p>
+
+            <program language="r">
+                <code>
+break_even &lt;- costs / (paid_km * (1 - commission))
+names(break_even) &lt;- paste0("commission ", 100 * commission, "%")
+round(break_even, 1)
+                </code>
+                <output>
+commission 10% commission 18% commission 25%
+          45.6           50.0           54.7
+</output>
+            </program>
+
+            <p>
+                So with these made-up numbers, a driver needs about KES 46 a
+                kilometre at 10% commission, 50 at 18%, and nearly 55 at 25%.
+                A small change in the commission moves the break-even fare by
+                several shillings.
+                That's what the drivers in the news report were pushing
+                against: a price set somewhere they couldn't see, with costs
+                they carry.
+            </p>
+
+            <p>
+                Remember what this does not show.
+                It uses invented costs, it ignores waiting time, tips,
+                incentives and bonuses, and it says nothing about what the
+                real fares, commissions or costs in Nairobi are.
+                It also says nothing about what is fair.
+                What it does is give you a way to check a claim like
+                <q>this price is sustainable</q>.
+                Put the costs of the person who does the work into the table,
+                and see.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-the-forces-shaping-ai">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-1">
+            <title>Which stage?</title>
+            <statement>
+                <p>
+                    Using Kate's five-step playbook, which stage do you think
+                    ride-hailing in Nairobi had reached in 2024, and why?
+                    What evidence would you need to be sure?
+                    Find one source that agrees with you and one that doesn't.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-2">
+            <title>Who is the customer?</title>
+            <statement>
+                <p>
+                    In a ride-hailing app there are two groups: passengers and
+                    drivers.
+                    Which one is the company's customer, and which one is its
+                    supply?
+                    Does your answer change what you think about the
+                    drivers' protest?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-3">
+            <title>Product or system</title>
+            <statement>
+                <p>
+                    Pick an AI tool you or your family use.
+                    Describe it as a product, in two sentences.
+                    Then describe it as a system: where the data came from, who
+                    cleaned it, where the computers are, who owns them, and who
+                    pays for the energy.
+                    What did you have to look up, and what couldn't you find?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-4">
+            <title>An externality close to home</title>
+            <statement>
+                <p>
+                    Find an example from Kenya, in any sector, where a business
+                    doesn't pay for a cost that someone else bears.
+                    Say who bears it, how big it is, and whether anyone has
+                    tried to put it in the price.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-5">
+            <title>Trade, not aid</title>
+            <statement>
+                <p>
+                    David says that digital jobs may not be great, but people
+                    value them.
+                    Kate says the test is fair pay and reliable work.
+                    Write three questions you'd ask about a data-labelling
+                    job before deciding whether it's good for the person doing
+                    it.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-6">
+            <title>Check the claim</title>
+            <statement>
+                <p>
+                    Kate says data-cleaning work is done by very low-paid
+                    contractors in countries such as Kenya.
+                    Find evidence for or against that, from a source other
+                    than the podcast.
+                    What exactly can you confirm, and what can't you?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-7">
+            <title>Change the table</title>
+            <statement>
+                <p>
+                    In the Try It, change the loan repayment to KES 800, then to
+                    KES 2,500.
+                    How does the break-even fare change?
+                    Who in Kenya is most likely to be in the second situation,
+                    and what would that mean for how long they can keep
+                    driving at a loss?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-8">
+            <title>What the model leaves out</title>
+            <statement>
+                <p>
+                    List three things the Try It leaves out that would change a
+                    real driver's take-home, for example bonuses, waiting time
+                    or the cost of being unable to work when ill.
+                    Add one to the code, and see what happens.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-9">
+            <title>There is no cloud</title>
+            <statement>
+                <p>
+                    Find out where the nearest data centre that serves your
+                    phone or laptop is likely to be, or where the data from a
+                    Kenyan service you use is stored.
+                    What does it need to run?
+                    What would it mean for the service if that were far away or
+                    unavailable?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-10">
+            <title>Doing more with less</title>
+            <statement>
+                <p>
+                    David argues that a lot of the AI people need could be
+                    done with much less computing.
+                    Choose one Kenyan problem and say which parts of the AI
+                    system would stay small, and which would still need
+                    something big.
+                    Who would own each part?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-the-forces-shaping-ai">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-reuters-2024">
+            Reuters (2024). Hard-pressed Kenyan drivers defy Uber's algorithm,
+            set their own fares. 19 August 2024, as published by TimesLIVE.
+            <url href="https://www.timeslive.co.za/news/africa/2024-08-19-hard-pressed-kenyan-drivers-defy-ubers-algorithm-set-their-own-fares/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-zuboff-2019">
+            Zuboff, S. (2019). The Age of Surveillance Capitalism. Discussed in
+            episode 267; not read for this chapter.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-267">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 267:
+            The Forces Shaping AI. 2 June 2026.
+            <url href="https://www.idems.international/podcast/267-the-forces-shaping-ai/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-268">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 268:
+            What Lies Behind AI as a Product? 5 June 2026.
+            <url href="https://www.idems.international/podcast/268-what-lies-behind-ai-as-a-product/"/>.
+        </biblio>
+    </references>
+</chapter>

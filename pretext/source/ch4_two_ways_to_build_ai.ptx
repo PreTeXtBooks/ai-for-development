@@ -1,0 +1,860 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 4: Two Ways to Build AI  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch4-research.md):
+  - Moodle course section: https://ecampus.idems.international/course/section.php?id=5989 (second third)
+  - Podcasts 265 (Connectionist versus Symbolist AI) and 266 (Building Better
+    AI with Less). Full transcripts read through helpers. Speakers are David
+    Stern and Kate Fleming, written about in the third person.
+  - Case study: Penda Health's AI Consult in Nairobi clinics (Korom et al.,
+    2025 preprint). Read ONLY partly verbatim: the abstract, introduction and
+    section 2 were verbatim, the results sections came back as a helper's
+    summary. Every number should be checked against the paper.
+  - Not used: Jacaranda's PROMPTS (already an exercise in Principles of
+    Responsible AI Ch 1), Nuru (Ch 1 here), Ada Health (unsourced).
+  - Try It uses SIMULATED data. The data-generating process was chosen by us.
+  - Practise (STACK) is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-two-ways-to-build-ai" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Two Ways to Build AI</title>
+
+    <introduction xml:id="intro-two-ways-to-build-ai">
+        <p>
+            A nurse in a busy clinic in Nairobi sees a child with a fever.
+            She has a few minutes, a screen, and a lot of other patients
+            waiting.
+            Somewhere behind that screen, a very large AI model is reading what
+            she types.
+            What should it be built from?
+        </p>
+
+        <p>
+            There are two old answers.
+            One says to write down what the experts know, as rules and
+            models, and let the computer apply them.
+            The other says to give the computer a lot of examples and let it
+            find the pattern.
+            Most of the AI in the news now is built the second way.
+            In this chapter we look at both, and at why the answer isn't a
+            choice between them.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Explain the difference between symbolist and
+                        connectionist AI, using an example of each.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Say what each approach needs, and what each makes
+                        easier or harder to check.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe what it means to <q>do more with less</q>,
+                        and why it matters where connections and money are
+                        limited.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Read a table that compares a rule, a learned model and
+                        a model guided by expert knowledge, as the amount of
+                        data grows.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Ask of any AI tool: how was it built, what does it
+                        need to run, and who can check it?
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-two-ways-to-build-ai-case-study">
+        <title>Case Study: A Second Pair of Eyes in Nairobi</title>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-tool">
+            <title>The tool</title>
+
+            <p>
+                Penda Health runs a group of primary care clinics in and around
+                Nairobi.
+                Working with researchers from OpenAI, it built a tool called
+                AI Consult.
+                The clinician writes up the visit in the usual electronic
+                record: the complaint, the history, the tests, the diagnosis
+                and the treatment.
+                AI Consult reads what's been written, and shows one of three
+                signals.
+                A green tick means no concerns.
+                A yellow bell means moderate concerns.
+                A red pop-up means a safety-critical issue that the clinician
+                has to look at
+                (<xref ref="biblio-korom-2025" text="custom">Korom et al., 2025</xref>).
+            </p>
+
+            <p>
+                The clinician stays in charge.
+                The tool doesn't diagnose or prescribe.
+                It acts as a second pair of eyes.
+            </p>
+
+            <p>
+                Underneath, it uses a large general-purpose language model,
+                which the paper says was GPT-4o by default, prompted and not
+                specially trained for the clinic.
+                The model is told about Kenyan clinical guidelines, local
+                disease patterns and Penda's own care protocols, in the
+                instructions it's given.
+                So a general model is being asked to behave like a specialist
+                who knows Kenya's guidelines.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-study">
+            <title>What the study found</title>
+
+            <p>
+                The researchers compared clinicians who had the tool with
+                clinicians who didn't, across 15 Penda clinics and 39,849
+                visits.
+                Doctors, who didn't know which group each visit belonged to,
+                rated the visits for errors.
+                The paper reports 16% fewer diagnostic errors and 13% fewer
+                treatment errors in the group with the tool.
+                It says there were no cases where the tool's advice actively
+                caused harm.
+                Clinicians said it helped
+                (<xref ref="biblio-korom-2025" text="custom">Korom et al., 2025</xref>).
+            </p>
+
+            <p>
+                Now here's the part to slow down for.
+                The question that matters most to a patient is whether they got
+                better.
+                The paper looked at that too, by calling patients afterwards.
+                The share who said they weren't feeling better was 3.8% with
+                the tool and 4.3% without.
+                The paper says the difference isn't statistically significant,
+                and that much of the follow-up data was missing.
+                We can't say from this study that the tool helped patients
+                recover faster.
+                We can say it reduced the mistakes that expert doctors
+                spotted in the notes.
+                Those are different things.
+            </p>
+
+            <p>
+                The authors also say the benefit depended on how the tool was
+                introduced.
+                It worked when it fitted into the clinicians' workflow, and
+                when Penda actively encouraged its use.
+                A tool dropped into a clinic and left alone is a different
+                intervention.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-question">
+            <title>The question for this chapter</title>
+
+            <p>
+                The study tells us a lot about whether the tool is useful.
+                It tells us less about what it costs to run, how much internet
+                it needs, and whether a smaller model could do the job.
+                The paper gives no cost figures and no model size.
+                It says the tool sits inside Penda's cloud-hosted records system,
+                which suggests it needs a connection, though it doesn't discuss
+                working offline.
+                It says a call takes under three seconds on average, and that the
+                design lets cheaper models be swapped in.
+                It also has small slips of its own: its abstract gives 39,849
+                visits, but the two groups it reports add up to 39,579.
+            </p>
+
+            <p>
+                That's the question the two podcasts in this chapter ask.
+                Does a clinic need the biggest model available, built by
+                learning from huge amounts of text?
+                Or could knowledge that experts have already written down, in
+                guidelines and protocols, do more of the work, with a smaller
+                system that is cheaper to run, easier to check, and still
+                works when the connection drops?
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 265                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-two-ways-to-build-ai-265">
+        <title>Two Camps, and Never a Choice</title>
+
+        <introduction>
+            <p>
+                David Stern and Kate Fleming take this up in the next
+                episode after the Zambia meeting from the last chapter
+                (<xref ref="biblio-podcast-265" text="custom">Fleming and Stern, episode 265, 2026</xref>).
+                It's about twenty-eight minutes.
+                It's also at
+                <url href="https://www.idems.international/podcast/265-connectionist-versus-symbolist-ai/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-two-ways-to-build-ai-podcast-265">
+                <caption>The IDEMS Podcast, episode 265: Connectionist versus Symbolist AI</caption>
+                <interactive xml:id="int-two-ways-to-build-ai-podcast-265"
+                             iframe="https://www.idems.international/podcast-player/12396/265-connectionist-versus-symbolist-ai.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-name">
+            <title>Where the name comes from</title>
+
+            <p>
+                Kate starts with history.
+                She says the field took shape at a workshop at Dartmouth in
+                1956, with around twenty scientists, many of them
+                mathematicians and cryptographers.
+                They saw their work as the study of automata.
+                The person running it, she says, repackaged it as
+                <q>artificial intelligence</q>, which she describes as a
+                marketing move, because it sets human intelligence as the
+                thing to be matched.
+            </p>
+
+            <p>
+                David agrees, and offers a plainer name.
+                AI, he says, is <q>a computational tool, a tool in
+                automation</q>.
+                He finds it odd that we've decided we need something called
+                general intelligence to solve human problems, when useful tools
+                already exist.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-camps">
+            <title>The two camps</title>
+
+            <p>
+                Kate reads from Karen Hao's book, which describes two camps
+                from the start of the field
+                (<xref ref="biblio-hao-2025-ch4" text="custom">Hao, 2025</xref>).
+            </p>
+
+            <p>
+                The <term>symbolists</term> think intelligence comes from
+                knowing things.
+                They build systems out of knowledge written down by experts,
+                as rules and models.
+            </p>
+
+            <p>
+                The <term>connectionists</term> think intelligence comes from
+                learning.
+                They build neural networks and give them lots of examples.
+                That's the basis of modern AI, and almost everything people
+                use today is built this way.
+            </p>
+
+            <p>
+                David gives a good example of the other side.
+                Weather forecasts are mostly physics-based models: process by
+                process, built by experts.
+                Sometimes a neural network layer is added, but the core is the
+                expert model.
+                Biologists have built process models of crops and diseases for
+                forty or fifty years.
+                He says very little work has gone into combining these with
+                today's computing power, and that much of it was last
+                seriously developed about forty years ago.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-tradeoffs">
+            <title>What each costs</title>
+
+            <p>
+                Kate suggests that symbolist systems need less data, because
+                the expertise is already held by someone.
+                That's partly true, but David adds a catch: <q>Knowledge is
+                expensive in this process.</q>
+                Writing down what experts know takes experts, time and
+                agreement.
+                He says that knowledge has to be built collaboratively, not
+                owned.
+                Kate points to the social barriers: sharing data, making
+                systems work together, trusting each other, and sharing the
+                value.
+                She says those are the unappealing problems for technology
+                companies.
+            </p>
+
+            <p>
+                The other big difference is traceability.
+                Kate says that with a symbolist system, you can trace an output
+                back to a decision a person made when they encoded the rules.
+                With a learned model, that's much harder.
+            </p>
+
+            <p>
+                David's example is parenting advice that might encourage
+                violence against children.
+                You want rules, he says, that are <q>baked into</q> the system
+                so that kind of advice can't appear.
+                He compares it to seat belts.
+                A rule for the whole of society reduced deaths and injuries.
+                Kate adds that you design for the best standard, and people
+                can still opt out.
+            </p>
+
+            <p>
+                Notice that this isn't an argument for one camp.
+                David's conclusion is that <q>It was never a choice between
+                connectionist and symbolist.</q>
+                Both add value, he says, and they should work together.
+                One reason the symbolist side gets less attention, they say, is
+                that funders tend to think it isn't <q>AI</q> unless it's a
+                black box.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Podcast 266                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-two-ways-to-build-ai-266">
+        <title>Building Better with Less</title>
+
+        <introduction>
+            <p>
+                The next episode picks up from there
+                (<xref ref="biblio-podcast-266" text="custom">Fleming and Stern, episode 266, 2026</xref>).
+                It's also about twenty-eight minutes.
+                You can find it at
+                <url href="https://www.idems.international/podcast/266-building-better-ai-with-less/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-two-ways-to-build-ai-podcast-266">
+                <caption>The IDEMS Podcast, episode 266: Building Better AI with Less</caption>
+                <interactive xml:id="int-two-ways-to-build-ai-podcast-266"
+                             iframe="https://www.idems.international/podcast-player/12475/266-building-better-ai-with-less.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-combine">
+            <title>Combine them</title>
+
+            <p>
+                David says the two camps were separate about seventy years
+                ago, and the learning side has since attracted far more
+                popularity and money.
+                He points to AI beating people at chess as the turning point.
+                The learning approach was then pushed to an extreme, with
+                large language models using huge amounts of data and
+                computing.
+            </p>
+
+            <p>
+                His view is that power comes from balance.
+                The expert models are impressive but patchy, and often out of
+                date.
+                He says the big crop models, for example, haven't brought in
+                new mathematics since the 1960s or 1970s.
+                So the most obvious next step is to combine recent advances in
+                learning with the expert models.
+                He calls it low-hanging fruit.
+            </p>
+
+            <p>
+                The next step for language models, he says, is <q>do more
+                with less, not to do more with more</q>.
+                That means getting equivalent results with less data and less
+                computing, which makes better specialist tools possible.
+                He accepts that a big step towards general intelligence might
+                happen, but thinks consolidating what's been gained is more
+                likely, and more useful.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-small">
+            <title>Smaller, specialised, and nearby</title>
+
+            <p>
+                David's example is a tutor for children.
+                In a low-resource setting, he says, you can't build one that
+                needs a lot of computing.
+                But you could build something with similar functions that runs
+                on low-cost devices.
+                A small language model trained on less but more precise data
+                can still hold a conversation, over a narrower range of
+                topics.
+                A student doing maths homework is better served by a
+                specialist than by a general model.
+                Parenting is another example.
+            </p>
+
+            <p>
+                How would you get there?
+                His plan is practical.
+                Build the system on a current large model.
+                Test smaller models against it.
+                Switch only when a small one is good enough for that use.
+                He expects few cases at first, and then many.
+            </p>
+
+            <p>
+                Kate says the point of view matters.
+                IDEMS works with communities who are often underserved, and
+                who distrust AI.
+                She says <q>AI is not a product, it is a system</q>, and that
+                the systems that exist are good at hiding that.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-who-pays">
+            <title>Who does this work?</title>
+
+            <p>
+                David says most start-ups are building applications on top of
+                the big models, and are caught up in the race to the latest
+                one.
+                He'd like a large effort asking what useful problems current
+                technology could solve, and public money for academic research
+                that isn't driven by big tech's priorities.
+                Smaller models that use less energy and cost less, he says,
+                would be a sound business plan.
+            </p>
+
+            <p>
+                Kate and David also talk about open science and open source.
+                David was a strong supporter of them, and worries that open
+                work has been captured by people who didn't act in good faith.
+                He says the legal systems <q>are not holding this up</q>.
+                He still believes open is one of the best ways to
+                collaborate.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-care">
+            <title>Listening with care</title>
+
+            <p>
+                As in the last chapter, these are opinions from a
+                conversation.
+                The claims about what the big crop models haven't changed
+                since the 1960s, and about how well small models would do,
+                are David's.
+                Both transcripts have some garbled passages, and a couple of
+                references that are never explained.
+                The Try It lets you test the main idea on your own computer.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-two-ways-to-build-ai-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO (Lily): STACK question to go here.
+        </p>
+
+        <!--
+          Ideas:
+          1. A short rule: refer a child if fast breathing or a convulsion.
+             Give a randomised table of children and ask for the share
+             correctly classified, and the share of severe cases missed.
+          2. Give a table of accuracy for a rule and a learned model at
+             different training sizes, and ask at what size the model first
+             beats the rule.
+
+        <exercise xml:id="ex-two-ways-to-build-ai-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-two-ways-to-build-ai-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-two-ways-to-build-ai-worked-example">
+        <title>Try It: A Rule, a Learner, and a Guided Learner</title>
+
+        <introduction>
+            <p>
+                Let's test the idea that you shouldn't have to choose.
+                We'll invent a clinic.
+                Children arrive with a fever, and some of them turn out to
+                have a severe illness.
+                We want to flag those children.
+            </p>
+
+            <p>
+                We have three ways to do it.
+            </p>
+            <ol>
+                <li>
+                    <p>
+                        <em>A rule.</em>
+                        Written down by an expert, and fixed: flag a child who
+                        is breathing fast, or who has had a convulsion.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        <em>A learner.</em>
+                        A logistic regression given every measurement we have,
+                        including a dozen that are pure noise, and left to find
+                        what matters from the examples.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        <em>A guided learner.</em>
+                        The same kind of model, but an expert chooses the four
+                        measurements it's allowed to look at, and the data
+                        sets the weights.
+                    </p>
+                </li>
+            </ol>
+
+            <p>
+                We train the learners on more and more children, then test all
+                three on 20,000 children they haven't seen.
+            </p>
+
+            <p>
+                This is simulated data.
+                We built the illness so that fast breathing and convulsions
+                matter a lot, and so do days of fever, and being under one
+                year old if the fever has lasted three days or more.
+                So the expert's rule is a good start, but it isn't the whole
+                story.
+                We chose this on purpose, to give the rule something to miss.
+                The numbers show how this one made-up setting behaves.
+                They don't tell us how any real clinic will.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R, then look at the table.
+                Which column is best when there are 20 children to learn from?
+                Which is best when there are 50,000?
+            </p>
+
+            <program language="r">
+                <code>
+options(scipen = 999)
+set.seed(2026)
+
+make_children &lt;- function(n) {
+  d &lt;- data.frame(
+    fast_breathing = rbinom(n, 1, 0.25),
+    convulsion     = rbinom(n, 1, 0.05),
+    fever_days     = sample(0:7, n, replace = TRUE),
+    under_one      = rbinom(n, 1, 0.3)
+  )
+  for (j in 1:12) d[[paste0("other", j)]] &lt;- rnorm(n)
+  logit &lt;- -3.5 + 2.5 * d$fast_breathing + 2 * d$convulsion +
+           0.35 * d$fever_days + 1.2 * d$under_one * (d$fever_days &gt;= 3)
+  d$severe &lt;- rbinom(n, 1, plogis(logit))
+  d
+}
+
+rule &lt;- function(d) as.numeric(d$fast_breathing == 1 | d$convulsion == 1)
+
+test  &lt;- make_children(20000)
+sizes &lt;- c(20, 50, 100, 500, 2000, 10000, 50000)
+
+one_run &lt;- function(n) {
+  train &lt;- make_children(n)
+  fit  &lt;- suppressWarnings(glm(severe ~ ., data = train, family = binomial))
+  p    &lt;- suppressWarnings(predict(fit, test, type = "response"))
+  fit2 &lt;- suppressWarnings(glm(severe ~ fast_breathing + convulsion +
+                               fever_days + under_one,
+                               data = train, family = binomial))
+  p2   &lt;- suppressWarnings(predict(fit2, test, type = "response"))
+  c(rule   = mean(rule(test) == test$severe),
+    model  = mean((p  &gt; 0.5) == test$severe),
+    guided = mean((p2 &gt; 0.5) == test$severe))
+}
+
+res &lt;- t(sapply(sizes, one_run))
+data.frame(training_rows = sizes, round(100 * res, 1))
+                </code>
+                <output>
+  training_rows rule model guided
+1            20 76.6  63.6   75.8
+2            50 76.6  66.8   79.7
+3           100 76.6  74.1   79.8
+4           500 76.6  78.7   79.0
+5          2000 76.6  79.7   79.7
+6         10000 76.6  79.8   79.8
+7         50000 76.6  79.8   79.6
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-two-ways-to-build-ai-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                The rule doesn't change.
+                It scores 76.6 every time, because it doesn't learn.
+                That's both its weakness and its strength.
+            </p>
+
+            <p>
+                The learner, given everything and told nothing, does badly
+                when it has little to learn from.
+                With 20 children it's at 63.6, well below the rule.
+                It doesn't beat the rule until somewhere between 100 and 500
+                children.
+                That's because with few examples, noise looks like signal, and
+                the model learns things that aren't true.
+            </p>
+
+            <p>
+                After about 2,000 children the learner has caught up with the
+                guided learner, and both are ahead of the rule by about three
+                points.
+                It found the thing the expert's rule missed: the days of
+                fever, and the youngest children.
+            </p>
+
+            <p>
+                The guided learner is the interesting column.
+                From 50 children on, it's at or near the top.
+                The expert told it where to look, and the data told it how
+                much each thing matters.
+                It needed far less data to be good.
+            </p>
+
+            <p>
+                So this is what David and Kate mean by <q>never a
+                choice</q>.
+                The expert's knowledge makes the learner cheaper to build.
+                The learning fills in what the expert's rule left out.
+                And with 20 children, trusting the rule is better than
+                trusting the learner.
+            </p>
+
+            <p>
+                A few cautions.
+                This is a single run with a made-up illness, and the 20-row
+                result could change with a different seed.
+                Accuracy treats a missed severe case and a false alarm as
+                equally bad, and in a clinic they aren't.
+                And we gave the learner twelve noise columns on purpose.
+                Real data has its own kinds of mess.
+                What carries over is the shape: a fixed expert rule, a learner
+                that needs data to catch up, and a combination that gets the
+                best of both.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-two-ways-to-build-ai">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-1">
+            <title>Sort them</title>
+            <statement>
+                <p>
+                    Decide for each of these whether it's closer to symbolist
+                    or connectionist, and say why.
+                    Some may be a mix.
+                    <ol>
+                        <li>A flowchart for treating diarrhoea, printed on a clinic wall.</li>
+                        <li>A weather forecast built from equations for air and water.</li>
+                        <li>A tool that reads the text of a clinic note and flags a safety concern.</li>
+                        <li>An app that identifies a plant disease from a photo.</li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-2">
+            <title>Where is the knowledge?</title>
+            <statement>
+                <p>
+                    AI Consult was told about Kenyan guidelines and Penda's
+                    protocols.
+                    Where in that arrangement is the symbolist part, and where
+                    is the connectionist part?
+                    Who would have to keep the symbolist part up to date, and
+                    what happens if they don't?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-3">
+            <title>Fewer errors, same recovery</title>
+            <statement>
+                <p>
+                    In the study, doctors found fewer errors in the notes of
+                    clinicians who had the tool, but the patients' own reports
+                    of feeling better weren't clearly different.
+                    List at least three reasons this could happen.
+                    What would you measure next?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-4">
+            <title>What we don't know</title>
+            <statement>
+                <p>
+                    The paper gives no cost figures and no model size for AI
+                    Consult, and doesn't discuss working offline.
+                    Why do those matter if a similar tool were to be used in a
+                    rural dispensary in Turkana or Kilifi?
+                    What would you ask the authors?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-5">
+            <title>Traceable to whom?</title>
+            <statement>
+                <p>
+                    Kate says a symbolist system can be traced to the people
+                    who wrote its rules.
+                    Is that always a good thing?
+                    Think of a rule that was reasonable when it was written
+                    and is now wrong.
+                    Who would notice, and who would fix it?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-6">
+            <title>Seat belts</title>
+            <statement>
+                <p>
+                    David compares a rule baked into a system to a seat belt
+                    law.
+                    Suggest one rule that you think should be baked into an
+                    AI tool used by farmers, students or patients in Kenya.
+                    What would stop it from being switched off?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-7">
+            <title>Read the table</title>
+            <statement>
+                <p>
+                    Using the Try It table, at what size does the learner
+                    first beat the rule?
+                    At what size does the guided learner stop being ahead of
+                    the learner?
+                    What does each answer tell you about when you'd choose
+                    which?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-8">
+            <title>Rerun it</title>
+            <statement>
+                <p>
+                    Change <c>set.seed(2026)</c> to another number and run the
+                    Try It again.
+                    Do the 20-row results change?
+                    Do the 50,000-row ones?
+                    What does that tell you about drawing a conclusion from a
+                    small dataset?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-9">
+            <title>Missed cases</title>
+            <statement>
+                <p>
+                    In the Try It, accuracy treats a missed severe case and a
+                    false alarm as the same.
+                    Change the code to also report the share of severe
+                    children each method flags.
+                    Which method would you rather have in a clinic, and does
+                    your answer change if false alarms mean a long journey to
+                    a hospital?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-10">
+            <title>A smaller tutor</title>
+            <statement>
+                <p>
+                    David imagines a children's tutor that runs on low-cost
+                    devices.
+                    Choose a subject and a setting in Kenya.
+                    What would a small, specialised version need to know, who
+                    would need to supply it, and how would you test it against
+                    a bigger model?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-two-ways-to-build-ai">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-korom-2025">
+            Korom, R., Kiptinness, S., Adan, N., et al. (2025). AI-based
+            clinical decision support for primary care: a real-world study.
+            arXiv preprint 2507.16947, 22 July 2025. Authors from Penda
+            Health, Nairobi County and OpenAI. Read in full text through the
+            limitations section; the appendices were not read.
+            <url href="https://arxiv.org/abs/2507.16947"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-hao-2025-ch4">
+            Hao, K. (2025). Empire of AI. Discussed in the podcast episodes;
+            not read for this chapter.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-265">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 265:
+            Connectionist versus Symbolist AI. 26 May 2026.
+            <url href="https://www.idems.international/podcast/265-connectionist-versus-symbolist-ai/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-266">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 266:
+            Building Better AI with Less. 29 May 2026.
+            <url href="https://www.idems.international/podcast/266-building-better-ai-with-less/"/>.
+        </biblio>
+    </references>
+</chapter>

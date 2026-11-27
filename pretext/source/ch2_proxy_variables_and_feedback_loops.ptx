@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 2: Proxy Variables and Feedback Loops  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch2-research.md):
+  - Moodle course sections: 5987 (Proxy Variables) and 5988 (Feedback Loops),
+    merged. https://ecampus.idems.international/course/section.php?id=5987
+  - Case study: GiveDirectly's thatched-roof rule in Rarieda, Siaya County.
+    Sources: Haushofer and Shapiro (2016), Abelson et al. (2014), GiveDirectly
+    blog (2016). Read from the papers' text.
+  - Podcast 172 (Proxy Variables), full transcript read through a helper.
+    It was also used in Principles of Responsible AI Ch 6 (millet, Tanzania),
+    which is why the Kenya case here is not the SHA means test.
+  - Obermeyer et al. (2019): ABSTRACT-LEVEL ONLY. The full text was blocked.
+  - Try It uses SIMULATED data, labelled as such. The percentages were chosen
+    to mirror what GiveDirectly reports (about 40% thatched in Siaya, fewer
+    than 3% in Homa Bay). They are not real data.
+  - Practise (STACK) is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-proxy-variables-and-feedback-loops" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Proxy Variables and Feedback Loops</title>
+
+    <introduction xml:id="intro-proxy-variables-and-feedback-loops">
+        <p>
+            Imagine you've got a lot of money to give to the poorest families
+            in a part of western Kenya.
+            There are thousands of households, spread over hundreds of
+            villages.
+            You can't visit them all and ask about their incomes, and if you
+            did, you'd be asking people who might want the money.
+            So what do you look at?
+        </p>
+
+        <p>
+            One answer, which a charity called GiveDirectly used for years, was
+            the roof.
+            That's a good example of a <term>proxy</term>.
+            It's something that's easy to see, standing in for something that's
+            hard to measure.
+            In this chapter we look at how well that worked, and what happened
+            when people started to act on it.
+            That second part is where feedback loops come in.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Explain what a proxy variable is, and say why we use
+                        them.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Give an example of a proxy that works well, and one
+                        that stops working when the context changes.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe how acting on a proxy can change the proxy.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Tell a feedback loop that corrects a system from one
+                        that reinforces a problem.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Test a proposed proxy against questions of accuracy,
+                        fairness, gaming and cost.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-proxy-variables-and-feedback-loops-case-study">
+        <title>Case Study: A Roof, and a Satellite</title>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-rule">
+            <title>The rule</title>
+
+            <p>
+                GiveDirectly is a charity that sends unconditional cash
+                transfers to poor households by mobile money.
+                It began in Kenya in 2011.
+                At the time, a household was eligible if it lived under a
+                thatched roof rather than a metal one.
+                GiveDirectly had decided on that rule itself, because it
+                thought roof type predicted poverty
+                (<xref ref="biblio-haushofer-shapiro-2016" text="custom">Haushofer and Shapiro, 2016</xref>).
+            </p>
+
+            <p>
+                The reasoning is easy to follow.
+                A thatched roof leaks and collapses, and has to be replaced
+                once or twice a year, at a cost of US$100 to US$150 a year
+                (about KES 13,000 to KES 19,500, at the 2026 rate of about KES
+                130 to the dollar).
+                A metal roof lasts ten to fifteen years.
+                Households that can afford a metal roof usually buy one
+                (<xref ref="biblio-abelson-2014" text="custom">Abelson et al., 2014</xref>).
+                That's the authors' argument, and one of them works for
+                GiveDirectly.
+            </p>
+
+            <p>
+                The researchers who evaluated the program didn't just take that
+                on trust.
+                They compared the households they were studying with a sample
+                of metal-roof households, and found that metal-roof ownership
+                went with higher spending and more assets
+                (<xref ref="biblio-haushofer-shapiro-2016" text="custom">Haushofer and Shapiro, 2016</xref>).
+                So the roof was a proxy that had been checked.
+            </p>
+
+            <p>
+                You might remember roof material from somewhere else.
+                It's also one of the things in the SHA means test that we look
+                at in the companion book, Principles of Responsible AI.
+                Same idea, very different setting.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-satellite">
+            <title>A roof from space</title>
+
+            <p>
+                Now to the part that makes it a data story.
+                Even with a simple rule, someone has to find the villages.
+                For the trial in Rarieda, in Siaya County, the research team
+                took the 120 villages in the district with the highest share of
+                thatched roofs, and picked 60 of them at random for the cash
+                (<xref ref="biblio-haushofer-shapiro-2016" text="custom">Haushofer and Shapiro, 2016</xref>).
+            </p>
+
+            <p>
+                A few years later, a team from Enigma, IBM Research and
+                GiveDirectly went further.
+                They used publicly available satellite images to count the
+                thatched and metal roofs, and ranked villages by the share of
+                thatched ones.
+                To teach the computer, ten volunteers labelled 1,468 images
+                over a weekend, marking each roof as thatched or metal.
+                When the best model classified individual roofs, it got about
+                90% right.
+                A model that said <q>thatched</q> every time would have been
+                right about 70% of the time, so 90% is better than that, but
+                it's not perfect
+                (<xref ref="biblio-abelson-2014" text="custom">Abelson et al., 2014</xref>).
+            </p>
+
+            <p>
+                The authors report that villages chosen this way received, or
+                were about to receive, over US$4 million (about KES 520
+                million), and that it saved around 100 person-hours of manual
+                work.
+                That's their own account, and we haven't checked it.
+            </p>
+
+            <p>
+                Look at what's happened here.
+                The charity wants to find the poorest households.
+                It uses the roof as a proxy for poverty.
+                Then it uses a satellite image as a proxy for the roof.
+                So the answer to <q>who's poorest?</q> now depends on a chain
+                of two stand-ins, and each link can be wrong in its own way.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-cash">
+            <title>What the cash did to the roofs</title>
+
+            <p>
+                Here's the part that surprised me.
+                In the Rarieda trial, receiving the cash made households more
+                likely to have a metal roof.
+                Among the control households, 16% had one at the end of the
+                study.
+                The cash raised that by 24 percentage points
+                (<xref ref="biblio-haushofer-shapiro-2016" text="custom">Haushofer and Shapiro, 2016</xref>).
+                A metal roof was one of the most visible things people spent
+                the transfer on.
+            </p>
+
+            <p>
+                The authors note, in a footnote, that people who bought a
+                metal roof were disqualifying themselves from the program.
+                They suggest this shows recipients understood the program
+                wouldn't last.
+            </p>
+
+            <p>
+                Think about what that means for the proxy.
+                The roof told GiveDirectly who was poor.
+                But once the money arrived, the roof changed.
+                It even caused a problem for the researchers.
+                The control villages had been surveyed a year later than the
+                treatment villages, and some households there had upgraded
+                their roofs in between.
+                They'd have qualified at the start and didn't at the time of
+                the survey.
+                The team had to go back to 3,356 metal-roof households to
+                find out when each had upgraded
+                (<xref ref="biblio-haushofer-shapiro-2016" text="custom">Haushofer and Shapiro, 2016</xref>).
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-homabay">
+            <title>When it stopped working</title>
+
+            <p>
+                In 2016, GiveDirectly wrote about what it was doing next.
+                It was moving into Homa Bay County, and the rule that worked in
+                Siaya wasn't going to work there.
+                About 40% of households in Siaya, where they'd operated, had
+                thatched roofs.
+                In Homa Bay it was fewer than 3%
+                (<xref ref="biblio-givedirectly-2016" text="custom">GiveDirectly, 2016</xref>).
+            </p>
+
+            <p>
+                So what did they do?
+                They tested other ways of finding the poorest, from other
+                housing measures and scoring checklists to asking the
+                community.
+                They judged each one on four things: accuracy, how fair it
+                seemed to people, how easily it could be gamed, and cost.
+                Asking the community was seen as fair and cheap, but it wasn't
+                particularly accurate.
+                They didn't find a single, objective replacement for the roof.
+                In the end they chose an algorithm that combines several
+                things, such as house size and whether there's a latrine,
+                along with whether a household is vulnerable, for example a
+                widow or a child-headed home.
+                They say it's harder to game, and slightly more expensive
+                (<xref ref="biblio-givedirectly-2016" text="custom">GiveDirectly, 2016</xref>).
+                That's the organisation's own account, and the post gives no
+                accuracy figures.
+            </p>
+
+            <p>
+                It's a good ending to this story, because it shows a
+                proxy being checked, used, found to fail somewhere new, and
+                replaced.
+                Hold on to that last step.
+                Let's hear what David and I made of proxies on the podcast.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 172                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-proxy-variables-and-feedback-loops-172">
+        <title>Proxies Done Right, and the Trouble They Cause</title>
+
+        <introduction>
+            <p>
+                David and I talked about proxy variables and feedback loops in
+                one episode
+                (<xref ref="biblio-podcast-172" text="custom">Clements and Stern, episode 172, 2025</xref>).
+                It's about twenty-five minutes.
+                You don't need to hear it before reading on, but it's worth a
+                listen.
+                It's also at
+                <url href="https://www.idems.international/podcast/172-proxy-variables/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-proxy-variables-and-feedback-loops-podcast-172">
+                <caption>The IDEMS Podcast, episode 172: Proxy Variables</caption>
+                <interactive xml:id="int-proxy-variables-and-feedback-loops-podcast-172"
+                             iframe="https://www.idems.international/podcast-player/7940/172-proxy-variables.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+
+            <p>
+                The question had come up on the Masters course, and in a book
+                I was reading at the time about how maths and data can do harm.
+                I started with a plain definition.
+                A proxy is something that's correlated with the thing you want
+                to measure, when you can't observe that thing directly.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-millet">
+            <title>A proxy that beats the real thing</title>
+
+            <p>
+                David's first example is a proxy done right.
+                Researchers in West Africa were working with farmers to find
+                out how much millet small plots produced.
+                Weighing the grain reliably was hard.
+                Between the harvest and the threshing, grain gets eaten, lost
+                or damaged.
+                So they weighed the seed heads at harvest instead.
+                The weight of the heads was very closely related to the weight
+                of the grain, and it was cheaper and more reliable to collect.
+                In that case, he says, the proxy was a better measurement than
+                the thing itself.
+            </p>
+
+            <p>
+                It comes with conditions, though.
+                A seed head holds grain for people and residue for animals, and
+                the split could differ between varieties.
+                So the result might not hold in a trial that compares
+                varieties.
+                David's point is that the practicalities of the real world
+                context matter.
+            </p>
+
+            <p>
+                Compare that with the roof.
+                Both proxies were checked against the real thing before
+                anyone relied on them, and both are valid in one place and
+                for one purpose.
+                And I asked David whether a proxy has to cause the thing it
+                stands in for.
+                He said no.
+                The roof is a good example, because a metal roof doesn't make
+                a household richer.
+                What matters, David said, is how the information is used.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-chase">
+            <title>When people start chasing the proxy</title>
+
+            <p>
+                Then David gives the warning.
+                If researchers start to improve the proxy, someone could breed
+                a millet with heavy seed heads and no grain.
+                The thing that was a good measure becomes the target, and then
+                it stops measuring what it used to.
+            </p>
+
+            <p>
+                We spent a lot of the episode on schools.
+                Grades are a proxy for how good a school is.
+                If funding follows grades, a school might be tempted to turn
+                away weaker students, or to push out students who are ill or
+                struggling.
+                David says that's an exaggeration, but that a proxy has real
+                consequences once money depends on it.
+                A school that takes in children who need extra help could do
+                well, and still look poor on grades.
+            </p>
+
+            <p>
+                He gives an example from Tanzania, as he tells it.
+                There was a target for the number of students per teacher.
+                To meet it, the country hired many more teachers, and arts
+                teachers were quicker and cheaper to train than science
+                teachers.
+                So there were far more arts teachers.
+                We haven't checked the numbers.
+            </p>
+
+            <p>
+                His point is that people push towards whatever they're measured
+                on, and there are knock-on effects.
+                Focusing on the indicator can make it a worse measure of
+                quality, because effort goes into the indicator and not into
+                the quality.
+                He calls this the feedback loop.
+            </p>
+
+            <p>
+                David finishes with university rankings.
+                A ranking boils down something many-sided into a few numbers,
+                and every ranking carries someone's judgement about what
+                matters.
+                It also can't tell any particular student what the place will
+                be like for them.
+                When you reduce a complicated problem down to the proxy, he
+                says, systems form around the proxy, and not around the goal.
+            </p>
+
+            <p>
+                Now look at the roofs again.
+                That's exactly what the cash did.
+                It was aimed at poor households, and the roof was how it found
+                them.
+                Once the money moved, so did the roofs.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. A proxy that carries inequality                             -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-proxy-variables-and-feedback-loops-inequality">
+        <title>A Proxy That Carries Inequality With It</title>
+
+        <p>
+            Sometimes a proxy fails quietly.
+            A well-known example comes from the United States.
+            A widely used commercial algorithm helped to decide which
+            patients got extra help with their health.
+            It predicted each patient's future healthcare costs, and treated
+            the cost as a measure of how much help they needed
+            (<xref ref="biblio-obermeyer-2019" text="custom">Obermeyer et al., 2019</xref>).
+        </p>
+
+        <p>
+            Cost seems sensible at first.
+            Sicker people usually cost more.
+            But the researchers who studied it found that, at the same risk
+            score, Black patients were considerably sicker than white
+            patients.
+            Unequal access to care means less money is spent on Black patients
+            who need the same help.
+            So the algorithm read a lower cost as a lower need.
+            The authors estimated that fixing this would raise the share of
+            Black patients getting extra help from 17.7% to 46.5%
+            (<xref ref="biblio-obermeyer-2019" text="custom">Obermeyer et al., 2019</xref>).
+            We've only read the paper's abstract, not the full text.
+        </p>
+
+        <p>
+            The proxy wasn't invented out of nowhere, and it wasn't
+            obviously foolish.
+            But the pattern in the data it relied on was the unfairness
+            itself.
+            That's different from the millet and the roofs, where the proxy
+            followed something real.
+            Here it followed the effect of unequal care, and passed it on.
+        </p>
+
+        <p>
+            It's from the US, not Kenya.
+            We include it because it's one of the clearest published cases of a
+            proxy doing harm, and because the question it raises travels
+            well.
+            What does the variable you're using actually record?
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. Feedback loops                                              -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-proxy-variables-and-feedback-loops-loops">
+        <title>Two Kinds of Loop</title>
+
+        <p>
+            The phrase <q>feedback loop</q> gets used for two different
+            things.
+            It helps to keep them apart.
+        </p>
+
+        <ul>
+            <li>
+                <p>
+                    <em>A loop that corrects.</em>
+                    Results go back into the system, someone notices they're
+                    wrong, and the system changes.
+                    GiveDirectly's move away from the roof rule is one.
+                    It found that the rule didn't fit Homa Bay, tested other
+                    ways, and changed.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <em>A loop that reinforces.</em>
+                    The system's own action changes the data it relies on, and
+                    that pushes it further in the same direction.
+                    David's schools are an example: funding follows grades,
+                    so effort goes into grades, so grades say less about
+                    quality.
+                    The roofs have a gentler version.
+                    The cash changed the roofs, so the roof says less about
+                    who is poor.
+                </p>
+            </li>
+        </ul>
+
+        <p>
+            The roof story isn't a bad one.
+            The cash did what it was meant to, and some of it went into a
+            better roof.
+            But it does show that a proxy isn't a fixed fact about the
+            world.
+            When you use it to make decisions, you change the thing you're
+            measuring.
+            So a rule that works in the first round might not work in the
+            second.
+        </p>
+
+        <p>
+            In both kinds of loop, someone has to look.
+            GiveDirectly tested and compared.
+            The researchers went back and surveyed thousands of households.
+            A loop only corrects if somebody is checking, and the checking
+            costs time and money.
+            That's a question to ask of any system that makes decisions about
+            people: who is checking, and what would they do if it was wrong?
+        </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Practise (STACK)                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-proxy-variables-and-feedback-loops-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO: STACK question to go here.
+        </p>
+
+        <!-- Ideas, based on the case study:
+             - Given a 2 by 2 table of roof type against poverty, work out the
+               share of poor households the roof rule finds, and the share of
+               thatched households that are poor.
+             - Match each statement (roof, satellite image, grades, cost)
+               to which link in a chain of proxies it is.
+        -->
+
+        <!--
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-proxy-variables-and-feedback-loops-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Try It: data first                                          -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-proxy-variables-and-feedback-loops-worked-example">
+        <title>Try It: The Same Rule in Two Places</title>
+
+        <introduction>
+            <p>
+                The data below is simulated.
+                We made it up to behave like the situation GiveDirectly
+                described, so you can see what a roof rule does without
+                using anyone's real records.
+                In Region A, about 40% of households have a thatched roof,
+                like Siaya.
+                In Region B, fewer than 3% do, like Homa Bay.
+                In both regions, 40% of households are poor.
+                The only thing that differs is how closely the roof follows
+                poverty.
+            </p>
+
+            <p>
+                For each region we have 1,000 households, and for each one
+                we know whether it's poor, and what its roof is made of.
+                We'll look at the numbers first and talk about them
+                afterwards.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R.
+                Then look at the two tables.
+                Write down three things you notice.
+            </p>
+
+            <program language="r">
+                <code>
+set.seed(2026)
+
+make_region &lt;- function(n, p_poor, p_thatch_if_poor, p_thatch_if_not_poor) {
+  poor   &lt;- rbinom(n, 1, p_poor)
+  thatch &lt;- rbinom(n, 1, ifelse(poor == 1, p_thatch_if_poor, p_thatch_if_not_poor))
+  data.frame(
+    poor = factor(poor,   levels = c(0, 1), labels = c("not poor", "poor")),
+    roof = factor(thatch, levels = c(0, 1), labels = c("metal", "thatched"))
+  )
+}
+
+region_a &lt;- make_region(1000, 0.4, 0.80, 0.10)
+region_b &lt;- make_region(1000, 0.4, 0.05, 0.01)
+
+table(roof = region_a$roof, poor = region_a$poor)
+table(roof = region_b$roof, poor = region_b$poor)
+                </code>
+                <output>
+          poor
+roof       not poor poor
+  metal         531   79
+  thatched       59  331
+
+          poor
+roof       not poor poor
+  metal         596  386
+  thatched        5   13
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-proxy-variables-and-feedback-loops-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                In Region A, the roof does a decent job.
+                There are 410 poor households, and 331 of them have a thatched
+                roof.
+                Of the 390 thatched households, 331 are poor.
+            </p>
+
+            <p>
+                In Region B, there are about as many poor households, 399.
+                But only 18 households have a thatched roof, and 13 of those
+                are poor.
+                If you used the roof rule, you'd give cash to 13 families and
+                miss 386.
+            </p>
+
+            <p>
+                Let's put numbers on it.
+            </p>
+
+            <program language="r">
+                <code>
+summarise_rule &lt;- function(d) {
+  tab &lt;- table(d$roof, d$poor)
+  c(
+    households_thatched      = sum(tab["thatched", ]),
+    poor_households          = sum(tab[, "poor"]),
+    poor_found               = tab["thatched", "poor"],
+    pct_of_poor_found        = round(100 * tab["thatched", "poor"] / sum(tab[, "poor"]), 1),
+    pct_thatched_who_are_poor = round(100 * tab["thatched", "poor"] / sum(tab["thatched", ]), 1)
+  )
+}
+rbind(region_a = summarise_rule(region_a), region_b = summarise_rule(region_b))
+                </code>
+                <output>
+         households_thatched poor_households poor_found pct_of_poor_found
+region_a                 390             410        331              80.7
+region_b                  18             399         13               3.3
+         pct_thatched_who_are_poor
+region_a                      84.9
+region_b                      72.2
+                </output>
+            </program>
+
+            <p>
+                Look at the last column.
+                In Region B, 72% of the households with a thatched roof are
+                poor, which isn't far from Region A.
+                So when the roof says <q>poor</q>, it's mostly right.
+                But it says it for only 3% of the poor households.
+                The rule hasn't become wrong.
+                It's become nearly silent.
+            </p>
+
+            <p>
+                That's a different failure from the one you may have expected.
+                We often check a proxy by asking <q>when it points at someone,
+                is it right?</q>
+                That's the last column.
+                We should also ask <q>of the people we're trying to find, how
+                many does it find?</q>
+                That's the second last.
+                A proxy needs to do well at both, in the place you're using
+                it.
+            </p>
+
+            <p>
+                Remember this is made-up data.
+                The real figures for Siaya and Homa Bay aren't in it, and we
+                haven't claimed what the roof rule would have found in Homa
+                Bay.
+                GiveDirectly said it wasn't going to work, and the simulation
+                shows one way that could happen.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 7. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-proxy-variables-and-feedback-loops">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-1">
+            <title>A chain of proxies</title>
+            <statement>
+                <p>
+                    GiveDirectly's village selection went from poverty, to
+                    roofs, to satellite images of roofs.
+                    For each link in the chain, say how it could go wrong.
+                    Which link do you think is the weakest, and what data
+                    would you want to find out?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-2">
+            <title>Four questions</title>
+            <statement>
+                <p>
+                    GiveDirectly judged targeting methods on accuracy,
+                    fairness, how easily it could be gamed, and cost.
+                    Pick something you'd want to find out in Kenya, like which
+                    farms are most at risk of drought, or which schools need
+                    more support.
+                    Suggest a proxy, and rate it on those four questions.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-3">
+            <title>Fair but not accurate</title>
+            <statement>
+                <p>
+                    In Homa Bay, asking the community was seen as fair and
+                    cheap, but wasn't particularly accurate.
+                    How can a method be both fair and inaccurate?
+                    Is it better to be fair or accurate when you're deciding
+                    who gets help?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-4">
+            <title>If I knew the rule</title>
+            <statement>
+                <p>
+                    Suppose everyone in a village knew that a thatched roof
+                    meant you'd get cash.
+                    What might people do?
+                    What would you change about the rule, and how would you
+                    tell whether it was working?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-5">
+            <title>Heavy heads</title>
+            <statement>
+                <p>
+                    David warns that if researchers chase the weight of the
+                    seed heads, they could breed millet with heavy heads and
+                    no grain.
+                    Describe a similar thing that could go wrong with a
+                    different proxy, for example the number of clinic visits as
+                    a measure of health.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-6">
+            <title>Which loop?</title>
+            <statement>
+                <p>
+                    For each of these, say whether it's a loop that corrects
+                    or a loop that reinforces, and what would make you
+                    change your mind.
+                    <ol>
+                        <li>GiveDirectly stopping the roof rule after Homa Bay.</li>
+                        <li>A school turning away weaker students to protect its grades.</li>
+                        <li>A cash transfer that leads households to buy metal roofs.</li>
+                    </ol>
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-7">
+            <title>Cost as a proxy for need</title>
+            <statement>
+                <p>
+                    The US healthcare algorithm treated cost as a measure of
+                    need.
+                    Why did that disadvantage Black patients?
+                    What would you use instead, and what problems might that
+                    have?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-8">
+            <title>Change the simulation</title>
+            <statement>
+                <p>
+                    In the Try It, change <c>0.05</c> in Region B, the chance
+                    that a poor household has a thatched roof, to larger
+                    values.
+                    How large does it have to be before the roof rule finds
+                    at least half of the poor households?
+                    What would that tell GiveDirectly to look for in a new
+                    region?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-proxy-variables-and-feedback-loops">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-haushofer-shapiro-2016">
+            Haushofer, J. and Shapiro, J. (2016). The short-term impact of
+            unconditional cash transfers to the poor: experimental evidence
+            from Kenya. Quarterly Journal of Economics, 131(4), 1973-2042.
+            <url href="https://haushofer.ne.su.se/publications/Haushofer_Shapiro_UCT_QJE_2016.pdf"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-abelson-2014">
+            Abelson, B., Varshney, K. R. and Sun, J. (2014). Targeting direct
+            cash transfers to the extremely poor. Proceedings of the 20th ACM
+            SIGKDD Conference on Knowledge Discovery and Data Mining (KDD
+            '14).
+            <url href="https://doi.org/10.1145/2623330.2623335"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-givedirectly-2016">
+            GiveDirectly (2016). How do we tell who is poor? Blog post, 21
+            January 2016. The organisation's own account.
+            <url href="https://www.givedirectly.org/how-do-we-tell-who-is-poor"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-obermeyer-2019">
+            Obermeyer, Z., Powers, B., Vogeli, C. and Mullainathan, S.
+            (2019). Dissecting racial bias in an algorithm used to manage the
+            health of populations. Science, 366(6464), 447-453. Only the
+            abstract was read (checked in full against its Europe PMC record).
+            <url href="https://doi.org/10.1126/science.aax2342"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-172">
+            Clements, L. and Stern, D. (2025). The IDEMS Podcast, episode 172:
+            Proxy Variables. 4 July 2025.
+            <url href="https://www.idems.international/podcast/172-proxy-variables/"/>.
+        </biblio>
+    </references>
+</chapter>

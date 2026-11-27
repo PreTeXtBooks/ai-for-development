@@ -1,0 +1,861 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- ================================================================= -->
+<!--  Chapter 7: The People Behind the AI  -->
+<!-- ================================================================= -->
+<!--
+  NOTES (see also notes/ch7-research.md):
+  - RETITLED from "Data, AI, and Digital Equity in Development" (Moodle 5993,
+    text not seen) to follow the podcasts. 270 is about the human work behind
+    AI and who should build it; 271 is about community ownership, trust,
+    dependencies and structures. Digital equity is a thread, not the title.
+  - Podcasts 270 (Human Capital and the Future of AI) and 271 (Why AI Matters
+    Now). Full transcripts read through helpers. Speakers are David Stern and
+    Kate Fleming (third person).
+  - Case study: ElimuLeo, an SMS maths tool in rural Kenya (Figueiredo Walter,
+    Gray-Lobe and Kabay, 2023 working paper). The paper text was extracted
+    and READ by me. The IPA project page was read by a helper.
+  - Try It is SIMULATED (a tool that does nothing, and a follow-up survey that
+    reaches more of the households who liked it).
+  - Practise (STACK) is a placeholder for Lily to write.
+-->
+<chapter xml:id="ch-the-people-behind-the-ai" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>The People Behind the AI</title>
+
+    <introduction xml:id="intro-the-people-behind-the-ai">
+        <p>
+            When you use an AI tool, it can feel as if the answer just
+            appears.
+            There's no one in the room.
+            But somebody wrote the lessons it draws on, somebody checked what
+            it said, and somebody decided what counted as a good answer.
+            Somebody also had to keep it running, and test whether it helped.
+        </p>
+
+        <p>
+            This chapter is about those people.
+            Who are they, are they the right ones, and what happens when the
+            ones closest to the problem aren't among them?
+            We start with a simple tool, a text message, and a lot of Kenyan
+            households.
+        </p>
+
+        <objectives>
+            <title>By the end of this chapter you should be able to</title>
+            <ol>
+                <li>
+                    <p>
+                        Name the kinds of human work that sit behind an AI
+                        system, and say which of them are usually invisible.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Explain why teachers, health workers and farmers need
+                        to be involved in building tools, and not only in
+                        using them.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Describe why the evidence that a tool works is hard to
+                        get, using an example.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Explain how missing follow-up data can make a tool
+                        look better or worse than it is.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Say what dependency means for a community that relies
+                        on a tool someone else controls.
+                    </p>
+                </li>
+            </ol>
+        </objectives>
+    </introduction>
+
+    <!-- ============================================================= -->
+    <!-- 1. Case study                                                  -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-people-behind-the-ai-case-study">
+        <title>Case Study: Maths on a Brick Phone</title>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-problem">
+            <title>The problem</title>
+
+            <p>
+                In 2020, schools in Kenya closed because of COVID-19.
+                The government cancelled the 2020 school year, citing worry
+                that many children couldn't get good learning tools at home
+                (<xref ref="biblio-walter-2023" text="custom">Figueiredo Walter et al., 2023</xref>).
+                Online learning is hard to use if you don't have a smartphone,
+                or a computer, or reliable electricity.
+                The paper we use here cites an estimate that in
+                sub-Saharan Africa about three-quarters of families can't use
+                the internet to reach educational materials.
+            </p>
+
+            <p>
+                A mobile phone, though, is common.
+                So a Kenyan non-profit, Precision Development, worked with the
+                Kenya Institute of Curriculum Development to build a tool that
+                needs nothing more than a basic phone.
+                It's called ElimuLeo.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-tool">
+            <title>The tool</title>
+
+            <p>
+                ElimuLeo is free.
+                A child, or a parent, texts a shortcode.
+                The service sends a maths problem for the primary school
+                curriculum.
+                The child texts back an answer, gets feedback straight away,
+                and the next problem is harder or easier depending on how the
+                last ones went.
+                The paper doesn't say whether the adjusting is done by simple
+                rules or by a learning model, so we don't claim it's AI.
+                It is adaptive.
+            </p>
+
+            <p>
+                The researchers were interested in a question of equity.
+                A tool with fewer features might not appeal to families, and
+                might not help.
+                So they ran two randomised trials among smallholder farming
+                households who already used Precision Development's
+                agricultural advice by phone.
+                In the first, households were invited in December 2020, while
+                schools were closed, and a random subset got early access and
+                regular reminders.
+                In the second, invited in April 2021 during a school holiday,
+                a random subset got reminders and the others didn't.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-results">
+            <title>What they found</title>
+
+            <p>
+                Over a quarter of invited households used the tool, and the
+                households who used it most were the ones without electricity,
+                radios or televisions.
+                (The project page on the evaluator's website says about 40%
+                opted in, so the two descriptions don't quite agree.)
+                Use was highest when schools were closed, and it faded
+                without reminders.
+            </p>
+
+            <p>
+                For households without electricity, the researchers report
+                a 5.4 percentage point rise in the chance a child was
+                attending school on the day of the interview, from a base of
+                63.8%.
+                They also report a rise of 0.11 grades in grade attainment,
+                which they say closes about 57% of the gap between households
+                with and without electricity.
+                For households with electricity, they found no effect.
+                They found no effect on enrolment, which was already about
+                97%.
+            </p>
+
+            <p>
+                The cost, they say, is about 80 cents (about KES 105 at the
+                2026 rate) for 100 practice problems at market rates for
+                messages.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-careful">
+            <title>How sure can we be?</title>
+
+            <p>
+                This is where the case becomes a lesson.
+                The authors themselves are careful.
+                Their summary says the estimates are complicated by
+                <q>potentially endogenous outcome observation</q>.
+                What does that mean?
+            </p>
+
+            <p>
+                The researchers could only measure grades and attendance for
+                households that answered a phone survey.
+                Only about half did: 53% of the comparison households and 61%
+                of the treated ones in the first trial, and 49% and 52% in the
+                second.
+                Households with access to the tool were also more likely to say
+                they had children at all.
+                So the households we can compare are not the same kind of
+                households in each group.
+                The authors give some evidence that this doesn't explain
+                their result, and they say that, if anything, the treated
+                households may have been worse off.
+                But they also say the follow-up rates are too low to rule out
+                selection.
+            </p>
+
+            <p>
+                There's a second caution.
+                The maths measure came from the platform's own usage data, so
+                it only exists for children who used it.
+                And the tool involved lots of messages to parents.
+                It's possible that the reminders, and what they did to parents'
+                attention, mattered as much as the maths problems.
+                Some parents told the researchers they copied the problems
+                onto paper for the child.
+                In some households, keeping the phone charged got in the way.
+            </p>
+
+            <p>
+                So the case shows a tool that appears to help the children who
+                had least, with a good deal of honesty about what isn't known.
+                It's a good one to hold in mind for the podcasts, because both
+                are about the human work that makes a tool useful, and the
+                human work needed to find out whether it is.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. Podcast 270                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-people-behind-the-ai-270">
+        <title>The Human Work Behind the Magic</title>
+
+        <introduction>
+            <p>
+                David Stern and Kate Fleming take up the people in episode 270
+                (<xref ref="biblio-podcast-270" text="custom">Fleming and Stern, episode 270, 2026</xref>).
+                It's about twenty-five minutes.
+                It's also at
+                <url href="https://www.idems.international/podcast/270-human-capital-and-the-future-of-ai/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-the-people-behind-the-ai-podcast-270">
+                <caption>The IDEMS Podcast, episode 270: Human Capital and the Future of AI</caption>
+                <interactive xml:id="int-the-people-behind-the-ai-podcast-270"
+                             iframe="https://www.idems.international/podcast-player/12586/270-human-capital-and-the-future-of-ai.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-magic">
+            <title>AI is not magic</title>
+
+            <p>
+                Kate asks what part humans should play in building AI that is
+                useful, with a focus on social impact and not on companies.
+                David says the <q>AI is magic</q> story ignores how much human
+                work is involved, and that this work is often cut off from the
+                people who use the tool.
+            </p>
+
+            <p>
+                Kate describes a common setup.
+                There's a company with computer scientists and modellers.
+                Then there's the tagging work, the human feedback used to
+                improve a model, which she says is often done by
+                <q>very low paid offshore teams</q> with no connection to the
+                application.
+                She doesn't name any country in this episode.
+            </p>
+
+            <p>
+                David's point is that we don't know what that human work is
+                actually doing.
+                If we don't know, we can't say what's safe, because we can't say
+                where the system might surprise us.
+                He gives examples from outside development, and tells the
+                story of a shop that used people watching video to tag what
+                customers picked up, which he says didn't produce the
+                learning that was hoped for.
+                We haven't checked those stories.
+                The argument stands without them: you can't judge the safety of
+                a system when you don't know how it was taught.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-education">
+            <title>The people on the ground</title>
+
+            <p>
+                David turns to education, where he says the goals are clearer
+                than elsewhere.
+                He's worried about proposals to give everything to AI.
+                His suggestion is to attach AI to systems that mark answers by
+                fixed rules, with people in the loop.
+                He names STACK, the system behind the questions in this book, as
+                an example.
+                AI could write questions, which people check before students
+                see them.
+                Questions could then be tailored to each student, while drawing
+                on material that's been quality checked.
+            </p>
+
+            <p>
+                Kate says there's a difference between what can be built and
+                what's useful.
+                She wants people <q>from the actual teachers to
+                researchers</q> to be involved in the impact side.
+                David says the evidence about technology in classrooms has been
+                disappointing.
+                He says newer evidence suggests that students having general AI
+                to learn with may be reducing what they learn.
+                He read an article about it a month before, and doesn't cite
+                it, so treat it as a pointer.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-evidence">
+            <title>The bar for evidence</title>
+
+            <p>
+                Kate compares the bar for classroom technology to the bar for a
+                drug.
+                A drug goes through trials.
+                A classroom tool usually doesn't.
+                David says the evidence bar is expensive, so the people who can
+                afford it are often commercial.
+                Kate adds that regulation tends to favour large incumbents and
+                shut out small innovators.
+                Open source helps, David says, only if the incentives get
+                people building together.
+            </p>
+
+            <p>
+                Look back at ElimuLeo.
+                It went through two randomised trials, which is unusual, and it
+                was still hard to interpret.
+                That's what a high bar looks like when the people measuring it
+                are careful.
+                Think about all the tools that never get tested.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-lanes">
+            <title>Two lanes</title>
+
+            <p>
+                Kate tells the story of a parenting app, which she says she
+                wasn't at IDEMS for at the start, and asks to be corrected on.
+                It had two lanes.
+                One was slow and rigorous research.
+                The other was a fast one, meeting people where they are, with
+                researchers checking whether it did more good than harm.
+                David adds that the work has run for around six and a half
+                years, and that the two teams were mostly separate, with IDEMS
+                as the link.
+                His conclusion is that you need a variety of approaches.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-capital">
+            <title>Human capital</title>
+
+            <p>
+                They finish on money.
+                Kate says money is concentrating in a few companies, with
+                diminishing returns on innovation.
+                David says it's <q>stifling innovation</q>.
+                Kate wants many different people building AI, and not only
+                regulating or commenting on it.
+                David's point is that human capital is what AI needs most, and
+                that as large AI firms lay people off, it's
+                <q>increasingly available</q>.
+                He suggests that alternatives built on it could compete.
+                Kate says money would need to be realigned for that to
+                happen.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. Podcast 271                                                 -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-people-behind-the-ai-271">
+        <title>Why It Matters Now</title>
+
+        <introduction>
+            <p>
+                Episode 271 asks why all this has become so important to IDEMS
+                (<xref ref="biblio-podcast-271" text="custom">Fleming and Stern, episode 271, 2026</xref>).
+                It's about twenty-six minutes.
+                You can find it at
+                <url href="https://www.idems.international/podcast/271-why-ai-matters-now/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-the-people-behind-the-ai-podcast-271">
+                <caption>The IDEMS Podcast, episode 271: Why AI Matters Now</caption>
+                <interactive xml:id="int-the-people-behind-the-ai-podcast-271"
+                             iframe="https://www.idems.international/podcast-player/12599/271-why-ai-matters-now.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-structures">
+            <title>Structures first</title>
+
+            <p>
+                Kate says she has long been interested in the foundations:
+                data, community ownership, and the systems of trust that
+                let people share information and practice.
+                Once those exist, she says, they become complicated and hard
+                for people to manage.
+                AI, she thinks, could help with that.
+                She also says that people who aren't technologists can be the
+                day-to-day keepers of technology, with experts maintaining it.
+            </p>
+
+            <p>
+                David is careful to say that the criticism is of one path and
+                not of AI as such.
+                Kate agrees that the current direction is <q>just one of many
+                potential pathways</q>.
+                Different problems, she says, need different kinds of AI, and
+                many experiments drive innovation better than one centralised
+                plan.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-dependencies">
+            <title>Dependencies</title>
+
+            <p>
+                Kate prefers the word <em>dependencies</em> to
+                <em>bureaucracy</em>.
+                A dependency is something that keeps the people with the most
+                knowledge away from the solution.
+                She says outside expertise shouldn't replace local knowledge,
+                though it can help.
+                Sometimes the people who now hold the agency should step
+                back.
+            </p>
+
+            <p>
+                David argues that technology platforms present themselves as
+                light touch, but hold much of the structure and the decisions,
+                like a gatekeeper that takes a share of every transaction.
+                That's his view, and he doesn't give figures.
+                Think of the drivers in chapter 5.
+            </p>
+
+            <p>
+                Kate is wary of <q>revolution</q>, because revolutions tend to
+                replace one set of powerful people with another.
+                She prefers a soft one, in which people get tools and
+                resources without a system that taxes and controls them.
+                David asks what democratic governance of AI would look like.
+                He says AI is a technology and not a way of governing, and the
+                idea of democracy isn't outdated, though some versions of it
+                might be.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-tinkerplots">
+            <title>What happens when the team goes</title>
+
+            <p>
+                David's example is TinkerPlots, a data education tool that he
+                says its community valued highly.
+                He says it was bought as part of a larger company.
+                The buyers didn't understand its value, the development team was
+                broken up, and the knowledge of how to build it was lost.
+                That's his account, and we haven't checked it.
+                He says it's why IDEMS is a community interest company.
+            </p>
+
+            <p>
+                His conclusion is one to remember: <q>Building good software is
+                actually secondary to figuring out what are the
+                structures</q>.
+                Kate describes the aim as underlying wiring that supports local
+                creativity, linked in a network that can work at scale.
+                Open-source projects, she notes, can stall when one passionate
+                person leaves.
+            </p>
+
+            <p>
+                They end with the hope that AI agents could manage the
+                complexity of such structures, so that smaller models can do
+                what big models do, which David says would remove the
+                environmental concerns.
+                They say they'll come back to what a good AI system looks like
+                in the next episode.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-care">
+            <title>Listening with care</title>
+
+            <p>
+                These are two people on one side of a debate, and the
+                transcripts are automatic and have errors.
+                Digital equity isn't named as a theme in either episode.
+                It comes in through the question of who is left out, and who
+                builds.
+                The claims about TinkerPlots, about platforms, and about what AI
+                agents will be able to do are theirs.
+                We haven't checked them.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. A STACK question                                            -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-people-behind-the-ai-stack">
+        <title>Practise</title>
+
+        <p>
+            TODO (Lily): STACK question to go here.
+        </p>
+
+        <!--
+          Ideas (270 mentions STACK as the kind of deterministic checker that
+          could keep AI-written questions safe):
+          1. A randomised response-rate question: given counts of households
+             contacted and interviewed in each arm, compute the response rates
+             and the difference.
+          2. A question where the student marks a short list of tool features
+             as "needs electricity" or "works on a basic phone".
+
+        <exercise xml:id="ex-the-people-behind-the-ai-stack-1">
+            <title>...</title>
+            <stack source="stack/your-question.xml" label="stk-the-people-behind-the-ai-1"/>
+        </exercise>
+        -->
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. Try It                                                      -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-people-behind-the-ai-worked-example">
+        <title>Try It: A Tool That Does Nothing</title>
+
+        <introduction>
+            <p>
+                ElimuLeo's researchers could only see the outcomes of the
+                households that answered the phone.
+                Let's see what that can do, using a tool that has no effect at
+                all.
+            </p>
+
+            <p>
+                We'll make up 10,000 households.
+                Half are offered a tool, chosen at random.
+                Some households are more motivated than others, and motivated
+                households are more likely to see their child move up a grade.
+                The tool itself does nothing.
+                Later a survey team phones the households to ask whether the
+                child moved up.
+                We make one more assumption, which the paper raises as a
+                possibility: households offered the tool are a little more
+                likely to pick up the phone, especially the motivated ones.
+            </p>
+
+            <p>
+                This is invented data, in a made-up scenario.
+                It shows how the problem could arise.
+                It doesn't say it did in ElimuLeo.
+                In fact the authors argue that, if anything, the bias might run
+                the other way.
+            </p>
+        </introduction>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-look">
+            <title>Look first</title>
+
+            <p>
+                Run this code in R.
+                Compare the two tables of progress, and the table at the
+                end.
+                Write down what you notice.
+            </p>
+
+            <program language="r">
+                <code>
+set.seed(2026)
+n &lt;- 10000
+d &lt;- data.frame(
+  household = 1:n,
+  treated   = rbinom(n, 1, 0.5),
+  motivated = rbinom(n, 1, 0.5)
+)
+
+# The tool does nothing. Progress depends only on motivation.
+d$progressed &lt;- rbinom(n, 1, 0.40 + 0.40 * d$motivated)
+
+# But offering the tool makes motivated households likelier to answer the survey.
+p_answer   &lt;- 0.40 + 0.35 * d$treated * d$motivated
+d$answered &lt;- rbinom(n, 1, p_answer)
+
+head(d, 8)
+
+# Everyone:
+aggregate(progressed ~ treated, data = d, mean)
+# Only the households we could reach:
+aggregate(progressed ~ treated, data = d[d$answered == 1, ], mean)
+# How many answered, and who:
+aggregate(answered ~ treated, data = d, mean)
+with(d[d$answered == 1, ], table(treated, motivated))
+                </code>
+                <output>
+  household treated motivated progressed answered
+1         1       1         1          1        1
+2         2       1         1          1        0
+3         3       0         1          0        0
+4         4       0         0          1        0
+5         5       1         1          1        1
+6         6       0         1          1        0
+7         7       0         1          1        1
+8         8       1         0          0        1
+  treated progressed
+1       0  0.5982090
+2       1  0.5943719
+  treated progressed
+1       0  0.5918866
+2       1  0.6456226
+  treated  answered
+1       0 0.4071642
+2       1 0.5762814
+       motivated
+treated    0    1
+      0 1014 1032
+      1 1026 1841
+                </output>
+            </program>
+        </subsection>
+
+        <subsection xml:id="subsec-the-people-behind-the-ai-notice">
+            <title>What you might have noticed</title>
+
+            <p>
+                Look at the first table, with everyone.
+                The progress rates are almost the same, 59.8% and 59.4%.
+                That's what we'd expect, because the tool does nothing.
+            </p>
+
+            <p>
+                Now the second table, with only the households that answered.
+                The treated households look better: 64.6% against 59.2%, a gap
+                of more than five percentage points.
+                The tool didn't change anything.
+                What changed is who we see.
+            </p>
+
+            <p>
+                The last table shows how.
+                Among the comparison households that answered, about half are
+                motivated: 1,032 of 2,046.
+                Among treated households that answered, it's about 64%: 1,841
+                of 2,867.
+                The treated group has more of the households that were going to
+                do well anyway.
+                So comparing only the people we reached gives a gap that
+                belongs to who picked up the phone, and not to the tool.
+            </p>
+
+            <p>
+                That's the idea behind the authors' phrase about outcome
+                observation.
+                Randomising who gets the tool protects the comparison, but only
+                if you can see everyone afterwards.
+                When you can't, the comparison is only as good as the follow-up.
+                You can check for it by comparing response rates in each group,
+                and by looking at who answered.
+                You can't fix it just by collecting more of the same kind of
+                data.
+            </p>
+
+            <p>
+                This also ties back to 270.
+                Getting a trustworthy answer needs a lot of human work:
+                people who run the phone survey, who chase the households that
+                didn't answer, and who tell you honestly that the follow-up was
+                low.
+                That kind of work is expensive, and it's the part that gets
+                skipped.
+            </p>
+        </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. Exercises                                                   -->
+    <!-- ============================================================= -->
+    <exercises xml:id="exercises-the-people-behind-the-ai">
+        <title>Exercises</title>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-1">
+            <title>Who built ElimuLeo?</title>
+            <statement>
+                <p>
+                    List every group of people who had to do something for
+                    ElimuLeo to work: the curriculum institute, the
+                    non-profit, the phone companies, the researchers, the
+                    survey callers, the parents.
+                    Which of them were mentioned in the paper, and which did
+                    you have to work out?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-2">
+            <title>Where are the teachers?</title>
+            <statement>
+                <p>
+                    Kate wants people from teachers to researchers involved in
+                    building tools.
+                    ElimuLeo, as described in the paper, works in the home,
+                    without teachers.
+                    What might a teacher add?
+                    What might it cost, and would it change who the tool
+                    reaches?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-3">
+            <title>Response rates</title>
+            <statement>
+                <p>
+                    In the first trial, 61% of treated households and 53% of
+                    comparison households were interviewed.
+                    Work out the difference.
+                    Is it big enough to worry about?
+                    What would you want to know about the households that
+                    weren't reached?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-4">
+            <title>Which direction?</title>
+            <statement>
+                <p>
+                    In the Try It, the bias made the tool look better.
+                    Describe a plausible situation in which the survey would
+                    reach fewer motivated households in the treated group, so
+                    that a useful tool would look worse.
+                    The authors suggest this may be the case for ElimuLeo.
+                    What could cause it?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-5">
+            <title>Reminders or maths?</title>
+            <statement>
+                <p>
+                    The households that got access also got regular reminders
+                    by text.
+                    How could you design a trial that tells apart the effect of
+                    the reminders from the effect of the maths problems?
+                    Who would you need to recruit?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-6">
+            <title>Equity and take-up</title>
+            <statement>
+                <p>
+                    The paper found that households with the least, those with
+                    no electricity, radio or TV, used the tool most.
+                    Why might that be?
+                    Does heavy use by the least well-off show a tool is
+                    reaching the right people, or could it show something
+                    else?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-7">
+            <title>The bar for evidence</title>
+            <statement>
+                <p>
+                    Kate compares classroom tools to drugs.
+                    Think of an AI tool being used in a Kenyan school or
+                    clinic.
+                    What evidence would you want before it was used widely,
+                    who would pay for it, and who would do the work?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-8">
+            <title>Humans in the loop</title>
+            <statement>
+                <p>
+                    David suggests AI could write questions that people check
+                    before students see them.
+                    Describe one task in a Kenyan setting where that would work
+                    well, and one where it would fail.
+                    What would a checker need to know?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-9">
+            <title>When the team goes</title>
+            <statement>
+                <p>
+                    David says a tool can be lost when its team is broken up.
+                    Suppose a Kenyan non-profit built a tool that a
+                    hundred schools use, and then lost its funding.
+                    What would the schools need to keep it going?
+                    Who should hold those things?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-10">
+            <title>Change the simulation</title>
+            <statement>
+                <p>
+                    In the Try It, change <c>0.35</c> in the answer
+                    probability to <c>0</c>.
+                    What happens to the gap among the households we reached?
+                    Then try a value that makes the treated group less likely
+                    to answer.
+                    What does that tell you about checking response rates?
+                </p>
+            </statement>
+        </exercise>
+    </exercises>
+
+    <!-- ============================================================= -->
+    <!-- Sources                                                        -->
+    <!-- ============================================================= -->
+    <references xml:id="references-the-people-behind-the-ai">
+        <title>Sources</title>
+
+        <biblio type="raw" xml:id="biblio-walter-2023">
+            Figueiredo Walter, T., Gray-Lobe, G. and Kabay, S. (2023). Can
+            brick phones bridge the digital learning divide? Evidence from
+            SMS-based math practice. EdWorkingPaper No. 23-791, Annenberg
+            Institute at Brown University, June 2023. A working paper, not
+            peer reviewed as far as we know.
+            <url href="https://doi.org/10.26300/j4kc-kq39"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-270">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 270:
+            Human Capital and the Future of AI. 12 June 2026.
+            <url href="https://www.idems.international/podcast/270-human-capital-and-the-future-of-ai/"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-271">
+            Fleming, K. and Stern, D. (2026). The IDEMS Podcast, episode 271:
+            Why AI Matters Now. 16 June 2026.
+            <url href="https://www.idems.international/podcast/271-why-ai-matters-now/"/>.
+        </biblio>
+    </references>
+</chapter>
