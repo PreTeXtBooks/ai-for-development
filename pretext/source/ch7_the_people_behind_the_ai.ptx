@@ -473,7 +473,7 @@
             </p>
 
             <p>
-                His conclusion is one to remember: <q>Building good software is
+                He puts it like this: <q>Building good software is
                 actually secondary to figuring out what are the
                 structures</q>.
                 Kate describes the aim as underlying wiring that supports local
@@ -688,6 +688,82 @@ treated    0    1
     </section>
 
     <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-people-behind-the-ai-maize">
+        <title>Back to the Maize: Who Answers the Phone?</title>
+
+            <p>
+                Imagine the NGO wants to keep the maize data up to date by phone, so it can check yields each season without sending enumerators.
+                That's cheaper.
+                But it only reaches farmers who have a phone.
+            </p>
+
+            <p>
+                We add a made-up phone variable to the data.
+                In it, fewer women have phones, fewer farmers in Cinda have them, and farmers with lower yields are a little less likely to.
+                The code compares the average yield of all farmers with the average of those the phone survey would reach.
+                The pattern is invented, and the size of it too.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+farm &lt;- aggregate(yield_kg ~ farmer + region + sex,
+                  data = maize[maize$year == 2018, ], FUN = mean)
+
+# invented: who has a phone. Fewer women and fewer farmers in Cinda do,
+# and farmers with lower yields are a little less likely to.
+set.seed(7)
+p_phone &lt;- ifelse(farm$sex == "Female", 0.45, 0.70) *
+           c(Aynek = 1.15, Bora = 1.00, Cinda = 0.70)[farm$region]
+p_phone &lt;- pmin(p_phone, 0.95)
+p_phone &lt;- plogis(qlogis(p_phone) + 0.004 * (farm$yield_kg - mean(farm$yield_kg)))
+farm$phone &lt;- runif(nrow(farm)) &lt; p_phone
+
+c(all_farmers = round(mean(farm$yield_kg)),
+  reached_by_phone = round(mean(farm$yield_kg[farm$phone])))
+round(tapply(farm$phone, list(farm$region, farm$sex), mean), 2)
+                </code>
+                <output>
+     all_farmers reached_by_phone 
+             422              460 
+      Female Male
+Aynek   0.61 0.87
+Bora    0.30 0.65
+Cinda   0.17 0.42
+                </output>
+            </program>
+            <p>
+                The average yield of all farmers is 422 kg.
+                The phone survey would say 460.
+                That's about 9% too high, and the survey has no way of knowing.
+            </p>
+
+            <p>
+                The table shows why.
+                In Aynek, 87% of men and 61% of women have a phone.
+                In Cinda, only 42% of men and 17% of women do.
+                The phone survey is mostly about men, and mostly about Aynek.
+                The farmers it misses are the ones with the lowest yields, so the survey makes things look better than they are.
+            </p>
+
+            <p>
+                It's the same problem as the follow-up survey in the Try It, with a different cause.
+                It's the people who aren't reached that make the data wrong.
+                The ElimuLeo researchers could only see outcomes for the households that answered, and here a model could only see the farmers with phones.
+                If they aren't in the data, they aren't in the policy.
+            </p>
+
+            <p>
+                Episode 270 asks where the human work is.
+                Here it's the extension officers who could visit the farmers with no phone, and the people who know who those farmers are.
+                They're part of the system as much as the model is.
+            </p>
+
+    </section>
+
+    <!-- ============================================================= -->
     <!-- 6. Exercises                                                   -->
     <!-- ============================================================= -->
     <exercises xml:id="exercises-the-people-behind-the-ai">
@@ -826,6 +902,25 @@ treated    0    1
                     Then try a value that makes the treated group less likely
                     to answer.
                     What does that tell you about checking response rates?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-maize-1">
+            <title>Maize: Reach everyone</title>
+            <statement>
+                <p>
+                    Suggest two ways to reach the farmers without phones, and say what each would cost and who would have to do it.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-people-behind-the-ai-maize-2">
+            <title>Maize: Check for the gap</title>
+            <statement>
+                <p>
+                    How could you tell from the data you do have that your survey was missing the poorest farmers?
+                    What would you compare?
                 </p>
             </statement>
         </exercise>

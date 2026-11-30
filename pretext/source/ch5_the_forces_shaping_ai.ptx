@@ -408,7 +408,7 @@
                 like society to make it the standard.
                 Kate says the market treats such a company as making poor
                 decisions, because it rewards the cheapest product at scale.
-                David's reply is a good one to remember: the system isn't
+                David's reply is that the system isn't
                 broken.
                 It <q>works extremely well, that's the problem</q>, for the
                 things it measures.
@@ -654,6 +654,72 @@ commission 10% commission 18% commission 25%
     </section>
 
     <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-the-forces-shaping-ai-maize">
+        <title>Back to the Maize: The Work Behind the Dataset</title>
+
+            <p>
+                In episode 268, Kate says an AI product hides the people, resources and work behind it.
+                The maize dataset is a small example.
+                It looks like a tidy table, but someone had to produce every row.
+                Let's count.
+            </p>
+
+            <p>
+                The code uses two working rates that we made up: an enumerator can record 12 plots a day, and one person can check and tidy 500 records a day.
+                Replace them with real ones if you have them.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+records &lt;- nrow(maize)
+farmers &lt;- length(unique(maize$farmer))
+
+# invented working rates, to be replaced with real ones
+plots_recorded_per_day &lt;- 12     # one enumerator, visiting
+plots_cleaned_per_day  &lt;- 500    # one person, checking and tidying
+visit_days &lt;- ceiling(records / plots_recorded_per_day)
+clean_days &lt;- ceiling(records / plots_cleaned_per_day)
+
+data.frame(
+  what  = c("farmers who gave their time", "plot records",
+            "enumerator days", "data-cleaning days"),
+  count = c(farmers, records, visit_days, clean_days))
+                </code>
+                <output>
+                         what count
+1 farmers who gave their time   700
+2                plot records  8400
+3             enumerator days   700
+4          data-cleaning days    17
+                </output>
+            </program>
+            <p>
+                There are 8,400 plot records.
+                At 12 a day, that's 700 days of enumerator visits, and 17 days of cleaning.
+                That's before anyone fits a model.
+            </p>
+
+            <p>
+                Now count who's missing from that table.
+                There are 700 farmers who gave their time, and the table doesn't say whether anyone paid them.
+                The enumerators' and cleaners' work shows up as days, but nobody's wages are in the data.
+                And the people who will use the model's predictions to give out compost aren't in it either.
+            </p>
+
+            <p>
+                Compare it with the drivers in the case study.
+                The price on the screen hides who carries the cost, and a model's
+                prediction hides who collected the data.
+                So if someone says an AI can predict yields for free, it's worth
+                asking who did the 700 days.
+            </p>
+
+    </section>
+
+    <!-- ============================================================= -->
     <!-- 6. Exercises                                                   -->
     <!-- ============================================================= -->
     <exercises xml:id="exercises-the-forces-shaping-ai">
@@ -788,6 +854,28 @@ commission 10% commission 18% commission 25%
                     system would stay small, and which would still need
                     something big.
                     Who would own each part?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-maize-1">
+            <title>Maize: Put a price on it</title>
+            <statement>
+                <p>
+                    Choose a daily wage for an enumerator and for a data cleaner, in shillings, and work out what the maize dataset cost to produce.
+                    Who paid for it?
+                    Who benefits from the model built on it?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-the-forces-shaping-ai-maize-2">
+            <title>Maize: Who is missing from the table?</title>
+            <statement>
+                <p>
+                    List everyone involved in producing and using the maize data.
+                    Which of them appear in the data, and which don't?
+                    Who would you ask before using it?
                 </p>
             </statement>
         </exercise>

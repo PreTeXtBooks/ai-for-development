@@ -197,8 +197,8 @@
             </p>
 
             <p>
-                Those three things, bulk, no context and no way back, are what
-                David and Kate call extraction.
+                Those three things, bulk, no context and no way back, are close
+                to what David and Kate call extraction.
                 The rest of the chapter follows their argument about it, and
                 what to do instead.
             </p>
@@ -339,7 +339,7 @@
             <p>
                 Kate asks what to do when data can't be shared, for example in
                 medical research.
-                David's answer is a good one to remember: <q>Instead of
+                David's answer is this: <q>Instead of
                 sharing the data, you can share the models.</q>
                 The holder of the data runs the learning locally, and sends
                 back only an improved model.
@@ -633,6 +633,72 @@ x3            0.5  0.29  0.73 -0.01   0.35      0.35
     </section>
 
     <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-better-data-not-more-data-maize">
+        <title>Back to the Maize: Add the Context</title>
+
+            <p>
+                A model built on the maize data would find that yield differs by sex.
+                Let's see what that really means, and what we need to know to understand it.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+round(tapply(maize$yield_kg, maize$sex, mean))                    # average yield by sex
+
+round(with(maize, tapply(yield_kg, list(sex, soil), mean)))       # by sex and soil
+round(prop.table(table(sex = maize$sex, soil = maize$soil), 1), 2)   # who has which soil
+
+coef(lm(yield_kg ~ sex, data = maize))["sexMale"]                 # the gap, on its own
+coef(lm(yield_kg ~ sex + soil + region, data = maize))["sexMale"] # the gap, with context
+                </code>
+                <output>
+Female   Male 
+   401    457 
+       Good Poor
+Female  458  377
+Male    485  391
+        soil
+sex      Good Poor
+  Female  0.3  0.7
+  Male    0.7  0.3
+ sexMale 
+55.77394 
+ sexMale 
+4.822347 
+                </output>
+            </program>
+            <p>
+                On its own, men's yield is about 56 kg higher than women's.
+                A model that knew only sex and yield would learn exactly that.
+            </p>
+
+            <p>
+                Now add the context.
+                The second table shows yield by sex and soil.
+                On the same kind of soil, the gap is much smaller.
+                The third table shows why: 70% of women's plots have poor soil, and only 30% of men's.
+                A part of the rest comes from region, because more of the women farm in the lower-yielding regions.
+            </p>
+
+            <p>
+                When we let the model see sex, soil and region together, the gap between men and women falls from 56 kg to under 5.
+                Sex wasn't doing the work.
+                Soil and region were, and sex was standing in for them.
+            </p>
+
+            <p>
+                That's what David means about context in episode 269.
+                Take the data out of its setting, and it can look as though women farm worse.
+                Put the setting back, and you can see that the difference is about land.
+                The policy conclusions are very different: one says to support women's farming ability, and the other says to look at who gets good land.
+            </p>
+
+    </section>
+
+    <!-- ============================================================= -->
     <!-- 6. Exercises                                                   -->
     <!-- ============================================================= -->
     <exercises xml:id="exercises-better-data-not-more-data">
@@ -777,6 +843,26 @@ x3            0.5  0.29  0.73 -0.01   0.35      0.35
                     clinics together?
                     What would each of them gain, and what would the clinics
                     want in writing?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-maize-1">
+            <title>Maize: Who owns the context?</title>
+            <statement>
+                <p>
+                    Who in a real maize programme would know about soil quality and who farms which land?
+                    What would it cost to collect that information well, and who should own it?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-better-data-not-more-data-maize-2">
+            <title>Maize: What if you only had sex and yield?</title>
+            <statement>
+                <p>
+                    Imagine you were given only the sex and yield columns.
+                    Write a short note to the funder explaining what is wrong with using it to allocate compost.
                 </p>
             </statement>
         </exercise>

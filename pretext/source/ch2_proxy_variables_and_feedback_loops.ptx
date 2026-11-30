@@ -252,7 +252,6 @@
                 It's a good ending to this story, because it shows a
                 proxy being checked, used, found to fail somewhere new, and
                 replaced.
-                Hold on to that last step.
                 Let's hear what David and I made of proxies on the podcast.
             </p>
         </subsection>
@@ -486,7 +485,7 @@
         </ul>
 
         <p>
-            The roof story isn't a bad one.
+            The roof story isn't a failure.
             The cash did what it was meant to, and some of it went into a
             better roof.
             But it does show that a proxy isn't a fixed fact about the
@@ -657,7 +656,7 @@ region_b                      72.2
                 So when the roof says <q>poor</q>, it's mostly right.
                 But it says it for only 3% of the poor households.
                 The rule hasn't become wrong.
-                It's become nearly silent.
+                It just hardly ever says anything.
             </p>
 
             <p>
@@ -681,6 +680,101 @@ region_b                      72.2
                 shows one way that could happen.
             </p>
         </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-proxy-variables-and-feedback-loops-maize">
+        <title>Back to the Maize: A Loop in Five Years</title>
+
+            <p>
+                Go back to the maize data from chapter 1.
+                Say the NGO builds a model to predict yield, and uses it to decide who gets compost next year.
+                Yield is standing in for something else here.
+                It's a proxy for <q>this farmer will use the compost well</q>, and in practice for <q>this farmer deserves support</q>.
+                And sex and region may be proxies too, for things like access to good land.
+            </p>
+
+            <p>
+                We'll watch what happens over five years.
+                In the code, each year the NGO gives compost to 30% of farmers, and each compost gift adds 40 kg to that farmer's yield.
+                We try three rules for who gets it: the most productive farmers, farmers picked at random, and the least productive.
+                We track the gap between men's and women's average yield.
+                The 40 kg and the random noise are invented.
+                The pattern is what we want you to look at.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+farm &lt;- aggregate(yield_kg ~ farmer + region + sex,
+                  data = maize[maize$year == 2018, ], FUN = mean)
+
+run_loop &lt;- function(rule, years = 5) {
+  set.seed(1)
+  d &lt;- farm
+  d$y &lt;- d$yield_kg
+  gap &lt;- numeric(years)
+  for (t in 1:years) {
+    k &lt;- round(0.3 * nrow(d))
+    help &lt;- switch(rule,
+      "most productive"  = order(-d$y)[1:k],
+      "at random"        = sample(nrow(d), k),
+      "least productive" = order(d$y)[1:k])
+    d$y &lt;- d$y + 40 * (seq_len(nrow(d)) %in% help) + rnorm(nrow(d), 0, 15)
+    m &lt;- tapply(d$y, d$sex, mean)
+    gap[t] &lt;- round(m[["Male"]] - m[["Female"]])
+  }
+  gap
+}
+
+start &lt;- tapply(farm$yield_kg, farm$sex, mean)
+round(start[["Male"]] - start[["Female"]])    # the gap before any compost
+
+data.frame(year = 1:5,
+           most_productive  = run_loop("most productive"),
+           at_random        = run_loop("at random"),
+           least_productive = run_loop("least productive"))
+                </code>
+                <output>
+[1] 55
+  year most_productive at_random least_productive
+1    1              61        56               47
+2    2              68        54               40
+3    3              74        56               33
+4    4              80        56               27
+5    5              87        54               24
+                </output>
+            </program>
+            <p>
+                Before any compost, men's average yield is 55 kg higher than women's.
+                That gap comes from the soil, as you'll see in chapter 6.
+            </p>
+
+            <p>
+                Give the compost to the most productive farmers, and the gap grows every year, from 61 to 87 kg.
+                Give it at random and it stays about where it started.
+                Give it to the least productive farmers and it shrinks, to 24 kg.
+            </p>
+
+            <p>
+                Nothing in the first rule is unfair on its face.
+                It simply follows last year's yield.
+                But last year's yield was partly the result of where women's land was, so the rule hands more help to people who already had more, and the data shows an even bigger difference next year.
+                A model trained on that data would <q>learn</q> that men are more productive.
+                It wouldn't have discovered a natural difference.
+                It would have learned a pattern that earlier decisions created.
+                That's a feedback loop that reinforces.
+            </p>
+
+            <p>
+                There's a second loop that we haven't coded.
+                If farmers with poor yields drop out of the programme and stop being surveyed, the data begins to show only the successful ones.
+                The model then believes everyone is doing well.
+                The absence of data gets read as the absence of problems.
+            </p>
+
     </section>
 
     <!-- ============================================================= -->
@@ -796,6 +890,27 @@ region_b                      72.2
                     at least half of the poor households?
                     What would that tell GiveDirectly to look for in a new
                     region?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-maize-1">
+            <title>Maize: Change the rule</title>
+            <statement>
+                <p>
+                    In the code, change 30% to 10% and then 60% of farmers helped each year.
+                    What happens to the gap under the first rule?
+                    What does that say about how much help a programme can give before the loop takes hold?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-proxy-variables-and-feedback-loops-maize-2">
+            <title>Maize: What else is a proxy?</title>
+            <statement>
+                <p>
+                    List three variables in the maize data that could be standing in for something else, and say what.
+                    For each, say how a model might misuse it.
                 </p>
             </statement>
         </exercise>

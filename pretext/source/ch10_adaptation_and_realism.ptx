@@ -416,9 +416,8 @@
 
         <p>
             Realism means accepting trade-offs.
-            IBLI could have been made cheaper, or simpler, or more accurate,
-            but not all three, and it couldn't remove the part of the risk
-            that belongs to one household.
+            IBLI couldn't remove the part of the risk that belongs to one
+            household, so it covers a good share of the risk and leaves the rest.
             Every design leaves something out.
             Ethical responsibility is being clear about what you've left out,
             and who it affects.
@@ -590,11 +589,11 @@ paid                 big loss (over 20%) no big loss
                 Move it lower and you pay more households who didn't need it,
                 and the premium has to rise.
                 Move it higher and more big losses go unpaid.
-                There's no setting with no cost.
+                Wherever you put it, someone bears a cost.
             </p>
 
             <p>
-                Remember this is invented.
+                This is invented too.
                 The real programme's index wasn't perfect, and the spread
                 between households was different.
                 The shape is what matters: a perfect index still leaves risk.
@@ -650,12 +649,95 @@ paid                 big loss (over 20%) no big loss
 
         <p>
             None of these needs a computer science degree.
-            They need curiosity, and the willingness to look at the numbers
-            before the headline.
+            You just need to look at the numbers before you believe the headline.
             David and Kate say there's no inevitability here.
             We agree, and we hope you'll use these questions on whatever you
             build next.
         </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-adaptation-and-realism-maize">
+        <title>Back to the Maize: A Drought Year</title>
+
+            <p>
+                On paper, the maize model looks good.
+                It was trained on two ordinary years.
+                What happens when it meets a drought?
+            </p>
+
+            <p>
+                We train the model on the 2017 data.
+                Then we invent a drought year, by cutting the 2018 yields by different amounts in each region and more again on poor soil.
+                The shocks, 20%, 30% and 45% by region and a further 15% on poor soil, are made up.
+                We ask the model to predict that year, and see how wrong it is.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+model &lt;- lm(yield_kg ~ region + soil + compost + variety + weeding,
+            data = maize[maize$year == 2017, ])
+
+set.seed(10)
+y18 &lt;- maize[maize$year == 2018, ]
+shock &lt;- c(Aynek = 0.80, Bora = 0.70, Cinda = 0.55)[y18$region] *
+         ifelse(y18$soil == "Poor", 0.85, 1)             # invented drought
+drought &lt;- y18
+drought$actual    &lt;- round(pmax(y18$yield_kg * shock + rnorm(nrow(y18), 0, 40), 30))
+drought$predicted &lt;- predict(model, y18)
+
+c(typical_error_normal_year  = round(sqrt(mean((predict(model, y18) - y18$yield_kg)^2))),
+  typical_error_drought_year = round(sqrt(mean((drought$predicted - drought$actual)^2))))
+
+by_group &lt;- aggregate(cbind(predicted, actual) ~ region + soil, data = drought, FUN = mean)
+by_group$predicted   &lt;- round(by_group$predicted)
+by_group$actual      &lt;- round(by_group$actual)
+by_group$too_high_by &lt;- by_group$predicted - by_group$actual
+by_group
+                </code>
+                <output>
+ typical_error_normal_year typical_error_drought_year 
+                        77                        170 
+  region soil predicted actual too_high_by
+1  Aynek Good       587    455         132
+2   Bora Good       446    295         151
+3  Cinda Good       352    180         172
+4  Aynek Poor       495    322         173
+5   Bora Poor       357    200         157
+6  Cinda Poor       265    114         151
+                </output>
+            </program>
+            <p>
+                In a normal year, the typical error is about 77 kg.
+                In the drought year, it's about 170.
+                That's more than double.
+            </p>
+
+            <p>
+                The table shows the pattern.
+                In every group, the model predicts a higher yield than the farmers got, by between roughly 130 and 175 kg.
+                It's confident, and wrong, in every region.
+                The model fails exactly when farmers most need it.
+            </p>
+
+            <p>
+                This is what we mean by realism.
+                Past yields stop predicting future yields, and the way to cope is to plan for it.
+                You might combine the yield prediction with a measure of how vulnerable a farmer is.
+                You might retrain after bad years, and check each season how far off the predictions were.
+                You might pilot in one region before scaling.
+                And you'd write down in advance what you'd do if the model's errors passed a limit.
+            </p>
+
+            <p>
+                Think of the insurance case.
+                A drought is the one event that hits everyone in an area, so it's the kind of risk an index can cover.
+                The maize model is built for an ordinary year, and it has nothing to say about the thing that matters most.
+            </p>
+
     </section>
 
     <!-- ============================================================= -->
@@ -802,6 +884,25 @@ paid                 big loss (over 20%) no big loss
                     questions in the Looking Back section for it.
                     Which question is the hardest to answer from public
                     information, and why?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-maize-1">
+            <title>Maize: Plan for the drought</title>
+            <statement>
+                <p>
+                    Write a contingency plan for the maize programme: what you would watch, what error would make you stop using the model, and what you would do instead.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-adaptation-and-realism-maize-2">
+            <title>Maize: Retrain or pause?</title>
+            <statement>
+                <p>
+                    After the drought, would you retrain the model on the drought year's data?
+                    What would that teach it, and what would it get wrong in the following year?
                 </p>
             </statement>
         </exercise>

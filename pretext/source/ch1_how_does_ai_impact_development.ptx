@@ -230,8 +230,7 @@
                 And it still took a team of researchers, experts to label
                 thousands of photos, and a long run of testing, to get a tool
                 that's right most of the time on three conditions.
-                Hold on to that.
-                It's what David talks about in the next section.
+                We'll come back to that in the next section, where David talks about it.
             </p>
         </subsection>
     </section>
@@ -507,9 +506,9 @@
                 Training moved their scores, and two weeks with the app moved
                 them very little.
                 The farmers' scores stayed where they were.
-                A phone gives a farmer an answer.
-                It doesn't give her the skill, or someone to ask when she
-                disagrees.
+                A phone can give a farmer an answer.
+                It can't give her the skill to judge it, or someone to ask if she
+                disagrees with it.
             </p>
         </subsection>
     </section>
@@ -538,7 +537,7 @@
         </p>
 
         <p>
-            Two things are worth noticing about the list.
+            There are two things to say about the list.
             First, it comes from the projects themselves, so what it says
             about how well each tool works is what the projects say.
             Second, lists go out of date.
@@ -711,6 +710,146 @@ barplot(t(as.matrix(accuracy[, c("one_leaf", "six_leaves")])),
     </section>
 
     <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-how-does-ai-impact-development-maize">
+        <title>Back to the Maize: Meet the Data</title>
+
+            <p>
+                Throughout this book, we come back to one dataset.
+                It's a simulated survey of smallholder maize farmers, and it's our shared sandbox.
+                The questions we ask of it apply well beyond maize.
+                They apply to any system where data decides who gets what.
+            </p>
+
+            <p>
+                Here's the setting.
+                Say someone gives us this brief: <q>Use AI to target agricultural support more efficiently.</q>
+                A yield prediction model could pick out the high-performing farmers and decide who gets compost, which could raise total production.
+                That sounds like a good use of AI, and it can be.
+                In this chapter we just meet the data.
+                In the chapters that follow, we use it to test what the podcasts say.
+            </p>
+
+            <p>
+                The data covers two years, 2017 and 2018, and three regions.
+                For each farmer we know their sex and region.
+                Each farmer manages six plots, and each plot has a soil type (good or poor), a maize variety (improved or traditional), whether compost was used, and how the weeding was done.
+                For every plot we have the yield in kilograms.
+                So the data has levels: farmers, plots, and yields.
+                Much development data is built like this.
+            </p>
+
+            <p>
+                A word on where this version comes from.
+                The course has its own maize dataset, which has the same structure.
+                This book can't contain that file, so we built our own simulated version from the description.
+                The region called Aynek is from the course.
+                The other region names, the numbers of farmers, and every effect in it are made up by us, to behave plausibly.
+                None of it is real data, and you can swap in the course data wherever you see <c>make_maize()</c>.
+                Later chapters begin with <c>maize &lt;- make_maize()</c>, so run this code first.
+            </p>
+
+            <p>
+                Run this code to create the data and look at it.
+                Then write down what you notice about who is in it.
+            </p>
+
+            <program language="r">
+                <code>
+make_maize &lt;- function(seed = 2026) {
+  set.seed(seed)
+  farmers &lt;- data.frame(
+    region = rep(c("Aynek", "Bora", "Cinda"), times = c(300, 250, 150))
+  )
+  farmers$farmer &lt;- 1:nrow(farmers)
+  p_female &lt;- c(Aynek = 0.35, Bora = 0.45, Cinda = 0.50)
+  farmers$sex &lt;- ifelse(runif(nrow(farmers)) &lt; p_female[farmers$region], "Female", "Male")
+  farmers$farmer_effect &lt;- rnorm(nrow(farmers), 0, 40)
+
+  plots &lt;- merge(farmers, data.frame(plot = 1:6))
+  plots &lt;- plots[rep(seq_len(nrow(plots)), times = 2), ]
+  plots$year &lt;- rep(c(2017, 2018), each = nrow(plots) / 2)
+  plots &lt;- plots[order(plots$farmer, plots$year, plots$plot), ]
+
+  # the plot's soil and the practices stay the same across the two years
+  key &lt;- paste(plots$farmer, plots$plot)
+  base &lt;- plots[plots$year == 2017, ]
+  p_poor &lt;- ifelse(base$sex == "Female", 0.70, 0.30)
+  base$soil    &lt;- ifelse(runif(nrow(base)) &lt; p_poor, "Poor", "Good")
+  p_improved &lt;- c(Aynek = 0.60, Bora = 0.35, Cinda = 0.15)
+  base$variety &lt;- ifelse(runif(nrow(base)) &lt; p_improved[base$region], "Improved", "Traditional")
+  base$compost &lt;- ifelse(runif(nrow(base)) &lt; 0.35, "Yes", "No")
+  base$weeding &lt;- sample(c("Once", "Twice", "Late"), nrow(base), replace = TRUE)
+  idx &lt;- match(key, paste(base$farmer, base$plot))
+  plots$soil    &lt;- base$soil[idx]
+  plots$variety &lt;- base$variety[idx]
+  plots$compost &lt;- base$compost[idx]
+  plots$weeding &lt;- base$weeding[idx]
+
+  region_eff &lt;- c(Aynek = 120, Bora = 0, Cinda = -80)
+  plots$yield_kg &lt;- 400 +
+    region_eff[plots$region] +
+    ifelse(plots$soil == "Poor", -110, 0) +
+    ifelse(plots$compost == "Yes", ifelse(plots$soil == "Poor", 130, 60), 0) +
+    ifelse(plots$variety == "Improved", 70, 0) +
+    ifelse(plots$variety == "Improved" &amp; plots$compost == "Yes", 40, 0) +
+    c(Once = 0, Twice = 30, Late = -50)[plots$weeding] +
+    ifelse(plots$year == 2018, -20, 0) +
+    plots$farmer_effect +
+    rnorm(nrow(plots), 0, 60)
+  plots$yield_kg &lt;- round(pmax(plots$yield_kg, 50))
+  plots$farmer_effect &lt;- NULL
+  rownames(plots) &lt;- NULL
+  plots[, c("year", "farmer", "region", "sex", "plot", "soil", "variety", "compost", "weeding", "yield_kg")]
+}
+
+maize &lt;- make_maize()
+head(maize, 8)
+dim(maize)
+
+farmers &lt;- maize[maize$year == 2017 &amp; maize$plot == 1, ]
+table(region = farmers$region, sex = farmers$sex)
+round(tapply(maize$yield_kg, maize$region, mean))
+                </code>
+                <output>
+  year farmer region  sex plot soil     variety compost weeding yield_kg
+1 2017      1  Aynek Male    1 Good    Improved     Yes    Once      767
+2 2017      1  Aynek Male    2 Good    Improved      No   Twice      648
+3 2017      1  Aynek Male    3 Poor Traditional      No    Late      424
+4 2017      1  Aynek Male    4 Poor    Improved      No   Twice      555
+5 2017      1  Aynek Male    5 Good Traditional      No    Late      503
+6 2017      1  Aynek Male    6 Poor    Improved      No   Twice      522
+7 2018      1  Aynek Male    1 Good    Improved     Yes    Once      703
+8 2018      1  Aynek Male    2 Good    Improved      No   Twice      627
+[1] 8400   10
+       sex
+region  Female Male
+  Aynek    112  188
+  Bora     111  139
+  Cinda     71   79
+Aynek  Bora Cinda 
+  535   393   296 
+                </output>
+            </program>
+            <p>
+                The data has 8,400 rows, which is 700 farmers with six plots each over two years.
+                The three regions aren't the same size, with 300, 250 and 150 farmers.
+                Women are 37% of the farmers in Aynek, 44% in Bora and 47% in Cinda.
+                And the regions grow very different amounts of maize, with an average of 535 kg a plot in Aynek and 296 in Cinda.
+            </p>
+
+            <p>
+                Now think about the market.
+                In episode 137, David talks about AI for people who aren't a market.
+                A yield tool trained on this data would know a lot about Aynek and not much about Cinda.
+                Who would pay for a tool like that, and who would it serve first?
+                We'll come back to that question in every chapter.
+            </p>
+
+    </section>
+
+    <!-- ============================================================= -->
     <!-- 7. Exercises                                                   -->
     <!-- ============================================================= -->
     <exercises xml:id="exercises-how-does-ai-impact-development">
@@ -831,6 +970,28 @@ barplot(t(as.matrix(accuracy[, c("one_leaf", "six_leaves")])),
                     works.
                     Write a paragraph on what you found, and what you couldn't
                     find.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-maize-1">
+            <title>Maize: Who is in the maize data?</title>
+            <statement>
+                <p>
+                    Using the code above, find how many farmers there are of each sex in each region, and how many plots use compost.
+                    Who is most of the data about?
+                    Who would you worry is under-represented?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-how-does-ai-impact-development-maize-2">
+            <title>Maize: Who is the market?</title>
+            <statement>
+                <p>
+                    Suppose a company wanted to sell a maize yield tool built on this data.
+                    Which farmers would be its customers, and which would it ignore?
+                    What would have to be true for it to serve farmers in Cinda?
                 </p>
             </statement>
         </exercise>

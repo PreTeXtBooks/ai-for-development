@@ -277,7 +277,7 @@
             <title>Sharing some, not all</title>
 
             <p>
-                This is the part to pay attention to.
+                This is the part that matters for the Try It.
                 David says collaboration is often blocked by all-or-nothing
                 choices.
                 A group refuses to share private data at all, when what it
@@ -447,7 +447,7 @@
             </p>
 
             <p>
-                They end with a disagreement worth noticing.
+                They end with a disagreement.
                 David suggests that, in a world of abundance,
                 <q>collaboration can and should outcompete
                 competitiveness</q>.
@@ -647,13 +647,102 @@ Ward_F             NA         NA        8           NA
             </p>
 
             <p>
-                Remember this is invented, with small, made-up wards.
+                As before, this is invented, with small, made-up wards.
                 Real disclosure rules are more careful than hiding anything
                 below a cut-off, and we haven't said where 30 comes from.
                 What carries over is the question: when you share less, who
                 disappears?
             </p>
         </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-community-centred-ai-maize">
+        <title>Back to the Maize: Who Gets the Compost?</title>
+
+            <p>
+                Here's the decision at the centre of the maize idea: who gets the compost?
+                The model-centred answer is to give it to the farmers with the highest predicted yield.
+                A community-centred answer asks who is left out, who can override the rule, and whether the people affected helped to set it.
+            </p>
+
+            <p>
+                We compare three rules for giving compost to 30% of farmers.
+                The first gives it to those with the highest predicted yield.
+                The second does the same, but keeps 40% of the compost for women.
+                The third gives it to the farmers who would gain the most.
+                We made up how much each farmer gains.
+                It's larger for farmers with more poor soil, since compost often helps poor soil most.
+                In real life you wouldn't know the gain in advance.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+farm &lt;- aggregate(yield_kg ~ farmer + region + sex,
+                  data = maize[maize$year == 2018, ], FUN = mean)
+poor &lt;- aggregate(I(soil == "Poor") ~ farmer,
+                  data = maize[maize$year == 2018, ], FUN = mean)
+names(poor)[2] &lt;- "poor_share"
+fa &lt;- merge(farm, poor, by = "farmer")
+fa$gain &lt;- 60 + 70 * fa$poor_share   # kg a farmer gains from compost (invented)
+
+k &lt;- round(0.3 * nrow(fa))           # compost for 30% of farmers
+top_yield &lt;- order(-fa$yield_kg)[1:k]
+top_gain  &lt;- order(-fa$gain)[1:k]
+women     &lt;- which(fa$sex == "Female")
+reserved  &lt;- women[order(-fa$yield_kg[women])][1:round(0.4 * k)]
+reserve_rule &lt;- c(reserved, setdiff(order(-fa$yield_kg), reserved)[1:(k - length(reserved))])
+
+summarise &lt;- function(p) c(farmers_helped = length(p),
+                           pct_women = round(100 * mean(fa$sex[p] == "Female")),
+                           pct_Cinda = round(100 * mean(fa$region[p] == "Cinda")),
+                           total_gain_kg = round(sum(fa$gain[p])))
+rbind(`top predicted yield`       = summarise(top_yield),
+      `40% reserved for women`    = summarise(reserve_rule),
+      `top predicted gain`        = summarise(top_gain))
+
+c(women_in_the_data = round(100 * mean(fa$sex == "Female")),
+  Cinda_in_the_data = round(100 * mean(fa$region == "Cinda")))
+                </code>
+                <output>
+                       farmers_helped pct_women pct_Cinda total_gain_kg
+top predicted yield               210        27         0         18247
+40% reserved for women            210        40         0         18935
+top predicted gain                210        90        17         24360
+women_in_the_data Cinda_in_the_data 
+               42                21 
+                </output>
+            </program>
+            <p>
+                The first rule gives only 27% of the compost to women, though women are 42% of the farmers.
+                It gives none to Cinda, and Cinda has 21% of the farmers.
+                The model is accurate about who has the highest yields, and that's exactly the problem.
+            </p>
+
+            <p>
+                The second rule gives 40% to women, and it costs us nothing.
+                The total gain is about the same, even slightly higher.
+                A rule that protects a group isn't always at the expense of efficiency.
+                Here that's because, in our invented numbers, compost helps poor soil most, and women have more of it.
+            </p>
+
+            <p>
+                The third rule gives the most total gain, about a third more.
+                It also gives 90% of the compost to women and 17% to Cinda, without anyone writing a rule about women or about Cinda.
+                It's simply a better measure than predicted yield.
+                That shows the question <q>who benefits most?</q> can be a different question from <q>who is most productive?</q>
+            </p>
+
+            <p>
+                None of these rules can see what a local extension officer knows.
+                In episode 272, David and Kate talk about communities that own, adapt and audit a system.
+                So ask who can override the choice, who can appeal, and whether the farmers were part of deciding the rule.
+                The code can't answer that, and it needs people.
+            </p>
+
     </section>
 
     <!-- ============================================================= -->
@@ -793,6 +882,27 @@ Ward_F             NA         NA        8           NA
                     promoters or who owns the data.
                     What decision has to be made, who should make it, and what
                     would AI change about it, if anything?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-maize-1">
+            <title>Maize: Who gets to override?</title>
+            <statement>
+                <p>
+                    Write down, for the maize programme, who should be able to override the allocation, in what circumstances, and how a farmer could appeal.
+                    Who should sit on a community board?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-community-centred-ai-maize-2">
+            <title>Maize: Try another quota</title>
+            <statement>
+                <p>
+                    Change the reserve for women from 40% to 20% and then 60%.
+                    What happens to the total gain?
+                    What other group might need a reserve, and how would you decide?
                 </p>
             </statement>
         </exercise>

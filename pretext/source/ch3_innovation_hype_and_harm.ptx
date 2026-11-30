@@ -181,32 +181,20 @@
             <title>What to take from it</title>
 
             <p>
-                Here are three things we'd like you to notice.
+                The first thing is the gap between the announcement and the reality.
+                Everyone who watched the headlines in 2024 heard the innovation.
+                Fewer people heard about the megawatts, or about the water, land and
+                money that go with them, which are all limited.
+                When a data centre uses a lot of them, somebody else gets less, or
+                pays more.
             </p>
 
             <p>
-                First, the announcement and the reality were two years apart.
-                Everyone who watched the headlines in 2024 heard the
-                innovation.
-                Fewer people heard about the megawatts.
-            </p>
-
-            <p>
-                Second, the costs were physical.
-                Electricity, water, land and money are all limited.
-                When a data centre uses a lot of one of them, somebody else
-                gets less, or pays more.
-            </p>
-
-            <p>
-                Third, this wasn't a failure of the technology.
-                AI could work perfectly well and the building still not get
-                built.
+                The second is that this wasn't a failure of the technology.
+                AI could work perfectly well and the building still not get built.
                 That's the difference between <em>what a tool can do</em> and
-                <em>what it takes to run it at the scale someone has
-                promised</em>.
-                That difference is what the two podcasts for this chapter
-                are about.
+                <em>what it takes to run it at the scale someone has promised</em>.
+                It's what the two podcasts for this chapter are about.
             </p>
         </subsection>
     </section>
@@ -304,7 +292,7 @@
             <title>The tool and the empire</title>
 
             <p>
-                This is the part we'd most like you to hold onto.
+                This is the part that matters most for this chapter.
                 David separates AI as a technology, which he says has been
                 developing for about eighty years, from the way it's being
                 built and sold now.
@@ -415,7 +403,7 @@
                 This links to the Kenya case.
                 A deal like the Olkaria data centre is easy to sign when the
                 belief is strong.
-                The power, the budget and the Treasury are the parts that
+                The power and the budget are the parts that
                 don't depend on belief.
             </p>
         </subsection>
@@ -646,7 +634,7 @@ results
             </p>
 
             <p>
-                Remember this is made-up data, with one simple model.
+                Again, this is made-up data, with one simple model.
                 It doesn't show that large AI models have stopped improving,
                 and it doesn't show that David and Kate are right.
                 It shows why the question is worth asking before you
@@ -669,6 +657,72 @@ plot(results$training_rows, results$accuracy, type = "b", log = "x",
                 </code>
             </program>
         </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-innovation-hype-and-harm-maize">
+        <title>Back to the Maize: Does It Need the Big Model?</title>
+
+            <p>
+                The brief for the maize data was to use AI to target support more efficiently.
+                That's the innovation claim.
+                Before we spend a lot on it, let's ask what a bigger model buys us.
+            </p>
+
+            <p>
+                We train on 2017 and test on 2018.
+                We build four models for the yield of a plot, from very simple to very large.
+                The first predicts the same number for everyone.
+                The second uses only region and soil.
+                The third adds compost, variety and weeding.
+                The fourth lets every one of those variables interact with every other, which makes 72 numbers to estimate.
+                The last column is the typical error of each model's prediction, in kilograms.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+train &lt;- maize[maize$year == 2017, ]
+test  &lt;- maize[maize$year == 2018, ]
+
+error &lt;- function(model) sqrt(mean((predict(model, test) - test$yield_kg)^2))
+
+m0 &lt;- lm(yield_kg ~ 1, data = train)
+m1 &lt;- lm(yield_kg ~ region + soil, data = train)
+m2 &lt;- lm(yield_kg ~ region + soil + compost + variety + weeding, data = train)
+m3 &lt;- lm(yield_kg ~ region * soil * compost * variety * weeding, data = train)
+
+data.frame(
+  model = c("one average for everyone", "region and soil",
+            "plus compost, variety, weeding", "every interaction"),
+  parameters = c(length(coef(m0)), length(coef(m1)),
+                 length(coef(m2)), sum(!is.na(coef(m3)))),
+  typical_error_kg = round(c(error(m0), error(m1), error(m2), error(m3)), 1))
+                </code>
+                <output>
+                           model parameters typical_error_kg
+1       one average for everyone          1            148.6
+2                region and soil          4            105.2
+3 plus compost, variety, weeding          8             77.5
+4              every interaction         72             75.5
+                </output>
+            </program>
+            <p>
+                Knowing the region and the soil takes the typical error from about 149 kg to about 105.
+                Adding compost, variety and weeding takes it to about 78.
+                The model with 72 numbers manages 75.5.
+                That's a gain of about two kilograms for nine times as many parameters.
+            </p>
+
+            <p>
+                So nearly all of the benefit comes from a table of averages and a few practices.
+                This is the shape of the argument in episode 266, doing more with less.
+                Our data are simulated, and the model is a plain regression, not a large language model, so we can't say anything about how those behave.
+                What we can say is that before anyone asks for a data centre to predict maize yields, someone should ask what the simple table already tells us.
+            </p>
+
     </section>
 
     <!-- ============================================================= -->
@@ -796,6 +850,27 @@ plot(results$training_rows, results$accuracy, type = "b", log = "x",
                     What would you need to read, measure or ask to test it?
                     Try to find one independent source that agrees, and one
                     that disagrees.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-maize-1">
+            <title>Maize: The cheapest model</title>
+            <statement>
+                <p>
+                    In the Try It for this chapter you saw diminishing returns.
+                    Using the maize table above, which model would you use if each parameter cost money to collect data for?
+                    What would you need to know to decide?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-innovation-hype-and-harm-maize-2">
+            <title>Maize: What would a bigger model add?</title>
+            <statement>
+                <p>
+                    Suggest two things a much larger model could use that the regression can't.
+                    Who would have to collect that information, and who would own it?
                 </p>
             </statement>
         </exercise>

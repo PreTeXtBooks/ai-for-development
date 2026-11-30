@@ -100,7 +100,7 @@ Status key: **in** = covered in the chapter; **partly** = touched on; **out** = 
 | Contestability, transparency, who can challenge a system | 5990 | Chapter 8 (accountability, community voice) or chapter 6 | Open |
 | Real use cases in sectors (agriculture, health, climate) | 5992 and the AI Use Cases in Sectors document | Chapter 9, or distributed as examples in other chapters | Open |
 | Topic 10 case studies not used: 1987 storm, Google Flu Trends, Gething clinic reporting, UK Covid Excel error, index insurance (Carter), vaccine hesitancy, desert locust | Lily's document | Several are planned for chapters 8 to 10; the others are out | Open |
-| Maize dataset and the maize blog, running through the whole course | 5989, 5990 | Throughout all chapters, to be done at the end (todo-maize.md) | Reminder to Lily when chapters 8 to 10 are drafted |
+| Maize dataset and the maize blogs, running through the whole course | all sections | DONE as a first draft (2026-11-30): a "Back to the Maize" section in each of the ten chapters, built on a simulated version of the dataset (maize-thread-plan.md). Parts of the maize material not yet used: the five questions on the Feedback Loops blog, the Peer Review table of hidden meanings, and the Human-Centred checklist (override, governance boards, transparent rules, participatory data, local adaptation) | Lily to review; replace with the real data if possible |
 | Discussion boards, assignments, the build-alongside project | all sections | Not book content. Their prompts could become exercises | Left out by agreement |
 
 ## Part 3: log of Moodle material that moved to a different chapter

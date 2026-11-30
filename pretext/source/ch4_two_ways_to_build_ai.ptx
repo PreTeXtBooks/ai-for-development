@@ -143,7 +143,7 @@
             </p>
 
             <p>
-                Now here's the part to slow down for.
+                This next part is worth slowing down for.
                 The question that matters most to a patient is whether they got
                 better.
                 The paper looked at that too, by calling patients afterwards.
@@ -323,7 +323,7 @@
             </p>
 
             <p>
-                Notice that this isn't an argument for one camp.
+                This isn't an argument for one camp.
                 David's conclusion is that <q>It was never a choice between
                 connectionist and symbolist.</q>
                 Both add value, he says, and they should work together.
@@ -670,11 +670,90 @@ data.frame(training_rows = sizes, round(100 * res, 1))
                 equally bad, and in a clinic they aren't.
                 And we gave the learner twelve noise columns on purpose.
                 Real data has its own kinds of mess.
-                What carries over is the shape: a fixed expert rule, a learner
-                that needs data to catch up, and a combination that gets the
-                best of both.
+                What carries over is the shape.
+                A fixed rule is steady but can't learn, and a learner needs data
+                to catch up.
+                Putting the two together gets some of the best of both.
             </p>
         </subsection>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- Back to the maize (the maize thread; see notes/maize-thread-plan.md) -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-two-ways-to-build-ai-maize">
+        <title>Back to the Maize: A Rule, a Learner and a Guided Learner</title>
+
+            <p>
+                Let's run the three approaches from this chapter on the maize plots.
+                The job is to say whether a plot will be a good one, which we define as a yield above 450 kg.
+                The <em>rule</em> is something an agronomist might write down: a plot is good if the soil is good or compost is used.
+                The <em>learner</em> is given every variable we have, plus twelve extra survey questions that are pure noise, and works out the pattern itself.
+                The <em>guided learner</em> is allowed to look only at region, soil, variety and compost, which an expert chose.
+            </p>
+
+            <p>
+                We train the two learners on a random sample of the 2017 plots, of different sizes, and test all three on the 2018 plots.
+            </p>
+
+            <program language="r">
+                <code>
+maize &lt;- make_maize()
+set.seed(4)
+maize$high &lt;- as.integer(maize$yield_kg &gt; 450)                   # a good plot
+for (j in 1:12) maize[[paste0("q", j)]] &lt;- rnorm(nrow(maize))    # 12 other survey questions, all noise
+
+train_all &lt;- maize[maize$year == 2017, ]
+test      &lt;- maize[maize$year == 2018, ]
+
+rule &lt;- function(d) as.integer(d$soil == "Good" | d$compost == "Yes")   # an agronomist's rule
+
+sizes &lt;- c(20, 50, 100, 500, 2000, 4200)
+one_run &lt;- function(n) {
+  tr &lt;- train_all[sample(nrow(train_all), n), ]
+  f_all &lt;- suppressWarnings(glm(high ~ region + sex + soil + variety + compost + weeding +
+                                q1 + q2 + q3 + q4 + q5 + q6 + q7 + q8 + q9 + q10 + q11 + q12,
+                                data = tr, family = binomial))
+  f_guided &lt;- suppressWarnings(glm(high ~ region + soil + variety + compost,
+                                   data = tr, family = binomial))
+  c(rule    = mean(rule(test) == test$high),
+    learner = mean((suppressWarnings(predict(f_all, test, type = "response")) &gt; 0.5) == test$high),
+    guided  = mean((suppressWarnings(predict(f_guided, test, type = "response")) &gt; 0.5) == test$high))
+}
+res &lt;- t(sapply(sizes, one_run))
+data.frame(training_plots = sizes, round(100 * res, 1))
+                </code>
+                <output>
+  training_plots rule learner guided
+1             20 62.2    58.6   74.6
+2             50 62.2    65.8   81.4
+3            100 62.2    76.9   80.9
+4            500 62.2    81.0   81.4
+5           2000 62.2    82.8   81.4
+6           4200 62.2    83.3   81.4
+                </output>
+            </program>
+            <p>
+                The rule doesn't learn, so it scores the same each time, 62%.
+                That's not very good.
+                A rule is only as good as the knowledge in it, and this one is a rough guess.
+            </p>
+
+            <p>
+                The learner is worse than the rule when it has only 20 plots.
+                With 50 it has already passed it, and with a few hundred it does well.
+                The guided learner does best at the start, with 75% from 20 plots and 81% from 50, because the expert told it where to look.
+                Given plenty of plots, the learner catches up with it, and slightly passes it.
+            </p>
+
+            <p>
+                So this isn't the same result as in the clinic example, where the rule was hard to beat.
+                That's a useful thing to notice.
+                Whether a rule or a learner wins depends on how good the rule is and how much data you have.
+                What does stay the same is the last point, that expert knowledge makes a learner cheaper to build.
+                This is what David and Kate mean when they say it was never a choice between the two camps.
+            </p>
+
     </section>
 
     <!-- ============================================================= -->
@@ -820,6 +899,28 @@ data.frame(training_rows = sizes, round(100 * res, 1))
                     What would a small, specialised version need to know, who
                     would need to supply it, and how would you test it against
                     a bigger model?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-maize-1">
+            <title>Maize: A better rule</title>
+            <statement>
+                <p>
+                    Write a better rule for a good plot, using what you know about maize farming.
+                    Test it against the 2018 data.
+                    How does it compare with the learner at 100 plots?
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-two-ways-to-build-ai-maize-2">
+            <title>Maize: Who writes the rule?</title>
+            <statement>
+                <p>
+                    In a real programme, who would hold the expert knowledge that goes into the guided learner?
+                    A farmer, an extension officer, a university?
+                    What would you do if they disagreed?
                 </p>
             </statement>
         </exercise>
