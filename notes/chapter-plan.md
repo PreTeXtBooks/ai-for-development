@@ -14,7 +14,7 @@ Each chapter opens with a Kenya case study that leads into its podcast points. C
 | 6 | Better Data, Not More Data (Moodle title: Ethics, Ownership, and Licensing) | 5990 | 269, 281 | see case-study-ideas.md |
 | 7 | The People Behind the AI (Moodle title: Data, AI, and Digital Equity) | 5993 | 270, 271 | ElimuLeo (SMS maths, Kenya) |
 | 8 | Community-Centred AI (Moodle title: Human Centred AI) | 5994 | 272, 273 | eCHIS and community health promoters (Kenya) |
-| 9 | Stress-Testing an Idea (Moodle: Evaluation and Peer Review + Applying Data) | 5991 + 5992 | none yet | eCHIS survey paper that disagrees with itself |
+| 9 | Stress-Testing an Idea (Moodle: Evaluation and Peer Review + Applying Data) | 5991 + 5992 | IDEMS Principle ep. 29 | eCHIS survey paper that disagrees with itself |
 | 10 | Adaptation and Realism | 5995 | 274 | see case-study-ideas.md |
 
 Moodle links: https://ecampus.idems.international/course/section.php?id=NNNN with the id above. 5989 text is about statistical pitfalls and 5990 text is about looking beyond the hype, which looks swapped against their titles. To confirm with Lily.

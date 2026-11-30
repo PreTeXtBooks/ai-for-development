@@ -7,8 +7,7 @@
   NOTES (see also notes/ch9-research.md):
   - Moodle 5991 (Evaluation and Peer Review) + 5992 (Applying Data in
     Development), merged. Text seen: notes/moodle-5991-5992-text.md.
-  - NO PODCAST from the series (263 to 274 are placed elsewhere). Lily will
-    come back to the podcast question. Candidates noted in the coverage table.
+  - Podcast: IDEMS Principle episode 29 (The Critically Assessed Principle, David and Lily, 10 July 2024), chosen by Lily; transcript pasted by her. Candidates noted in the coverage table.
   - This chapter is where two checklist items with no other chapter land:
     PITFALLS (5989: unbalanced data, Simpson's Paradox, missing data) and
     FALSE POSITIVES AND NEGATIVES (5990), by Lily's decision.
@@ -268,6 +267,185 @@
             Notice what surprised you in the feedback, and which comments you
             decided not to take, and why.
         </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2b. Podcast 29 (The IDEMS Principle): Critically Assessed       -->
+    <!-- ============================================================= -->
+    <section xml:id="sec-stress-testing-an-idea-29">
+        <title>Thank the Reviewer</title>
+
+        <introduction>
+            <p>
+                David and I talked about being reviewed in one of the IDEMS
+                Principle episodes
+                (<xref ref="biblio-podcast-029" text="custom">Clements and Stern, principle episode 29, 2024</xref>).
+                It's about a principle called <em>Critically Assessed</em>, which
+                IDEMS describes as a positive attitude towards being peer
+                reviewed, and <q>an appreciation for criticism, which enables
+                reflection, leading to opportunities for learning</q>.
+                The episode is about twenty minutes, and it's also at
+                <url href="https://www.idems.international/podcast/29-the-critically-assessed-principle/">idems.international</url>.
+            </p>
+
+            <figure xml:id="fig-stress-testing-an-idea-podcast-29">
+                <caption>The IDEMS Principle, episode 29: The Critically Assessed Principle</caption>
+                <interactive xml:id="int-stress-testing-an-idea-podcast-29"
+                             iframe="https://www.idems.international/podcast-player/9251/29-the-critically-assessed-principle.mp3"
+                             width="100%"
+                             aspect="8:1"/>
+            </figure>
+        </introduction>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-thank-you">
+            <title>Say thank you, even if you disagree</title>
+
+            <p>
+                I'll start with a confession.
+                Just after my Bachelor's, I was writing an application for a
+                Master's, and David offered to read it.
+                I was terrified.
+                I didn't want anyone to read it, because I didn't want the
+                criticism.
+                I didn't enjoy that at all.
+                David says he knows me well enough now to see how much that has
+                changed, and I think he's right.
+            </p>
+
+            <p>
+                He sees the same thing in the research students he's worked
+                with.
+                They write their first journal article and hope the reviewer
+                has no comments.
+                David tells them the opposite.
+                If a reviewer takes the time to give you lots of comments, you
+                should say thank you, whether or not you agree with them.
+                They've put time and effort into making your paper better.
+                He says it's one of the things that sets top academics apart:
+                they value other people's critique, and not because they always
+                agree with it.
+            </p>
+
+            <p>
+                He adds a useful point.
+                Even if a reviewer has misunderstood your paper, other readers
+                will probably misunderstand it in the same way.
+                So you can improve how your idea is presented without taking
+                their suggestion at all.
+                Think of the eCHIS paper in the case study.
+                A reviewer who noticed the labels in Table 1 would have given
+                the authors the chance to fix them before anyone else read it.
+            </p>
+
+            <p>
+                It's hard not to take it personally, and David says it isn't
+                personal.
+                He also says not all criticism is constructive.
+                That's why IDEMS frames the principle as peer review, which he
+                takes to mean constructive criticism.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-review-or-assessment">
+            <title>A review, or an assessment?</title>
+
+            <p>
+                David gives two examples from IDEMS, and says they're
+                different in kind.
+                The first is open-source software.
+                Because the software and the approach are open, people can
+                criticise them, and they do.
+                An academic who reviews front ends to R reviewed R-Instat, the
+                data analysis software IDEMS works on, and David says what the
+                team learned from it was <q>immense</q>.
+            </p>
+
+            <p>
+                The second is less academic.
+                IDEMS builds apps and chatbots for Parenting for Lifelong Health,
+                which reduces violence against children through parenting
+                programmes.
+                The first partners to use them said some of the content was too
+                wordy, and too long.
+                David says it doesn't matter whose work is being criticised.
+                It's the product they've built together, and the criticism
+                helps them improve it.
+                He compares it to customer feedback, which is also a form of
+                critical review.
+            </p>
+
+            <p>
+                Then he makes a distinction I hadn't thought about.
+                A review, he says, can be written for all sorts of reasons.
+                An assessment is deeper, because it asks the person to make a
+                value judgment, perhaps by comparing it with something else.
+                IDEMS wants the second.
+                As a community interest company, it has a regulator, and David
+                says they're happy to be assessed and want to know if they fall
+                short.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-draft">
+            <title>Don't fall in love with the draft</title>
+
+            <p>
+                David says this has changed how I write a first draft.
+                I know it's a draft, I know it will change, and so I don't get
+                attached to it.
+                He says that leads to efficiencies, because I'm not working on
+                perfecting something other people are going to look at.
+            </p>
+
+            <p>
+                He also says that when he changes drafts from me or from others
+                in the team, it's usually because we've written from one
+                perspective, and not thought about the whole system.
+                That's fine, he says, because we're specialists.
+                But it's why IDEMS tries to have several people look at
+                something before a decision is made.
+            </p>
+
+            <p>
+                That's what the peer review in this chapter is for.
+                If you write a review of someone's idea, you're giving them
+                something useful.
+                If someone reviews yours, say thank you first, and decide what
+                to do about it afterwards.
+            </p>
+        </subsection>
+
+        <subsection xml:id="subsec-stress-testing-an-idea-cost">
+            <title>What it costs</title>
+
+            <p>
+                I asked David about the downsides.
+                His answer is that this principle only means something if
+                there's an alternative that others could reasonably choose.
+                Being assessed all the time is slow.
+                You need a thick skin, because you can't be led by everyone's
+                opinion.
+                An organisation that wants to run fast towards one vision would
+                want the opposite, and David jokes that <em>minimally
+                assessed</em> would be a good principle for them.
+            </p>
+
+            <p>
+                IDEMS doesn't work that way.
+                David calls these principles burdens that IDEMS carries
+                willingly, because they bring stability as it grows.
+                What he wants people to take from the episode is that welcoming
+                criticism isn't only about evidence, or about making better
+                decisions.
+                It's a way of learning inside the organisation.
+            </p>
+
+            <p>
+                As with the other podcasts, these are David's examples and
+                David's views, and we haven't checked them beyond what he
+                said in the episode.
+            </p>
+        </subsection>
     </section>
 
     <!-- ============================================================= -->
@@ -972,6 +1150,33 @@ Aynek  Bora Cinda
             </statement>
         </exercise>
 
+        <exercise xml:id="ex-stress-testing-an-idea-podcast-1">
+            <title>Say thank you</title>
+            <statement>
+                <p>
+                    Think of a time you were given criticism of your work, and
+                    didn't like it.
+                    Write down what the person said, what you did about it, and
+                    what you'd do now.
+                    Then write the thank-you note you could have sent.
+                </p>
+            </statement>
+        </exercise>
+
+        <exercise xml:id="ex-stress-testing-an-idea-podcast-2">
+            <title>Reviewed or assessed?</title>
+            <statement>
+                <p>
+                    David says a review can be written for many reasons, while
+                    an assessment asks for a value judgment.
+                    Choose one of the tools from this book, such as AI Consult
+                    or eCHIS.
+                    Who reviews it, and who assesses it?
+                    What judgment would you want an assessor to make?
+                </p>
+            </statement>
+        </exercise>
+
         <exercise xml:id="ex-stress-testing-an-idea-maize-1">
             <title>Maize: Run the checklist</title>
             <statement>
@@ -1010,6 +1215,12 @@ Aynek  Bora Cinda
             Clough, P. (2020). Why you should never use Excel to count
             coronavirus cases. The Conversation, 7 October 2020.
             <url href="https://theconversation.com/why-you-should-never-use-excel-to-count-coronavirus-cases-147681"/>.
+        </biblio>
+
+        <biblio type="raw" xml:id="biblio-podcast-029">
+            Clements, L. and Stern, D. (2024). The IDEMS Principle, episode 29:
+            The Critically Assessed Principle. 10 July 2024.
+            <url href="https://www.idems.international/podcast/29-the-critically-assessed-principle/"/>.
         </biblio>
     </references>
 </chapter>

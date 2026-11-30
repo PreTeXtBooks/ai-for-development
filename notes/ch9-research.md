@@ -36,3 +36,7 @@ They come from the chapter 8 sources (stipend, training two to five days, househ
 - The podcast question.
 - The interactive STACK question (spec written).
 - Maize thread: todo-maize.md.
+
+## Podcast added (2026-11-30)
+
+Lily chose The IDEMS Principle, episode 29, "The Critically Assessed Principle" (David Stern and Lily Clements, 10 July 2024, about 20 minutes, MP3 podcast-player/9251/29-the-critically-assessed-principle.mp3 from the page's Download link, not tested). She pasted the full transcript, so the chapter's new section "Thank the Reviewer" is built on that text. Speaker is Lily, so it is written as "David and I". Used: the principle's definition (short quote), the Master's application anecdote (Lily's own, from the transcript; she may want to change or cut it), David on saying thank you to reviewers, misunderstanding means others will misunderstand, constructive versus not, the R-Instat review, the Parenting for Lifelong Health apps and chatbots feedback, customer feedback as critical review, review versus assessment, community interest company and its regulator, not falling in love with the draft, single versus system perspectives, the cost (slow, thick skin, "minimally assessed" as the opposite principle), and the closing point. Left out: his remark about politicians, the thinking fast and slow aside, the details of the principles history (16 to 20 principles). All of David's examples are his own and not checked. Two exercises added: "Say thank you" and "Reviewed or assessed?".
